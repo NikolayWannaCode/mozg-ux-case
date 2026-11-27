@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mozg — ИИ-агент для кода в терминале и VS Code — Mozg AI</title>
+<meta name="description" content="Mozg (бета) — ИИ-агент для программирования от Mozg AI: в терминале и в VS Code, Cursor, Windsurf. Установка для macOS, Linux и Windows, вход, безопасность и оплата из пакета подписки.">
+<link rel="canonical" href="https://mozg.world/code">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mozg AI">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://mozg.world/code">
+<meta property="og:title" content="Mozg — ИИ-агент для кода в терминале и VS Code — Mozg AI">
+<meta property="og:description" content="Mozg (бета) — ИИ-агент для программирования от Mozg AI: в терминале и в VS Code, Cursor, Windsurf. Установка для macOS, Linux и Windows, вход, безопасность и оплата из пакета подписки.">
+<meta name="twitter:card" content="summary">
+<style>
+  /* Шрифты и токены — 1-в-1 с index.html. Пути к ассетам абсолютные: страница отдаётся по /code. */
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-800.woff2') format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313; --bg-3:#181818; --bg-4:#1F1F1F;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  @media(max-width:640px){:root{--gutter:16px}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+  [id]{scroll-margin-top:90px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out);background:none}
+  .btn:hover{border-color:var(--soft)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+  .btn-accent{background:var(--accent);color:#1a0f02;border-color:var(--accent)}
+  .btn-accent:hover{transform:scale(1.03);filter:brightness(1.08)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  @media(max-width:560px){.nav-right .btn:not(.btn-solid){display:none}}
+
+  /* Hero — как .hero-inner/.hero-kicker главной, без портрета: страница о продукте, а не о персоне */
+  .hero{padding:170px 0 110px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 85% 10%,var(--accent-soft),transparent 70%)}
+  .hero .wrap{position:relative}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:26px}
+  .hero-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);animation:pulse 2s ease-in-out infinite}
+  .beta{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;padding:3px 10px}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(42px,7vw,104px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:26px;max-width:16ch}
+  h1 .accent{color:var(--accent)}
+  .hero-lead{font-size:clamp(16px,1.5vw,20px);color:var(--soft);max-width:640px;margin-bottom:38px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+
+  section{position:relative;padding:110px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+  @media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:18px}}
+  .sec-num{font-family:var(--font-mono);color:var(--accent);font-size:12px;letter-spacing:.2em;margin-bottom:16px}
+  .sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+  .sec-note{color:var(--mute);max-width:360px;font-size:15px;text-align:right}
+  @media(max-width:760px){.sec-note{text-align:left}}
+
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:64px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .25s var(--ease-out)}
+  .row:hover{background:linear-gradient(90deg,var(--accent-soft),transparent 60%)}
+  .row .idx{font-family:var(--font-mono);color:var(--mute-2);font-size:13px;padding-top:4px}
+  .row h3{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em;margin-bottom:8px}
+  .row p{color:var(--mute-2);font-size:15px;max-width:680px}
+  @media(max-width:560px){.row{grid-template-columns:1fr;gap:6px}}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.cards{grid-template-columns:1fr}}
+  .cell{background:var(--bg-1);padding:36px 30px;transition:background .25s var(--ease-out);display:flex;flex-direction:column;min-width:0}
+  .cell:hover{background:var(--bg-2)}
+  .cell .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .cell h3{font-family:var(--font-display);font-weight:700;font-size:24px;text-transform:uppercase;margin-bottom:10px}
+  .cell p{color:var(--mute-2);font-size:14px;margin-bottom:10px}
+  .cell .more{margin-top:auto;padding-top:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .cell .more:hover{color:var(--accent)}
+
+  /* Шаги установки */
+  .os{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:900px){.os{grid-template-columns:1fr}}
+  .panel{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px 28px;min-width:0}
+  .panel.wide{grid-column:1/-1}
+  .panel .pname{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--soft);margin-bottom:6px}
+  .panel h3{font-family:var(--font-display);font-weight:700;font-size:22px;text-transform:uppercase;margin-bottom:18px}
+  .steps{list-style:none;counter-reset:s}
+  .steps>li{counter-increment:s;position:relative;padding:0 0 18px 40px;color:var(--soft);font-size:15px}
+  .steps>li:last-child{padding-bottom:0}
+  .steps>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+  .steps p{margin-bottom:8px}
+  .panel p.small,.small{color:var(--mute-2);font-size:14px}
+  code{font-family:var(--font-mono);font-size:.88em;color:var(--fg);background:var(--bg-3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-word}
+
+  /* Команда с кнопкой «Копировать» */
+  .cmd{display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);margin:8px 0 10px;overflow:hidden}
+  .cmd pre{flex:1;min-width:0;margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.6;color:var(--fg)}
+  .cmd pre .pr{color:var(--accent);user-select:none;-webkit-user-select:none}
+  .cmd button{flex-shrink:0;border:0;border-left:1px solid var(--line-2);background:var(--bg-2);color:var(--soft);font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;cursor:pointer;transition:color .2s,background .2s}
+  .cmd button:hover{color:var(--fg-pure);background:var(--bg-3)}
+  .cmd button.ok{color:var(--accent)}
+
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:16px 0 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+  .callout a,.panel a:not(.btn),.faq a,.req a{color:var(--accent)}
+  .callout a:hover,.panel a:not(.btn):hover,.faq a:hover,.req a:hover{text-decoration:underline}
+
+  /* Требования */
+  .req{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.req{grid-template-columns:1fr}}
+  .req>div{background:var(--bg-1);padding:30px 28px}
+  .req .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .req ul{list-style:none}
+  .req li{padding:8px 0 8px 22px;position:relative;color:var(--soft);font-size:15px;border-bottom:1px solid var(--line)}
+  .req li:last-child{border-bottom:0}
+  .req li::before{content:"→";color:var(--accent);position:absolute;left:0}
+
+  /* FAQ — те же editorial-строки, раскрываются */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr 24px;gap:28px;padding:26px 0;align-items:baseline}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .idx{font-family:var(--font-mono);color:var(--mute-2);font-size:13px}
+  .faq summary h3{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,2vw,24px);letter-spacing:-.01em}
+  .faq summary::after{content:"+";font-family:var(--font-mono);color:var(--accent);font-size:20px;justify-self:end}
+  .faq details[open] summary::after{content:"−"}
+  .faq .ans{padding:0 0 28px 92px;max-width:860px;color:var(--soft);font-size:15px}
+  .faq .ans p{margin-bottom:10px}
+  @media(max-width:560px){.faq summary{grid-template-columns:1fr 24px}.faq summary .idx{display:none}.faq .ans{padding-left:0}}
+
+  .cta{text-align:center}
+  .cta h2{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,72px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px}
+  .cta h2 .accent{color:var(--accent)}
+  .cta p{color:var(--mute-2);margin-bottom:34px;font-size:17px}
+  .cta .hero-cta{justify-content:center;margin-bottom:0}
+
+  /* Футер — как на главной */
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);box-shadow:inset 0 1px 0 hsla(0,0%,100%,.03)}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot-socials{display:flex;align-items:center;gap:16px}
+  .foot-socials .lbl{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--mute)}
+  .socials-row{display:flex;gap:10px}
+  .social-icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--soft);transition:all .25s var(--ease-out);font-size:14px}
+  .social-icon:hover{border-color:var(--accent);color:var(--accent)}
+  .foot-copy{color:var(--mute);font-size:12px}
+  .foot-bottom{max-width:var(--container);margin:32px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-legal{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-legal a{color:var(--soft);font-size:13px}
+  .foot-legal a:hover{color:var(--fg-pure)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+  @media(prefers-reduced-motion:reduce){.hero-kicker .pdot{animation:none}html{scroll-behavior:auto}}
+</style>
+<!-- Частые вопросы для поиска — слово в слово с блоком #faq ниже. Поменяли вопрос или ответ — пересоберите: python3 tools/check-seo.py --faq code/index.html -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как оплачивается Mozg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Из пакета вашей подписки Mozg AI — так же, как сообщения в чате. Отдельной оплаты, API-ключей и счетов от провайдеров моделей нет. В расширении для редактора суммы не показываются. Mozg доступен на платных тарифах, на бесплатном агент не работает."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Безопасно ли давать агенту доступ к проекту?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Агент спрашивает разрешения перед рискованными действиями — запуском команд и правкой файлов, — и вы решаете, выполнять ли их. Плагины и MCP-серверы из репозитория не запускаются, пока вы не выполните mozg trust в его папке. Всё равно следите за тем, что агент предлагает, особенно в чужих проектах."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Куда уходит мой код?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Код и файлы проекта уходят провайдеру модели через серверы Mozg AI — и только тогда, когда вы даёте агенту задачу. Без вашей задачи агент ничего не отправляет. Подробнее об обработке данных — в Политике конфиденциальности."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как обновить?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CLI: запустите установщик ещё раз (curl -fsSL https://mozg.world/code/install.sh | bash или irm https://mozg.world/code/install.ps1 | iex) — он поставит последнюю версию поверх. Расширение: скачайте свежий mori-code.vsix и установите его так же, как в первый раз."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как удалить?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS и Linux: mozg logout (у установки, сделанной до 0.2.0, — mori logout), затем rm ~/.local/bin/mozg ~/.local/bin/mori. Данные и настройки агента лежат в папках mozg (у установок, сделанных до 0.2.0, — mori-code) внутри ~/.local/share, ~/.config, ~/.cache и ~/.local/state — их можно удалить, если они больше не нужны. Если вы добавляли ~/.local/bin в PATH ради агента, уберите эту строку из профиля оболочки. Windows: mozg logout (или mori logout), затем удалите папку %LOCALAPPDATA%\\mozg (или %LOCALAPPDATA%\\mori, если агент ставился под прежним именем) и уберите её из PATH пользователя (Параметры → «Изменение переменных среды для вашей учётной записи»). Расширение: в панели расширений — «Удалить» у расширения агента, или code --uninstall-extension mori-ai.mori-code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Это готовый продукт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, Mozg — бета-версия: возможны ошибки, и что-то будет меняться. О проблемах пишите в поддержку — Telegram-бот @aimorisupportbot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Может ли агент сам проверить сайт в браузере?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, через расширение Mozg AI для Chrome (также Edge, Chromium, Яндекс Браузер; пока macOS и Linux). Один раз выполните mozg browser install и нажмите в расширении «Разрешить Mozg Code». Агент откроет ваш сайт на localhost, посмотрит вёрстку, ошибки консоли и упавшие запросы, поправит код и проверит снова. Чтение страниц разрешено, а клики, ввод и переход на другие сайты агент делает только с вашего разрешения. Консоль и сеть доступны только для страниц на вашем компьютере."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="#install">Установить</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <span class="hero-kicker"><span class="pdot"></span> MOZG ДЛЯ КОДА <span class="beta">бета-версия</span></span>
+    <h1>ИИ-агент <span class="accent">для кода</span></h1>
+    <p class="hero-lead">Mozg читает ваш проект, пишет и правит код, запускает команды и тесты — и спрашивает разрешения перед рискованными действиями. Работает на моделях вашей подписки Mozg AI: без API-ключей и отдельной оплаты.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="#install">Установить →</a>
+      <a class="btn" href="https://github.com/MORI-AI-PLATFORM/mori-code-releases/releases/latest">Скачать вручную</a>
+    </div>
+
+    <div class="cards">
+      <div class="cell">
+        <div class="k">Терминал</div>
+        <h3>Mozg CLI</h3>
+        <p>Агент в командной строке: запускаете <code>mozg</code> в папке проекта и ставите задачу словами. Для macOS, Linux и Windows. Основан на открытом проекте OpenCode.</p>
+        <a class="more" href="#cli">Установка в терминал →</a>
+      </div>
+      <div class="cell">
+        <div class="k">VS Code · Cursor · Windsurf</div>
+        <h3>Mozg для редактора</h3>
+        <p>Тот же агент в боковой панели редактора: видит открытый проект, предлагает правки и выполняет их с вашего разрешения. Основан на открытом проекте Cline.</p>
+        <a class="more" href="#editor">Установка в редактор →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 — ЧТО УМЕЕТ</div>
+        <div class="sec-title">Работает<br>с проектом</div>
+      </div>
+      <p class="sec-note">Вы ставите задачу — агент разбирается в коде, вносит изменения и проверяет результат.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">01</div><div><h3>Читает проект</h3><p>Изучает структуру и код, прежде чем что-то менять: находит нужные файлы, разбирается, как они связаны.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Пишет и правит код</h3><p>Создаёт новые файлы и вносит правки в существующие — от одной функции до изменений в нескольких модулях.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Запускает команды и тесты</h3><p>Собирает проект, гоняет тесты и линтеры, читает вывод и исправляет то, что упало.</p></div></div>
+      <div class="row"><div class="idx">04</div><div><h3>Спрашивает разрешения</h3><p>Перед рискованными действиями — запуском команд, правкой файлов — агент показывает, что собирается сделать, и ждёт вашего решения.</p></div></div>
+      <div class="row"><div class="idx">05</div><div><h3>Работает на вашей подписке Mozg AI</h3><p>Модели — те, что входят в ваш тариф. Расход списывается из пакета подписки так же, как в чате: API-ключи и отдельная оплата не нужны.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head" id="cli">
+      <div>
+        <div class="sec-num">02 — УСТАНОВКА В ТЕРМИНАЛ</div>
+        <div class="sec-title">Mozg CLI —<br>одной командой</div>
+      </div>
+      <p class="sec-note">Скрипт скачивает последний релиз с GitHub, сверяет контрольную сумму SHA-256 и ставит <code>mozg</code> без прав администратора. Прежняя команда <code>mori</code> остаётся синонимом.</p>
+    </div>
+
+    <div class="os">
+      <div class="panel">
+        <div class="pname">macOS · Linux</div>
+        <h3>Через терминал</h3>
+        <ol class="steps">
+          <li><p>Откройте терминал и выполните:</p>
+            <div class="cmd"><pre><span class="pr">$ </span>curl -fsSL https://mozg.world/code/install.sh | bash</pre><button type="button" data-copy="curl -fsSL https://mozg.world/code/install.sh | bash">Копировать</button></div></li>
+          <li><p>Скрипт определит систему и процессор (Apple Silicon или Intel, x64 или ARM64), положит <code>mozg</code> в <code>~/.local/bin</code> (рядом — <code>mori</code>, старое имя команды) и проверит, что он запускается. Профиль оболочки скрипт не меняет: если <code>~/.local/bin</code> нет в PATH, он напечатает готовую команду, чтобы добавить её в <code>~/.zshrc</code> или <code>~/.bashrc</code>.</p></li>
+          <li><p>Откройте новое окно терминала и проверьте:</p>
+            <div class="cmd"><pre><span class="pr">$ </span>mozg --version</pre><button type="button" data-copy="mozg --version">Копировать</button></div></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="pname">Windows</div>
+        <h3>Через PowerShell</h3>
+        <ol class="steps">
+          <li><p>Откройте PowerShell (права администратора не нужны) и выполните:</p>
+            <div class="cmd"><pre><span class="pr">&gt; </span>irm https://mozg.world/code/install.ps1 | iex</pre><button type="button" data-copy="irm https://mozg.world/code/install.ps1 | iex">Копировать</button></div></li>
+          <li><p>Скрипт положит <code>mozg.exe</code> (и <code>mori.exe</code> — старое имя команды) в <code>%LOCALAPPDATA%\mozg\bin</code> и добавит эту папку в PATH пользователя. Если Mozg уже стоял под прежним именем Mori Code, скрипт обновит его там же, в <code>%LOCALAPPDATA%\mori\bin</code>.</p></li>
+          <li><p>Откройте новое окно терминала и проверьте:</p>
+            <div class="cmd"><pre><span class="pr">&gt; </span>mozg --version</pre><button type="button" data-copy="mozg --version">Копировать</button></div></li>
+        </ol>
+      </div>
+
+      <div class="panel wide" id="manual">
+        <div class="pname">Без скрипта</div>
+        <h3>Скачать вручную</h3>
+        <ol class="steps">
+          <li><p>Откройте <a href="https://github.com/MORI-AI-PLATFORM/mori-code-releases/releases/latest">последний релиз на GitHub</a> и скачайте архив для своей системы — в конце имени указаны система и процессор: <code>…-darwin-arm64.tar.gz</code> (Mac на Apple Silicon), <code>…-darwin-x64.tar.gz</code> (Mac на Intel), <code>…-linux-x64.tar.gz</code> / <code>…-linux-arm64.tar.gz</code> (Linux), <code>…-windows-x64.zip</code> (Windows). Рядом лежит <code>SHA256SUMS.txt</code> с контрольными суммами.</p></li>
+          <li><p>Сверьте сумму архива со строкой в <code>SHA256SUMS.txt</code>:</p>
+            <div class="cmd"><pre><span class="pr">$ </span>shasum -a 256 *.tar.gz</pre><button type="button" data-copy="shasum -a 256 *.tar.gz">Копировать</button></div>
+            <p class="small">В Windows: <code>Get-FileHash .\*.zip</code>.</p></li>
+          <li><p>Распакуйте архив и положите <code>mozg</code> (<code>mozg.exe</code> в Windows) в папку, которая есть в PATH, например <code>~/.local/bin</code>. В архивах версий до 0.2.0 этот файл называется <code>mori</code> (<code>mori.exe</code>).</p></li>
+        </ol>
+        <div class="callout"><strong>macOS: если система не даёт запустить скачанный вручную файл</strong> (Gatekeeper предупреждает, что не может проверить разработчика), снимите с него флаг карантина в папке, где он лежит:
+          <div class="cmd"><pre><span class="pr">$ </span>xattr -d com.apple.quarantine ./mozg</pre><button type="button" data-copy="xattr -d com.apple.quarantine ./mozg">Копировать</button></div>
+          Для файла из архива версии до 0.2.0 вместо <code>./mozg</code> — <code>./mori</code>. При установке скриптом этого делать не нужно.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="editor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 — УСТАНОВКА В РЕДАКТОР</div>
+        <div class="sec-title">VS Code · Cursor<br>· Windsurf</div>
+      </div>
+      <p class="sec-note">Расширение ставится из файла <code>.vsix</code> — одинаково во всех трёх редакторах.</p>
+    </div>
+
+    <div class="os">
+      <div class="panel">
+        <div class="pname">Шаг 1</div>
+        <h3>Скачайте расширение</h3>
+        <p class="small" style="margin-bottom:18px">Файл <code>mori-code.vsix</code> из последнего релиза.</p>
+        <a class="btn btn-accent" href="https://github.com/MORI-AI-PLATFORM/mori-code-releases/releases/latest/download/mori-code.vsix">Скачать mori-code.vsix</a>
+      </div>
+
+      <div class="panel">
+        <div class="pname">Шаг 2 · через интерфейс</div>
+        <h3>Установить из VSIX</h3>
+        <ol class="steps">
+          <li><p>Откройте панель расширений: <code>Ctrl+Shift+X</code> (на Mac — <code>Cmd+Shift+X</code>).</p></li>
+          <li><p>Нажмите «…» вверху панели и выберите <strong>Install from VSIX…</strong> («Установить из VSIX…» в русском интерфейсе).</p></li>
+          <li><p>Выберите скачанный <code>mori-code.vsix</code>.</p></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="pname">Шаг 2 · или командой</div>
+        <h3>Из терминала</h3>
+        <p class="small">В папке, куда скачан файл, — команда вашего редактора:</p>
+        <div class="cmd"><pre><span class="pr">$ </span>code --install-extension mori-code.vsix</pre><button type="button" data-copy="code --install-extension mori-code.vsix">Копировать</button></div>
+        <div class="cmd"><pre><span class="pr">$ </span>cursor --install-extension mori-code.vsix</pre><button type="button" data-copy="cursor --install-extension mori-code.vsix">Копировать</button></div>
+        <div class="cmd"><pre><span class="pr">$ </span>windsurf --install-extension mori-code.vsix</pre><button type="button" data-copy="windsurf --install-extension mori-code.vsix">Копировать</button></div>
+      </div>
+
+      <div class="panel">
+        <div class="pname">Шаг 3</div>
+        <h3>Войдите в Mozg AI</h3>
+        <ol class="steps">
+          <li><p>Откройте панель агента в боковой панели редактора и нажмите кнопку входа.</p></li>
+          <li><p>В браузере откроется Mozg AI: войдите в аккаунт и нажмите <strong>«Разрешить»</strong>.</p></li>
+          <li><p>Если редактор спросит, можно ли открыть ссылку, — подтвердите. Панель перейдёт к чату с агентом.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 — ПЕРВЫЙ ЗАПУСК</div>
+        <div class="sec-title">Вход и первая<br>задача в терминале</div>
+      </div>
+    </div>
+
+    <div class="os">
+      <div class="panel">
+        <div class="pname">Шаг 1</div>
+        <h3>Войдите</h3>
+        <div class="cmd"><pre><span class="pr">$ </span>mozg login</pre><button type="button" data-copy="mozg login">Копировать</button></div>
+        <p class="small">Откроется браузер на app.mozg.world — подтвердите вход. На сервере без браузера (например, по SSH) используйте <code>mozg login --device</code>: агент покажет код, который нужно подтвердить на app.mozg.world с любого устройства.</p>
+      </div>
+
+      <div class="panel">
+        <div class="pname">Шаг 2</div>
+        <h3>Запустите в проекте</h3>
+        <div class="cmd"><pre><span class="pr">$ </span>cd ~/projects/my-app
+<span class="pr">$ </span>mozg</pre><button type="button" data-copy="cd ~/projects/my-app&#10;mozg">Копировать</button></div>
+        <p class="small">Опишите задачу словами — например, «найди, почему падает тест авторизации, и исправь». Интерфейс агента в терминале пока на английском, задачи можно ставить по-русски.</p>
+      </div>
+
+      <div class="panel wide">
+        <div class="pname">Шаг 3 · только для проектов, которым доверяете</div>
+        <h3>Разрешите настройки проекта</h3>
+        <div class="cmd"><pre><span class="pr">$ </span>mozg trust</pre><button type="button" data-copy="mozg trust">Копировать</button></div>
+        <p class="small">Плагины, MCP-серверы и другие настройки, которые лежат в самом репозитории, по умолчанию не загружаются: это чужой код, и он выполнялся бы на вашем компьютере. Команда <code>mozg trust</code> в папке проекта разрешает их для этой папки. Делайте это только для своих репозиториев и тех, чьему автору доверяете.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 — ТРЕБОВАНИЯ</div>
+        <div class="sec-title">Что нужно</div>
+      </div>
+    </div>
+    <div class="req">
+      <div>
+        <div class="k">Подписка</div>
+        <ul>
+          <li>Платный тариф Mozg AI — от Start и выше</li>
+          <li>На бесплатном тарифе Mozg для кода недоступен</li>
+          <li><a href="https://app.mozg.world/">Оформить подписку</a> можно в кабинете Mozg AI</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">Терминал (CLI)</div>
+        <ul>
+          <li>macOS — Apple Silicon или Intel</li>
+          <li>Linux на glibc — x64 или ARM64 (Alpine и другие дистрибутивы на musl пока не поддерживаются)</li>
+          <li>Windows — x64; на Windows 11 для ARM ставится x64-сборка, она работает через эмуляцию</li>
+          <li>Сборки для Linux и Windows — бета</li>
+        </ul>
+      </div>
+      <div>
+        <div class="k">Редактор</div>
+        <ul>
+          <li>VS Code 1.101 или новее</li>
+          <li>Cursor или Windsurf</li>
+          <li>Доступ в интернет</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">06 — ВОПРОСЫ</div>
+        <div class="sec-title">Частые<br>вопросы</div>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span class="idx">01</span><h3>Как оплачивается Mozg?</h3></summary>
+        <div class="ans"><p>Из пакета вашей подписки Mozg AI — так же, как сообщения в чате. Отдельной оплаты, API-ключей и счетов от провайдеров моделей нет. В расширении для редактора суммы не показываются. Mozg доступен на платных тарифах, на бесплатном агент не работает.</p></div>
+      </details>
+      <details>
+        <summary><span class="idx">02</span><h3>Безопасно ли давать агенту доступ к проекту?</h3></summary>
+        <div class="ans"><p>Агент спрашивает разрешения перед рискованными действиями — запуском команд и правкой файлов, — и вы решаете, выполнять ли их. Плагины и MCP-серверы из репозитория не запускаются, пока вы не выполните <code>mozg trust</code> в его папке. Всё равно следите за тем, что агент предлагает, особенно в чужих проектах.</p></div>
+      </details>
+      <details>
+        <summary><span class="idx">03</span><h3>Куда уходит мой код?</h3></summary>
+        <div class="ans"><p>Код и файлы проекта уходят провайдеру модели через серверы Mozg AI — и только тогда, когда вы даёте агенту задачу. Без вашей задачи агент ничего не отправляет. Подробнее об обработке данных — в <a href="privacy.html">Политике конфиденциальности</a>.</p></div>
+      </details>
+      <details>
+        <summary><span class="idx">04</span><h3>Как обновить?</h3></summary>
+        <div class="ans"><p>CLI: запустите установщик ещё раз (<code>curl -fsSL https://mozg.world/code/install.sh | bash</code> или <code>irm https://mozg.world/code/install.ps1 | iex</code>) — он поставит последнюю версию поверх. Расширение: скачайте свежий <code>mori-code.vsix</code> и установите его так же, как в первый раз.</p></div>
+      </details>
+      <details>
+        <summary><span class="idx">05</span><h3>Как удалить?</h3></summary>
+        <div class="ans">
+          <p>macOS и Linux: <code>mozg logout</code> (у установки, сделанной до 0.2.0, — <code>mori logout</code>), затем <code>rm ~/.local/bin/mozg ~/.local/bin/mori</code>. Данные и настройки агента лежат в папках <code>mozg</code> (у установок, сделанных до 0.2.0, — <code>mori-code</code>) внутри <code>~/.local/share</code>, <code>~/.config</code>, <code>~/.cache</code> и <code>~/.local/state</code> — их можно удалить, если они больше не нужны. Если вы добавляли <code>~/.local/bin</code> в PATH ради агента, уберите эту строку из профиля оболочки.</p>
+          <p>Windows: <code>mozg logout</code> (или <code>mori logout</code>), затем удалите папку <code>%LOCALAPPDATA%\mozg</code> (или <code>%LOCALAPPDATA%\mori</code>, если агент ставился под прежним именем) и уберите её из PATH пользователя (Параметры → «Изменение переменных среды для вашей учётной записи»).</p>
+          <p>Расширение: в панели расширений — «Удалить» у расширения агента, или <code>code --uninstall-extension mori-ai.mori-code</code>.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="idx">06</span><h3>Это готовый продукт?</h3></summary>
+        <div class="ans"><p>Нет, Mozg — бета-версия: возможны ошибки, и что-то будет меняться. О проблемах пишите в поддержку — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>.</p></div>
+      </details>
+      <details>
+        <summary><span class="idx">07</span><h3>Может ли агент сам проверить сайт в браузере?</h3></summary>
+        <div class="ans"><p>Да, через расширение Mozg AI для Chrome (также Edge, Chromium, Яндекс Браузер; пока macOS и Linux). Один раз выполните <code>mozg browser install</code> и нажмите в расширении «Разрешить Mozg Code». Агент откроет ваш сайт на localhost, посмотрит вёрстку, ошибки консоли и упавшие запросы, поправит код и проверит снова. Чтение страниц разрешено, а клики, ввод и переход на другие сайты агент делает только с вашего разрешения. Консоль и сеть доступны только для страниц на вашем компьютере.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Поставьте задачу <span class="accent">агенту</span></h2>
+    <p>Модели Black от Mozg доступны с тарифа PRO</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="#install">Установить →</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть Mozg AI</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-socials">
+      <span class="lbl">Сервисы</span>
+      <div class="socials-row">
+        <a class="social-icon" href="https://mozg.world" title="Платформа">◆</a>
+        <a class="social-icon" href="https://app.mozg.world" title="Чат">◇</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 Mozg AI · агент для кода</div>
+    <div class="foot-legal">
+      <a href="code.html">Агент для кода</a>
+      <a href="docs.html">Документация и API</a>
+      <a href="careers.html">Вакансии</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Пользовательское соглашение</a>
+      <a href="refund.html">Политика возврата</a>
+      <a href="recurring.html">Политика рекуррентных платежей</a>
+      <a href="recurring-consent.html">Согласие на рекуррентные платежи</a>
+      <a href="privacy-chrome.html">Конфиденциальность расширения для Chrome</a>
+    </div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+
+<script>
+  // «Копировать»: clipboard API, а где он недоступен (http, старые браузеры) — выделение текста.
+  document.querySelectorAll('.cmd button[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.textContent = 'Скопировано';
+        btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = 'Копировать'; btn.classList.remove('ok'); }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
+<script>
+/* Промокод с рекламы (?promo=КОД) — в ссылки на приложение: метка промокода ставится только
+   на app.mozg.world, с лендинга код иначе до покупки не доживёт (решение владельца 12.11.2026).
+   Формат — как у бэкенда (promo_link.CODE_RE), регистр не важен. */
+(function () {
+  try {
+    var code = new URLSearchParams(location.search).get('promo');
+    if (!code || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$/.test(code)) return;
+    var links = document.querySelectorAll('a[href^="https://app.mozg.world"]');
+    for (var i = 0; i < links.length; i++) {
+      var url = new URL(links[i].href);
+      url.searchParams.set('promo', code.toUpperCase());
+      links[i].href = url.toString();
+    }
+  } catch (e) { /* старый браузер — ссылки как были */ }
+})();
+</script>
+</body>
+</html>

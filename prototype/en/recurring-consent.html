@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent to Recurring Payments — Mozg AI</title>
+<meta name="description" content="Mozg AI consent to recurring card charges when auto-renewal is enabled.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{display:block;height:22px;width:auto}
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;text-transform:uppercase;margin-bottom:14px;max-width:20ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:48px 0 16px}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg)}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="../recurring-consent.html" hreflang="ru" lang="ru">Русский</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Open chat</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Legal</div>
+  <h1>Consent to Recurring Payments</h1>
+  <p class="doc-meta">Version of 16 October 2026. The consent the User gives when paying for a <strong>Mozg AI</strong> subscription by bank card with auto-renewal.</p>
+  <div class="doc">
+<p>By paying for a subscription to the Mozg AI service (the “Service”) by bank card with auto-renewal turned on, I (the “User”) give QUARTETTO INTERNATIONAL LTD (the “Administration”), consent to recurring payments on the following terms.</p>
+
+    <h2>1. Subject of the consent</h2>
+    <p>1.1. I agree that funds will periodically be charged, without the card details being entered again, to the bank card with which I paid for the subscription, in payment for the following terms of the subscription I chose.</p>
+    <p>1.2. The Administration’s payment partner makes the charges. The Administration does not receive the card details and does not store them.</p>
+
+    <h2>2. Amount and frequency</h2>
+    <ul>
+      <li><strong>Monthly subscription</strong> — once every 30 days, in the amount of the monthly plan price in force on the day of the charge and shown on the website and in the Service. Discounts and special terms of the first purchase do not apply to renewal of a monthly subscription.</li>
+      <li><strong>Annual subscription</strong> — once every 365 days, in the amount paid when the annual subscription was taken out.</li>
+      <li><strong>An extra paid option with auto-renewal</strong> — at the frequency and in the amount shown when it was taken out.</li>
+    </ul>
+
+    <h2>3. How charges are made</h2>
+    <p>3.1. The first charge attempt is made one day before the paid term ends. If the bank declines the charge, the Service may try again several times over the following days. If those attempts do not succeed, and also if the bank reports that the card cannot be used, auto-renewal is turned off.</p>
+    <p>3.2. Before a charge I ordinarily receive a notice of the upcoming charge, and after a successful charge I receive a confirmation with the amount and the new subscription term.</p>
+
+    <h2>4. How long the consent lasts, and withdrawing it</h2>
+    <p>4.1. The consent lasts until auto-renewal is turned off, but no longer than the authorization to charge issued by the payment partner (no more than three years from the payment date).</p>
+    <p>4.2. I can withdraw this consent and turn auto-renewal off at any time by contacting the Service’s support, <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a>. Support turns it off by hand, so I should write no later than two days before the paid term ends. If a charge goes through after my request, the amount charged is refunded in full.</p>
+    <p>4.3. After auto-renewal is turned off, access to the paid plan remains until the end of the paid term, and no further charges are made. Charges made before the withdrawal is received are not cancelled by the withdrawal. A refund of those charges is possible under the <a href="../en/refund.html">Refund Policy</a>.</p>
+
+    <h2>5. The User’s confirmations</h2>
+    <p>By giving this consent, I confirm that:</p>
+    <ul>
+      <li>I am the holder of the bank card, or I use it with the holder’s consent;</li>
+      <li>I have read and agree to the <a href="../en/terms.html">Terms of Use</a>, the <a href="../en/recurring.html">Recurring Payments Policy</a>, the <a href="../en/refund.html">Refund Policy</a>, and the <a href="../en/privacy.html">Privacy Policy</a>;</li>
+      <li>I understand that a charge may not go through if there are not enough funds on the card or the bank declines it, and that auto-renewal may then be turned off.</li>
+    </ul>
+
+    <div class="callout">Consent is treated as given at the moment the subscription is paid for by bank card with auto-renewal. The current version of this consent is always available at this address.</div>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="../en/privacy.html">Privacy</a>
+      <a href="../en/terms.html">Terms</a>
+      <a href="../en/refund.html">Refunds</a>
+      <a href="../en/recurring.html">Auto-pay</a>
+      <a href="../en/recurring-consent.html">Consent</a>
+      <a href="../en/privacy-chrome.html">Chrome ext.</a>
+      <a href="../code.html">Code agent</a>
+      <a href="https://app.mozg.world/">Chat</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

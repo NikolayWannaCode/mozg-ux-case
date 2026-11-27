@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справочник API — Mozg AI</title>
+<meta name="description" content="Справочник Mozg AI API: /v1/chat/completions (формат OpenAI), /v1/messages (формат Anthropic) и /v1/models — поля запросов и ответов, ошибки.">
+<link rel="canonical" href="https://mozg.world/docs/api/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mozg AI">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://mozg.world/docs/api/">
+<meta property="og:title" content="Справочник API — Mozg AI">
+<meta property="og:description" content="Справочник Mozg AI API: /v1/chat/completions (формат OpenAI), /v1/messages (формат Anthropic) и /v1/models — поля запросов и ответов, ошибки.">
+<meta name="twitter:card" content="summary">
+<style>
+  /* Шрифты и токены — как на главной, /code и /docs. Справочник рисует Redoc (MIT) из спецификации
+     OpenAPI ниже на странице: без сборки, без запросов наружу, только чтение — кнопки «отправить
+     запрос» нет, ключ никуда не вводится. */
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313; --bg-3:#181818;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14);
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  @media(max-width:640px){:root{--gutter:16px}}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out);background:none}
+  .btn:hover{border-color:var(--soft)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.85);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;gap:14px;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .brand .tag{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--soft);border-left:1px solid var(--line-2);padding-left:14px}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  @media(max-width:560px){.nav-right .btn:not(.btn-solid){display:none}.brand .tag{display:none}}
+
+  #redoc{padding-top:70px;min-height:100vh}
+  .loading{padding:140px var(--gutter);text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-2)}
+
+  /* Redoc в цветах сайта: тема задана в Redoc.init ниже, здесь — то, чего тема не покрывает. */
+  #redoc .redoc-wrap{background:var(--bg)}
+  #redoc .api-content{background:var(--bg)}
+  #redoc h1,#redoc h2,#redoc h3,#redoc h4,#redoc h5{color:var(--fg-pure)}
+  #redoc table td,#redoc table th{color:var(--soft)}
+  #redoc [role="search"] input{color:var(--fg)}
+  #redoc .menu-content{border-right:1px solid var(--line)}
+  #redoc a{color:var(--accent)}
+  #redoc code{color:var(--fg)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="docs.html"><img src="assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"><span class="tag">Справочник API</span></a>
+    <div class="nav-right">
+      <a class="btn" href="docs.html">Документация</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<div id="redoc"><div class="loading">Загружаем справочник…</div></div>
+<noscript><div class="loading">Справочник работает с включённым JavaScript. Описание API без него — на странице <a href="docs.html">документации</a>.</div></noscript>
+
+<!-- Спецификация OpenAPI. Источник правды — код публичного /v1 в репозитории api;
+     правится вместе с /docs. Адрес API (API_HOST) подставляет build/render.sh из site.env. -->
+<script type="application/json" id="openapi">
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Mozg AI API",
+  "version": "v1",
+  "description": "OpenAI- и Anthropic-совместимый API моделей Mozg AI. Работает на подписке: запросы оплачиваются кредитами пакета вашего тарифа, как сообщения в чате.\n\n* Ключ — в приложении: профиль → «API-ключи» (с тарифа Start).\n* Базовый адрес для OpenAI SDK — `https://api.mozg.world/v1`, для Anthropic SDK — `https://api.mozg.world`.\n* Ответ каждого запроса несёт заголовок `X-Request-Id`.\n\nРуководство, примеры и список моделей — на [странице документации](/docs)."
+ },
+ "servers": [
+  {
+   "url": "https://api.mozg.world",
+   "description": "Mozg AI API"
+  }
+ ],
+ "security": [
+  {
+   "bearerAuth": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "Chat Completions",
+   "description": "Формат OpenAI. Подходит официальный SDK OpenAI с `base_url=https://api.mozg.world/v1`."
+  },
+  {
+   "name": "Messages",
+   "description": "Формат Anthropic — для моделей, у которых в `supported_endpoints` есть `messages` (Claude и Mozg Coder)."
+  },
+  {
+   "name": "Models",
+   "description": "Модели, открытые вашему тарифу."
+  }
+ ],
+ "paths": {
+  "/v1/chat/completions": {
+   "post": {
+    "tags": [
+     "Chat Completions"
+    ],
+    "operationId": "createChatCompletion",
+    "summary": "Ответ модели (формат OpenAI)",
+    "description": "Сообщения и инструменты уходят модели как есть, ответ возвращается как есть — меняется только `model`. Поля, которых API не исполняет (`n` > 1, `functions`, `logprobs`, `top_logprobs`, `logit_bias`, `audio`, `modalities`, `prediction`, `web_search_options`, `best_of`), дают 400, а не молчаливый ответ без них.\n\nПри `stream: true` ответ — события SSE (`text/event-stream`) в формате OpenAI с `data: [DONE]` в конце; паузы модели — комментарии `: ping`. Кадр с `usage` приходит, если указано `stream_options.include_usage: true`.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChatCompletionRequest"
+       },
+       "example": {
+        "model": "deepseek/deepseek-v4-pro",
+        "max_tokens": 512,
+        "messages": [
+         {
+          "role": "user",
+          "content": "Объясни, что такое рекурсия, в двух предложениях."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Ответ модели. При `stream: true` — поток событий SSE.",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/X-Request-Id"
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChatCompletion"
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string",
+         "description": "Кадры `data: {chat.completion.chunk}` и `data: [DONE]`."
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Тело не по формату, неподдерживаемое поле, неизвестная модель, превышено окно контекста.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Ключа нет, он неверный, отозван или истёк (`invalid_api_key`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Нет подписки (`subscription_required`), не хватает кредитов пакета на максимальную цену запроса (`insufficient_package`) или лимита трат ключа (`key_spend_limit`). Ничего не списано.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Модель не входит в тариф (`model_not_in_plan`), нет доступа (`insufficient_scope`), доступ закрыт (`service_blocked`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Тело запроса больше 20 МБ (`request_too_large`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Превышены пределы ключа (`rate_limited`, `concurrency_limited`) или временная перегрузка (`daily_cap`, `upstream_rate_limited`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Провайдер модели не ответил или перегружен (`upstream_error`, `upstream_overloaded`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "API временно недоступен (`unavailable`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Провайдер не уложился во время ответа (`upstream_timeout`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/messages": {
+   "post": {
+    "tags": [
+     "Messages"
+    ],
+    "operationId": "createMessage",
+    "summary": "Ответ модели (формат Anthropic)",
+    "description": "Ключ — в `x-api-key` или `Authorization: Bearer`; если переданы оба и они разные — 401. `anthropic-version` и `anthropic-beta` принимаются и ни на что не влияют.\n\nНе поддерживаются (400): картинки по ссылке и файлы, блоки `document`, серверные инструменты (`web_search`, `web_fetch`, `code_execution`, `bash` и другие), `mcp_servers`, `container`, `cache_control.ttl: \"1h\"`.\n\nПри `stream: true` — события Anthropic (`message_start`, `content_block_*`, `message_delta`, `message_stop`).",
+    "security": [
+     {
+      "anthropicKey": []
+     },
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MessagesRequest"
+       },
+       "example": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "max_tokens": 1024,
+        "messages": [
+         {
+          "role": "user",
+          "content": "Привет! Что ты умеешь?"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Сообщение модели. При `stream: true` — поток событий SSE.",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/X-Request-Id"
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Message"
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Тело не по формату, неподдерживаемое поле, неизвестная модель, превышено окно контекста.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Ключа нет, он неверный, отозван или истёк (`invalid_api_key`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Нет подписки (`subscription_required`), не хватает кредитов пакета на максимальную цену запроса (`insufficient_package`) или лимита трат ключа (`key_spend_limit`). Ничего не списано.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Модель не входит в тариф (`model_not_in_plan`), нет доступа (`insufficient_scope`), доступ закрыт (`service_blocked`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Тело запроса больше 20 МБ (`request_too_large`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Превышены пределы ключа (`rate_limited`, `concurrency_limited`) или временная перегрузка (`daily_cap`, `upstream_rate_limited`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Провайдер модели не ответил или перегружен (`upstream_error`, `upstream_overloaded`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "API временно недоступен (`unavailable`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     },
+     "504": {
+      "description": "Провайдер не уложился во время ответа (`upstream_timeout`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/models": {
+   "get": {
+    "tags": [
+     "Models"
+    ],
+    "operationId": "listModels",
+    "summary": "Модели вашего тарифа",
+    "description": "Те же модели, что открыты вам в выборе модели в чате. Ответ читают и SDK OpenAI, и SDK Anthropic.",
+    "responses": {
+     "200": {
+      "description": "Список моделей.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelList"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Ключа нет, он неверный, отозван или истёк (`invalid_api_key`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Нет подписки (`subscription_required`), не хватает кредитов пакета на максимальную цену запроса (`insufficient_package`) или лимита трат ключа (`key_spend_limit`). Ничего не списано.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "API временно недоступен (`unavailable`).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "mori_sk_…",
+    "description": "`Authorization: Bearer mori_sk_…` — ключ из профиля приложения."
+   },
+   "anthropicKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "x-api-key",
+    "description": "Тот же ключ в заголовке Anthropic — только для `/v1/messages`."
+   }
+  },
+  "headers": {
+   "X-Request-Id": {
+    "description": "Номер запроса — назовите его в поддержке.",
+    "schema": {
+     "type": "string"
+    }
+   }
+  },
+  "schemas": {
+   "ChatCompletionRequest": {
+    "type": "object",
+    "required": [
+     "model",
+     "messages"
+    ],
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": "`id` из `GET /v1/models`.",
+      "example": "deepseek/deepseek-v4-pro"
+     },
+     "messages": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ChatMessage"
+      },
+      "maxItems": 4096
+     },
+     "max_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Потолок ответа. Резерв кредитов считается по нему — задавайте его. Не выше потолка модели."
+     },
+     "max_completion_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Синоним `max_tokens`; берётся меньшее."
+     },
+     "temperature": {
+      "type": "number"
+     },
+     "top_p": {
+      "type": "number"
+     },
+     "stop": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 4
+       }
+      ]
+     },
+     "seed": {
+      "type": "integer"
+     },
+     "presence_penalty": {
+      "type": "number"
+     },
+     "frequency_penalty": {
+      "type": "number"
+     },
+     "response_format": {
+      "type": "object",
+      "description": "Как в OpenAI: `{\"type\": \"json_object\"}` или `{\"type\": \"json_schema\", …}`."
+     },
+     "tools": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+       "$ref": "#/components/schemas/Tool"
+      },
+      "description": "Только у моделей с `capabilities.tools: true`, иначе 400 `tools_unsupported`."
+     },
+     "tool_choice": {
+      "oneOf": [
+       {
+        "type": "string",
+        "enum": [
+         "auto",
+         "none",
+         "required"
+        ]
+       },
+       {
+        "type": "object"
+       }
+      ]
+     },
+     "parallel_tool_calls": {
+      "type": "boolean"
+     },
+     "reasoning_effort": {
+      "type": "string",
+      "enum": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "max"
+      ],
+      "description": "Глубина рассуждения — у моделей с непустым `efforts` в `GET /v1/models`."
+     },
+     "stream": {
+      "type": "boolean",
+      "default": false
+     },
+     "stream_options": {
+      "type": "object",
+      "properties": {
+       "include_usage": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   "ChatMessage": {
+    "type": "object",
+    "required": [
+     "role"
+    ],
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "system",
+       "developer",
+       "user",
+       "assistant",
+       "tool"
+      ]
+     },
+     "content": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/ContentPart"
+        }
+       }
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "tool_calls": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ToolCall"
+      }
+     },
+     "tool_call_id": {
+      "type": "string",
+      "description": "Для `role: tool` — id вызова, на который это ответ."
+     }
+    }
+   },
+   "ContentPart": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "text",
+       "image_url"
+      ]
+     },
+     "text": {
+      "type": "string"
+     },
+     "image_url": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "Только `data:image/png|jpeg|gif|webp;base64,…` — ссылки не скачиваются (400)."
+       },
+       "detail": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "Tool": {
+    "type": "object",
+    "required": [
+     "type",
+     "function"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "function"
+      ]
+     },
+     "function": {
+      "type": "object",
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "parameters": {
+        "type": "object",
+        "description": "JSON Schema аргументов."
+       }
+      }
+     }
+    }
+   },
+   "ToolCall": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "function"
+      ]
+     },
+     "function": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "arguments": {
+        "type": "string",
+        "description": "Аргументы — строкой JSON."
+       }
+      }
+     }
+    }
+   },
+   "ChatCompletion": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "object": {
+      "type": "string",
+      "example": "chat.completion"
+     },
+     "created": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "string",
+      "description": "Публичное имя модели — то, что вы прислали."
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "index": {
+         "type": "integer"
+        },
+        "message": {
+         "type": "object",
+         "properties": {
+          "role": {
+           "type": "string",
+           "example": "assistant"
+          },
+          "content": {
+           "type": "string",
+           "nullable": true
+          },
+          "tool_calls": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/ToolCall"
+           }
+          }
+         }
+        },
+        "finish_reason": {
+         "type": "string",
+         "example": "stop",
+         "description": "`stop`, `length`, `tool_calls` и т. п. — как вернула модель."
+        }
+       }
+      }
+     },
+     "usage": {
+      "type": "object",
+      "properties": {
+       "prompt_tokens": {
+        "type": "integer"
+       },
+       "completion_tokens": {
+        "type": "integer"
+       },
+       "total_tokens": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   },
+   "MessagesRequest": {
+    "type": "object",
+    "required": [
+     "model",
+     "messages"
+    ],
+    "properties": {
+     "model": {
+      "type": "string",
+      "example": "anthropic/claude-sonnet-5.5"
+     },
+     "max_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Потолок ответа; не задан — потолок модели."
+     },
+     "system": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      ],
+      "description": "Строка или текстовые блоки."
+     },
+     "messages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "role",
+        "content"
+       ],
+       "properties": {
+        "role": {
+         "type": "string",
+         "enum": [
+          "user",
+          "assistant"
+         ]
+        },
+        "content": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "description": "Блоки `text`, `image` (только `source.type: base64`), `tool_use`, `tool_result`."
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "input_schema": {
+         "type": "object"
+        },
+        "cache_control": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "tool_choice": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "any",
+         "tool",
+         "none"
+        ]
+       },
+       "name": {
+        "type": "string"
+       }
+      }
+     },
+     "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "top_p": {
+      "type": "number"
+     },
+     "top_k": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "stop_sequences": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 16
+     },
+     "stream": {
+      "type": "boolean",
+      "default": false
+     }
+    }
+   },
+   "Message": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "example": "message"
+     },
+     "role": {
+      "type": "string",
+      "example": "assistant"
+     },
+     "model": {
+      "type": "string"
+     },
+     "content": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "stop_reason": {
+      "type": "string",
+      "nullable": true
+     },
+     "usage": {
+      "type": "object",
+      "properties": {
+       "input_tokens": {
+        "type": "integer"
+       },
+       "output_tokens": {
+        "type": "integer"
+       },
+       "cache_read_input_tokens": {
+        "type": "integer"
+       },
+       "cache_creation_input_tokens": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   },
+   "ModelList": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "example": "list"
+     },
+     "data": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Model"
+      }
+     },
+     "has_more": {
+      "type": "boolean"
+     }
+    }
+   },
+   "Model": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "example": "anthropic/claude-sonnet-5.5",
+      "description": "Имя для поля `model`."
+     },
+     "object": {
+      "type": "string",
+      "example": "model"
+     },
+     "owned_by": {
+      "type": "string",
+      "example": "anthropic"
+     },
+     "name": {
+      "type": "string",
+      "example": "Claude Sonnet 5.5"
+     },
+     "display_name": {
+      "type": "string"
+     },
+     "context_length": {
+      "type": "integer",
+      "description": "Окно контекста в токенах."
+     },
+     "max_output_tokens": {
+      "type": "integer",
+      "description": "Потолок ответа в токенах."
+     },
+     "capabilities": {
+      "type": "object",
+      "properties": {
+       "tools": {
+        "type": "boolean"
+       },
+       "thinking": {
+        "type": "boolean"
+       },
+       "vision": {
+        "type": "boolean"
+       }
+      }
+     },
+     "supports_vision": {
+      "type": "boolean"
+     },
+     "input_modalities": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "text",
+        "image"
+       ]
+      }
+     },
+     "supported_endpoints": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "chat.completions",
+        "messages"
+       ]
+      }
+     },
+     "efforts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Уровни `reasoning_effort`; пусто — уровней нет."
+     },
+     "default_effort": {
+      "type": "string",
+      "nullable": true
+     }
+    }
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "message": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string",
+        "example": "invalid_request_error"
+       },
+       "code": {
+        "type": "string",
+        "enum": [
+         "invalid_request",
+         "unsupported_parameter",
+         "invalid_effort",
+         "model_not_found",
+         "tools_unsupported",
+         "context_length_exceeded",
+         "invalid_api_key",
+         "subscription_required",
+         "insufficient_package",
+         "key_spend_limit",
+         "insufficient_scope",
+         "model_not_in_plan",
+         "service_blocked",
+         "not_found",
+         "request_too_large",
+         "rate_limited",
+         "concurrency_limited",
+         "daily_cap",
+         "upstream_rate_limited",
+         "upstream_bad_request",
+         "upstream_error",
+         "upstream_overloaded",
+         "upstream_timeout",
+         "unavailable"
+        ]
+       },
+       "param": {
+        "type": "string",
+        "nullable": true
+       }
+      }
+     }
+    }
+   },
+   "AnthropicError": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "example": "error"
+     },
+     "error": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      }
+     },
+     "request_id": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
+</script>
+
+<!-- Redoc 2.5.4 (MIT, github.com/Redocly/redoc): точная версия и SRI — файл не может подмениться на CDN. -->
+<script src="https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js" integrity="sha384-w447zOpYfw/1Tv/5AK9NfHTlQIqE3RVR6KY62jCyy9zNDgO64cMwGGP1Fj0zJVf5" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var box = document.getElementById('redoc');
+  function fail() {
+    box.innerHTML = '<div class="loading">Справочник не загрузился. Описание API — на странице <a href="docs.html" style="color:inherit;text-decoration:underline">документации</a>.</div>';
+  }
+  if (!window.Redoc) { fail(); return; }
+  var spec;
+  try { spec = JSON.parse(document.getElementById('openapi').textContent); } catch (e) { fail(); return; }
+  var mono = "'JetBrains Mono', ui-monospace, monospace";
+  var body = "'Manrope', 'TT Firs Neue', system-ui, sans-serif";
+  window.Redoc.init(spec, {
+    scrollYOffset: 70,
+    hideHostname: false,
+    expandResponses: '200',
+    requiredPropsFirst: true,
+    jsonSampleExpandLevel: 3,
+    hideSchemaTitles: true,
+    pathInMiddlePanel: true,
+    nativeScrollbars: true,
+    theme: {
+      spacing: { unit: 5, sectionHorizontal: 32, sectionVertical: 28 },
+      breakpoints: { small: '50rem', medium: '75rem', large: '105rem' },
+      colors: {
+        primary: { main: '#F77F00' },
+        success: { main: '#7BC67E' },
+        warning: { main: '#F2B84B' },
+        error: { main: '#E5675A' },
+        text: { primary: '#ECECEC', secondary: '#B5B5B5' },
+        border: { dark: '#2E2E2E', light: '#232323' },
+        responses: {
+          success: { color: '#7BC67E', backgroundColor: 'rgba(123,198,126,.08)', tabTextColor: '#7BC67E' },
+          error: { color: '#E5675A', backgroundColor: 'rgba(229,103,90,.08)', tabTextColor: '#E5675A' }
+        },
+        http: { get: '#7BC67E', post: '#F77F00', put: '#F2B84B', delete: '#E5675A' }
+      },
+      schema: {
+        nestedBackground: '#131313',
+        linesColor: '#2E2E2E',
+        typeNameColor: '#8A8A8A',
+        typeTitleColor: '#B5B5B5',
+        requireLabelColor: '#F77F00',
+        labelsTextSize: '0.85em'
+      },
+      typography: {
+        fontSize: '15px',
+        lineHeight: '1.6em',
+        fontFamily: body,
+        smoothing: 'antialiased',
+        headings: { fontFamily: "'TT Firs Neue', 'Manrope', system-ui, sans-serif", fontWeight: '600' },
+        code: { fontSize: '13px', fontFamily: mono, color: '#ECECEC', backgroundColor: '#181818', wrap: true },
+        links: { color: '#F77F00', visited: '#F77F00', hover: '#FFB066' }
+      },
+      sidebar: {
+        width: '260px',
+        backgroundColor: '#0E0E0E',
+        textColor: '#B5B5B5',
+        activeTextColor: '#FFFFFF',
+        groupItems: { activeBackgroundColor: '#131313', activeTextColor: '#FFFFFF', textTransform: 'uppercase' },
+        level1Items: { activeBackgroundColor: '#131313', activeTextColor: '#FFFFFF' },
+        arrow: { color: '#8A8A8A' }
+      },
+      logo: { gutter: '0' },
+      rightPanel: { backgroundColor: '#131313', textColor: '#ECECEC', width: '42%' },
+      codeBlock: { backgroundColor: '#0A0A0A' },
+      fab: { backgroundColor: '#181818', color: '#F77F00' }
+    }
+  }, box, function (err) { if (err) fail(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пользовательское соглашение — Mozg AI</title>
+<meta name="description" content="Пользовательское соглашение сервиса Mozg AI: сайт mozg.world, чат app.mozg.world и Telegram-бот.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:14px;max-width:16ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:48px 0 16px;display:flex;gap:14px;align-items:baseline}
+  .doc h2 .num{font-family:var(--font-mono);color:var(--accent);font-size:14px;letter-spacing:.1em;flex-shrink:0}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li:last-child{border-bottom:0}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg);font-weight:600}
+  .doc a{word-break:break-word}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-copy{color:var(--mute);font-size:13px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-links a:hover{color:var(--fg)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;
+    border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+  .lang-short{display:none}
+  main.wrap{padding-top:112px}
+  .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:430px){
+    :root{--gutter:16px}
+    html,body{overflow-x:clip;max-width:100%}
+    header, .nav{height:56px}
+    .nav{flex-wrap:nowrap;gap:8px;min-width:0}
+    .nav-right{flex-wrap:nowrap;gap:6px;min-width:0}
+    .brand{flex:0 0 auto}
+    .brand img{height:18px}
+    .btn{height:34px;padding:0 10px;font-size:10px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+    .btn-solid:hover{transform:none}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    main.wrap{padding:80px var(--gutter) 0}
+    html{scroll-padding-top:72px}
+    h1,.doc h2,#autorenew{scroll-margin-top:72px}
+    h1{font-size:clamp(20px,6.15vw,25px);max-width:100%;line-height:1.05}
+    .doc,.doc p,.doc li,.doc h2,.doc h3,.doc-meta,.callout,.foot-entity,.foot-links,h1,a{
+      overflow-wrap:anywhere;
+    }
+    .doc h2{min-width:0}
+    table.dtab td,table.dtab th{overflow-wrap:anywhere}
+    table.dtab td:first-child{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="en/terms.html" hreflang="en" lang="en"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Документ</div>
+  <h1>Пользовательское соглашение</h1>
+  <p class="doc-meta">Редакция от 18 ноября 2026 г. Действует с момента публикации. Регулирует использование сайта <strong style="color:var(--soft)">mozg.world</strong>, веб-чата <strong style="color:var(--soft)">app.mozg.world</strong> и Telegram-бота Mozg AI.</p>
+
+  <div class="doc">
+    <p>Настоящее Пользовательское соглашение (далее — «Соглашение») является публичной офертой и определяет условия использования сервиса <strong>Mozg AI</strong> — ИИ-ассистента (далее — «Сервис»), доступного на сайте <a href="https://mozg.world">mozg.world</a>, в веб-чате <a href="https://app.mozg.world">app.mozg.world</a> и через Telegram-бота, — между Администрацией Сервиса — QUARTETTO INTERNATIONAL LTD, реквизиты которой указаны в нижней части страницы (далее — «Администрация»), — и Пользователем (далее — «Пользователь»).</p>
+    <p>Начиная использовать Сервис в любой из перечисленных форм, Пользователь подтверждает полное и безоговорочное согласие с условиями настоящего Соглашения. Если Пользователь не согласен с условиями или не имеет права на их принятие (в том числе по возрасту, установленному законодательством страны Пользователя), ему следует немедленно прекратить использование Сервиса.</p>
+
+    <h2><span class="num">1.</span> Предмет соглашения</h2>
+    <p>1.1. Администрация предоставляет Пользователю доступ к Сервису и его функциям на условиях, изложенных в настоящем Соглашении, действующей Политике конфиденциальности и правилах конкретного тарифа.</p>
+    <p>1.2. Сервис предоставляет доступ к диалогу с ИИ-ассистентом: подбор модели по выбранной Пользователем мощности (тиру подписки), учёт лимитов и токенов, а также опциональную надстройку с ответами на основе базы знаний с указанием источников — включаемую и отключаемую самим Пользователем.</p>
+    <p>1.3. Состав функций, лимитов и тарифов может изменяться Администрацией; актуальная версия всегда доступна на странице <a href="index.html#pricing">тарифов</a> и в самом Сервисе.</p>
+
+    <h2><span class="num">2.</span> Характер ответов Сервиса</h2>
+    <p>2.1. Ответы Сервиса генерируются ИИ-моделью и представляют собой образ персонажа, а не позицию реального человека или организации. Они могут быть неполными, устаревшими или ошибочными.</p>
+    <p>2.2. Сервис <strong>не является</strong> заменой профессиональной медицинской, юридической, финансовой или психологической консультации и не должен использоваться как единственное основание для решений в этих областях.</p>
+    <div class="callout"><strong>Отдельно о медицинских темах:</strong> Сервис осознанно не формирует персональных медицинских рекомендаций. На личные вопросы о диагностике, лечении или приёме препаратов Пользователь получает стандартное разъяснение и рекомендацию обратиться к врачу — без обращения к ИИ-модели по существу вопроса.</div>
+    <p>2.3. Ответственность за решения, принятые на основании диалога с Сервисом, несёт Пользователь.</p>
+
+    <h2><span class="num">3.</span> Правила использования</h2>
+    <p>3.1. Пользователь обязуется использовать Сервис в соответствии с его назначением и действующим законодательством. Пользователю запрещается:</p>
+    <ul>
+      <li>пытаться получить несанкционированный доступ к учётным записям, инфраструктуре или данным других пользователей;</li>
+      <li>использовать Сервис для распространения вредоносного ПО, спама или незаконного контента;</li>
+      <li>вмешиваться в работу Сервиса, обходить установленные лимиты или меры защиты;</li>
+      <li>использовать Сервис для автоматизированного массового обращения (боты, скрипты) без отдельного согласия Администрации;</li>
+      <li>нарушать права третьих лиц, включая интеллектуальные права, при использовании Сервиса.</li>
+    </ul>
+    <p>3.2. Администрация вправе ограничить или прекратить доступ Пользователя к Сервису при нарушении условий настоящего Соглашения.</p>
+
+    <h2><span class="num">4.</span> Подписки и оплата</h2>
+    <p>4.1. Часть функций Сервиса доступна бесплатно (тариф Free) с ограниченными дневными лимитами; расширенные тарифы (Start, Pro, VIP, Ultra) предоставляются на платной основе на месяц, а тарифы Pro, VIP и Ultra — также на год. В платный тариф входят кредиты на каждый расчётный период; к действующей подписке можно докупить пакеты кредитов. Актуальные цены, лимиты и комиссии способа оплаты показываются Пользователю до совершения платежа.</p>
+    <p>4.2. Приём платежей осуществляют партнёрские платёжные шлюзы (оплата банковской картой, через систему быстрых платежей, криптовалютой и другими способами, показанными на странице оплаты). Администрация не получает и не хранит полные реквизиты банковских карт Пользователя.</p>
+    <p>4.3. Возврат денежных средств производится по заявке Пользователя в случаях и порядке, указанных в <a href="refund.html">Политике возврата</a>; кредиты за генерации, не выполненные по причине, не зависящей от Пользователя, возвращаются автоматически в случаях, указанных в той же Политике. Если платёж прошёл некорректно (в том числе недоплата или платёж без создания подписки), Пользователю следует обратиться в службу поддержки, указав номер заказа, — обращение будет рассмотрено вручную.</p>
+    <p>4.4. Незавершённый (неоплаченный) счёт аннулируется автоматически по истечении срока его действия и не требует дополнительных действий от Пользователя.</p>
+    <p id="autorenew">4.5. Принимая настоящее Соглашение и оплачивая подписку способом с автопродлением (рекуррентным платежом), в том числе банковской картой или через систему быстрых платежей (СБП) с автопродлением, Пользователь соглашается с автоматическим продлением подписки и периодическим списанием платы за выбранный тариф в начале каждого расчётного периода до отключения автопродления. Разовые пакеты кредитов и способы оплаты без автопродления автоматически не продлеваются. Актуальная цена тарифа показывается Пользователю до совершения платежа и в уведомлении о предстоящем списании.</p>
+    <p>4.6. Порядок списаний, уведомлений и отключения автопродления определён <a href="recurring.html">Политикой рекуррентных платежей</a>; оплачивая такую подписку, Пользователь даёт <a href="recurring-consent.html">Согласие на рекуррентные платежи</a>. Перед списанием Сервис, как правило, направляет Пользователю уведомление о предстоящем списании — по электронной почте, а если адрес электронной почты не указан — в Telegram.</p>
+    <p>4.7. Пользователь может отключить автопродление в любой момент в настройках учётной записи Сервиса или обратившись в службу поддержки — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>. После отключения дальнейшие списания не производятся. Доступ к тарифу и кредиты текущего расчётного периода сохраняются до конца оплаченного срока. Возврат денежных средств за уже произведённые списания производится в случаях и порядке, указанных в <a href="refund.html">Политике возврата</a>.</p>
+    <p>4.8. Политика возврата, Политика рекуррентных платежей и Согласие на рекуррентные платежи являются неотъемлемыми частями настоящего Соглашения.</p>
+
+    <h2><span class="num">5.</span> Обработка персональных данных</h2>
+    <p>5.1. Администрация обрабатывает персональные данные Пользователя в объёме, необходимом для работы Сервиса. Подробности — в <a href="privacy.html">Политике конфиденциальности</a>, являющейся неотъемлемой частью настоящего Соглашения.</p>
+
+    <h2><span class="num">6.</span> Ответственность сторон</h2>
+    <p>6.1. Сервис предоставляется «как есть». Администрация не несёт ответственности за перерывы в работе, ошибки в ответах ИИ-модели, потерю данных или иные убытки, прямо или косвенно связанные с использованием Сервиса, в максимальных пределах, допустимых законодательством.</p>
+    <p>6.2. Администрация не несёт ответственности за содержание сообщений, отправленных Пользователем в Сервис.</p>
+    <p>6.3. Пользователь несёт полную ответственность за свои действия при использовании Сервиса и их последствия.</p>
+    <p>6.4. Ответы, тексты, изображения, видео, программный код и иные материалы, которые создаёт ИИ-модель (далее — «Результаты»), носят информационный характер. Любые действия на основании Результатов или по предложению Сервиса — в том числе запуск кода, финансовые и иные сделки, публикацию материалов, применение медицинских, юридических и иных советов — Пользователь совершает самостоятельно, по собственному решению и на свой риск. Администрация не несёт ответственности за такие действия и их последствия.</p>
+    <p>6.5. Пользователь самостоятельно отвечает за содержание своих запросов и загружаемых материалов, а также за использование и распространение Результатов, включая соблюдение прав третьих лиц и применимого законодательства.</p>
+    <p>6.6. Результаты не выражают позицию Администрации. Администрация не является их автором, не проверяет и не утверждает их.</p>
+    <p>6.7. Администрация не проводит предварительную ручную проверку (модерацию) запросов Пользователя и Результатов и не отслеживает действия Пользователя за пределами Сервиса; данные в Сервисе обрабатываются в объёме, описанном в <a href="privacy.html">Политике конфиденциальности</a>. В Сервисе работают автоматические фильтры, ограничивающие создание запрещённого контента; их срабатывание или несрабатывание не означает, что Администрация проверила или одобрила конкретный запрос или Результат.</p>
+
+    <h2><span class="num">7.</span> Срок действия и изменение условий</h2>
+    <p>7.1. Соглашение действует бессрочно с момента начала использования Сервиса.</p>
+    <p>7.2. Администрация вправе в одностороннем порядке вносить изменения в Соглашение. Действующая редакция всегда доступна по этому адресу. Продолжение использования Сервиса после публикации изменений означает их принятие.</p>
+
+    <h2><span class="num">8.</span> Разрешение споров</h2>
+    <p>8.1. Деятельность Администрации и настоящее Соглашение регулируются законодательством Российской Федерации. Споры, не урегулированные путём переговоров, разрешаются в порядке, предусмотренном законодательством РФ.</p>
+
+    <h2><span class="num">9.</span> Прочие условия</h2>
+    <p>9.1. Недействительность отдельного положения Соглашения не влечёт недействительности остальных положений.</p>
+    <p>9.2. Во всём, что не урегулировано настоящим Соглашением, стороны руководствуются действующим законодательством.</p>
+
+    <h2><span class="num">10.</span> Контакты</h2>
+    <p>По вопросам, связанным с настоящим Соглашением, обращайтесь в службу поддержки — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a> — или через контакт, указанный в интерфейсе Сервиса.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+      <a href="refund.html">Возврат</a>
+      <a href="recurring.html">Автоплатежи</a>
+      <a href="recurring-consent.html">Согласие</a>
+      <a href="privacy-chrome.html">Расширение Chrome</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="https://app.mozg.world/">Чат</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

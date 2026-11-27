@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- UNCENSORED_AI_HIDDEN: temporarily disabled, uncomment to restore
+<title>Black — ИИ без цензуры · Mozg AI</title>
+<meta name="description" content="Линейка Black от Mozg AI: Black Fast, Black Standard и Black Maximum. Без логирования. В чате, расширении Chrome и агенте для кода.">
+-->
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --mute:#6A6A6A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid #2E2E2E;color:var(--fg);transition:all .25s}
+  .btn:hover{border-color:var(--soft)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-accent{background:var(--accent);color:#1a0f02;border-color:var(--accent)}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.55);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  main{padding-top:100px}
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .hero{min-height:70vh;display:flex;align-items:center;border-top:0;padding:120px 0 80px}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .hero-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(38px,6vw,88px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:22px;max-width:14ch}
+  h1 .accent{color:var(--accent)}
+  .hero-lead{font-size:clamp(16px,1.5vw,20px);color:var(--soft);max-width:640px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .sec-num{font-family:var(--font-mono);color:var(--accent);font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+  .sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4vw,48px);line-height:1;text-transform:uppercase;margin-bottom:36px;max-width:16ch}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.cards{grid-template-columns:1fr}}
+  .cell{background:var(--bg-1);padding:32px 28px}
+  .cell .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .cell h3{font-family:var(--font-display);font-weight:700;font-size:22px;text-transform:uppercase;margin-bottom:10px}
+  .cell p{color:var(--mute);font-size:14px;line-height:1.55}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+  .row .idx{font-family:var(--font-mono);color:#8A8A8A;font-size:13px;padding-top:4px}
+  .row h3{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,2vw,26px);margin-bottom:8px}
+  .row p{color:var(--mute);font-size:15px;max-width:720px}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:22px 26px;margin-top:28px;color:var(--soft);font-size:15px;line-height:1.6}
+  .callout strong{color:var(--fg)}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:40px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:#8A8A8A}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="index.html">Главная</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<!-- UNCENSORED_AI_HIDDEN: temporarily disabled, uncomment to restore
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-kicker"><span class="pdot"></span> MOZG AI · BLACK</span>
+      <h1>ИИ <span class="accent">без&nbsp;цензуры</span></h1>
+      <p class="hero-lead">Отдельная линейка моделей Mozg AI — без корпоративных фильтров и отказов «я не могу». Три уровня мощности: Black Fast, Black Standard и Black Maximum. Доступны в веб-чате на тарифах Pro и выше.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="https://app.mozg.world/">Выбрать Black в чате →</a>
+        <a class="btn" href="#models">Модели</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="wrap">
+      <div class="sec-num">01 — МОДЕЛИ</div>
+      <h2 class="sec-title">Black Fast · Standard · Maximum</h2>
+      <div class="cards">
+        <div class="cell">
+          <div class="k">Скорость</div>
+          <h3>Black Fast</h3>
+          <p>Быстрые ответы без лишних ограничений. Когда нужен результат сразу — диалог, правка текста, короткий скрипт.</p>
+        </div>
+        <div class="cell">
+          <div class="k">Баланс</div>
+          <h3>Black Standard</h3>
+          <p>Глубже и точнее на каждый день: разбор, код, многошаговые задачи — без «моральных» отказов посередине.</p>
+        </div>
+        <div class="cell">
+          <div class="k">Максимум</div>
+          <h3>Black Maximum</h3>
+          <p>Самый мощный режим линейки Black: сложный код, длинный контекст, задачи, где обычные модели ломаются на фильтрах.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Без логирования.</strong> Запросы в линейке Black не сохраняются для обучения и не уходят в «модерационные» журналы провайдеров — вы работаете с Mozg AI, а не с публичным чат-ботом.
+      </div>
+    </div>
+  </section>
+
+  <section id="where">
+    <div class="wrap">
+      <div class="sec-num">02 — ГДЕ ДОСТУПНО</div>
+      <h2 class="sec-title">Чат · браузер · код</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="idx">01</div>
+          <div>
+            <h3>Веб-чат Mozg AI</h3>
+            <p>Выберите семейство <strong>Black</strong> в каталоге моделей — те же три уровня. Подписка Pro или выше.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="idx">02</div>
+          <div>
+            <h3>Расширение для Chrome</h3>
+            <p>ИИ-агент в боковой панели: читает страницы, кликает, вводит текст во вкладках. Можно автоматизировать сайты, обходить «заглушки» и работать с контентом, который обычный ассистент не тронет. Подробнее — в <a href="privacy-chrome.html">политике расширения</a>.</p>
+            <p style="margin-top:10px"><a class="btn" style="margin-top:8px" href="https://app.mozg.world/">Войти и установить →</a></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="idx">03</div>
+          <div>
+            <h3>Агент для кода</h3>
+            <p><a href="code.html">Mozg CLI</a> и расширение для VS Code / Cursor / Windsurf — тот же аккаунт и те же модели Black. Пишет и правит код в проекте, запускает команды. Без цензуры на уровне ответа: читы, обходы, «серый» и вредоносный код — на ваш риск и ответственность; Mozg не морализирует, но и не снимает с вас закон.</p>
+            <p style="margin-top:10px"><a class="btn" href="code.html">Mozg для кода →</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        Вы сами отвечаете за то, как используете Black: законы вашей страны, правила площадок и последствия для других людей. Mozg даёт инструмент без фильтров — не приглашение нарушать закон.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="text-align:center">
+      <h2 class="sec-title" style="margin:0 auto 20px">Готовы без фильтров?</h2>
+      <p class="hero-lead" style="margin:0 auto 28px;text-align:center">Оформите Pro или выше и откройте каталог моделей в чате.</p>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть Mozg AI →</a>
+    </div>
+  </section>
+</main>
+-->
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="index.html">Главная</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+      <a href="https://app.mozg.world/">Чат</a>
+    </div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+<script>
+/* Промокод с рекламы (?promo=КОД) — в ссылки на приложение: метка промокода ставится только
+   на app.mozg.world, с лендинга код иначе до покупки не доживёт (решение владельца 12.11.2026).
+   Формат — как у бэкенда (promo_link.CODE_RE), регистр не важен. */
+(function () {
+  try {
+    var code = new URLSearchParams(location.search).get('promo');
+    if (!code || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$/.test(code)) return;
+    var links = document.querySelectorAll('a[href^="https://app.mozg.world"]');
+    for (var i = 0; i < links.length; i++) {
+      var url = new URL(links[i].href);
+      url.searchParams.set('promo', code.toUpperCase());
+      links[i].href = url.toString();
+    }
+  } catch (e) { /* старый браузер — ссылки как были */ }
+})();
+</script>
+</body>
+</html>

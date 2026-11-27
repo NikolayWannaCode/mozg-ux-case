@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика возврата — Mozg AI</title>
+<meta name="description" content="Политика возврата сервиса Mozg AI: когда возвращаются деньги и кредиты и как подать заявку.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:14px;max-width:18ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:48px 0 16px;display:flex;gap:14px;align-items:baseline}
+  .doc h2 .num{font-family:var(--font-mono);color:var(--accent);font-size:14px;letter-spacing:.1em;flex-shrink:0}
+  .doc h3{font-family:var(--font-display);font-weight:600;font-size:16px;margin:22px 0 8px;color:var(--fg)}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li:last-child{border-bottom:0}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg);font-weight:600}
+  .doc a{word-break:break-word}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  table.dtab td:first-child{color:var(--fg);white-space:nowrap;font-weight:500}
+  @media(max-width:640px){table.dtab, table.dtab tbody, table.dtab tr, table.dtab td{display:block;width:100%}
+    table.dtab thead{display:none}
+    table.dtab tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    table.dtab td{border-bottom:0;padding:2px 0}
+    table.dtab td:first-child{white-space:normal;overflow-wrap:anywhere}}
+
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-copy{color:var(--mute);font-size:13px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-links a:hover{color:var(--fg)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;
+    border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+  .lang-short{display:none}
+  main.wrap{padding-top:112px}
+  .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:430px){
+    :root{--gutter:16px}
+    html,body{overflow-x:clip;max-width:100%}
+    header, .nav{height:56px}
+    .nav{flex-wrap:nowrap;gap:8px;min-width:0}
+    .nav-right{flex-wrap:nowrap;gap:6px;min-width:0}
+    .brand{flex:0 0 auto}
+    .brand img{height:18px}
+    .btn{height:34px;padding:0 10px;font-size:10px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+    .btn-solid:hover{transform:none}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    main.wrap{padding:80px var(--gutter) 0}
+    html{scroll-padding-top:72px}
+    h1,.doc h2{scroll-margin-top:72px}
+    h1{font-size:clamp(20px,6.15vw,25px);max-width:100%;line-height:1.05}
+    .doc,.doc p,.doc li,.doc h2,.doc h3,.doc-meta,.callout,.foot-entity,.foot-links,h1,a{
+      overflow-wrap:anywhere;
+    }
+    .doc h2{min-width:0}
+    table.dtab td,table.dtab th{overflow-wrap:anywhere}
+    table.dtab td:first-child{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="en/refund.html" hreflang="en" lang="en"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Документ</div>
+  <h1>Политика возврата</h1>
+  <p class="doc-meta">Редакция от 16 октября 2026 г. Порядок возврата денежных средств и кредитов за платные функции сервиса <strong style="color:var(--soft)">Mozg AI</strong> (сайт mozg.world, чат app.mozg.world, Telegram-бот).</p>
+
+  <div class="doc">
+    <p>Настоящая Политика возврата (далее — «Политика») является неотъемлемой частью <a href="terms.html">Пользовательского соглашения</a> и определяет, когда и в каком порядке Пользователю возвращаются денежные средства или кредиты за платные функции сервиса Mozg AI (далее — «Сервис»). Сервис предоставляет QUARTETTO INTERNATIONAL LTD (далее — «Администрация»); реквизиты указаны в нижней части страницы.</p>
+
+    <h2><span class="num">1.</span> Термины</h2>
+    <ul>
+      <li><strong>Подписка</strong> — платный тариф Сервиса (Start, Pro, VIP, Ultra), оформленный на месяц (30 дней) или — для тарифов Pro, VIP и Ultra — на год (365 дней), а также платная дополнительная опция, оформляемая на срок.</li>
+      <li><strong>Кредиты</strong> — внутренняя расчётная единица Сервиса, которой оплачиваются генерации. Кредиты не являются денежными средствами и не обмениваются на деньги.</li>
+      <li><strong>Пакет кредитов</strong> — разовая покупка дополнительных кредитов к действующей Подписке.</li>
+      <li><strong>Генерация</strong> — создание изображения, видео, аудио или иного результата по запросу Пользователя, оплачиваемое кредитами.</li>
+    </ul>
+
+    <h2><span class="num">2.</span> За что вносится оплата</h2>
+    <p>2.1. Оплата Подписки или Пакета кредитов — это оплата доступа к цифровому сервису, который предоставляется сразу после зачисления платежа. Цена и итоговая сумма к оплате показываются Пользователю на странице оплаты до подтверждения платежа.</p>
+    <p>2.2. Кредиты Подписки начисляются на каждый расчётный период (месяц). Расчётный период заканчивается по истечении месяца либо раньше — при новой оплате, в том числе при успешном автопродлении. Кредиты, не израсходованные до конца расчётного периода, сгорают и на следующий период не переносятся.</p>
+    <p>2.3. Кредиты Пакета не сгорают по окончании расчётного периода и не имеют срока действия; они используются при действующей Подписке и расходуются после кредитов Подписки.</p>
+
+    <h2><span class="num">3.</span> Автоматический возврат кредитов при сбоях</h2>
+    <p>3.1. На время выполнения Генерации кредиты резервируются. За исключением случаев, указанных в пункте 3.2, если Генерация не выполнена по причине, не зависящей от Пользователя, — например, модель у поставщика недоступна или отказалась выполнять запрос, поставщик сообщил о неудаче или результат не удалось доставить, — резерв снимается и кредиты возвращаются на баланс автоматически. Обращаться в поддержку для этого не нужно.</p>
+    <p>3.2. Кредиты списываются, даже если готового результата у Пользователя нет, когда работа уже была выполнена или начата поставщиком модели и могла быть им оплачена, в частности:</p>
+    <ul>
+      <li>результат был создан, но отклонён проверкой на соответствие правилам использования;</li>
+      <li>заказ был принят поставщиком к исполнению и прерван по иной причине, а поставщик не подтвердил, что эта работа не оплачивается;</li>
+      <li>при рисовании в чате поставщик не вернул результат в отведённое время или вернул пустой ответ.</li>
+    </ul>
+    <p>3.3. Если правка изображения по маске или замена лица вернула кадр без видимых изменений, часть или вся сумма списанных кредитов может быть возвращена автоматически; размер возврата показывается в интерфейсе Сервиса.</p>
+    <p>3.4. Если Пользователь считает, что кредиты списаны ошибочно, он может обратиться в поддержку (раздел 6) — обращение рассматривается вручную.</p>
+
+    <h2><span class="num">4.</span> Возврат денежных средств</h2>
+    <p>4.1. Денежные средства, уплаченные за Подписку или Пакет кредитов, возвращаются по заявке Пользователя в следующих случаях:</p>
+    <ul>
+      <li>платёж прошёл с ошибкой: повторное списание за один и тот же заказ, платёж без зачисления Подписки или кредитов, иная техническая ошибка платежа;</li>
+      <li>Подписка или Пакет кредитов оплачены, но ни один кредит из них не израсходован, — если заявка подана в течение 14 (четырнадцати) календарных дней с даты платежа;</li>
+      <li>прошло списание по автопродлению, которое Пользователь не намеревался продолжать, и кредиты нового расчётного периода не расходовались, — если заявка подана в течение 14 (четырнадцати) календарных дней с даты списания.</li>
+    </ul>
+    <p>4.2. Возврат не производится:</p>
+    <ul>
+      <li>за израсходованные кредиты и выполненные Генерации — в том числе если результат не устроил Пользователя по субъективным причинам;</li>
+      <li>за неиспользованный остаток срока Подписки, если кредиты текущего расчётного периода уже расходовались;</li>
+      <li>за кредиты Подписки, сгоревшие по окончании расчётного периода.</li>
+    </ul>
+    <p>4.3. Возврат по Подписке — полный или частичный — прекращает Подписку: доступ к платному тарифу прекращается, кредиты текущего расчётного периода (а также оплаченные дни, перенесённые с предыдущих оплат) аннулируются, автопродление отключается. Возврат за Пакет кредитов аннулирует кредиты этого Пакета. Возобновить доступ можно новой оплатой.</p>
+    <p>4.4. Сумма возврата не превышает суммы платежа. Возврат производится тем же способом, которым был совершён платёж: на банковскую карту или счёт — через платёжного партнёра, за оплату Telegram Stars — через Telegram. Порядок возврата платежа, совершённого криптовалютой, согласуется с Пользователем индивидуально.</p>
+    <p>4.5. Заявка рассматривается в течение 10 (десяти) рабочих дней с момента получения всех необходимых сведений. Срок зачисления возвращённых средств зависит от банка или платёжной системы Пользователя.</p>
+
+    <h2><span class="num">5.</span> Оспаривание платежа через банк</h2>
+    <p>5.1. Пользователь вправе оспорить платёж через свой банк. Рекомендуем сначала обратиться в поддержку Сервиса — так вопрос решается быстрее.</p>
+    <p>5.2. При открытии спора по платежу автопродление всех Подписок Пользователя отключается. Если банк возвращает Пользователю денежные средства, Подписка, оплаченная оспоренным платежом, прекращается в порядке пункта 4.3.</p>
+
+    <h2><span class="num">6.</span> Как подать заявку</h2>
+    <p>6.1. Заявка на возврат подаётся в службу поддержки Сервиса — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>.</p>
+    <p>6.2. В заявке укажите:</p>
+    <ul>
+      <li>номер заказа — он указан в письме или сообщении об оплате;</li>
+      <li>дату, сумму и способ платежа;</li>
+      <li>учётную запись, с которой выполнен вход в Сервис (Telegram-аккаунт или адрес e-mail);</li>
+      <li>причину возврата.</li>
+    </ul>
+    <p>6.3. Решение по заявке сообщается Пользователю в том же канале, через который она подана.</p>
+
+    <h2><span class="num">7.</span> Изменение Политики и контакты</h2>
+    <p>7.1. Администрация вправе изменять настоящую Политику. Действующая редакция всегда доступна по этому адресу; к платежам применяется редакция, действовавшая на дату платежа.</p>
+    <p>7.2. По вопросам возврата обращайтесь в службу поддержки: <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>.</p>
+
+    <div class="callout">Эта Политика — часть <a href="terms.html">Пользовательского соглашения</a>. Порядок автопродления подписки описан в <a href="recurring.html">Политике рекуррентных платежей</a>.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+      <a href="refund.html">Возврат</a>
+      <a href="recurring.html">Автоплатежи</a>
+      <a href="recurring-consent.html">Согласие</a>
+      <a href="privacy-chrome.html">Расширение Chrome</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="https://app.mozg.world/">Чат</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

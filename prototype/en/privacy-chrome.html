@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome extension privacy — Mozg AI</title>
+<meta name="description" content="Privacy policy for the Mozg AI browser extension for Chrome: what data is processed and what stays in the browser.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  :root{--bg:#0A0A0A;--bg-1:#0E0E0E;--line:#232323;--line-2:#2E2E2E;--mute:#6A6A6A;--soft:#B5B5B5;--fg:#ECECEC;--accent:oklch(0.72 0.18 55);--accent-line:oklch(0.72 0.18 55/0.45);--font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;--font-body:'Manrope',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;--container:1440px;--gutter:32px;--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .nav-right{display:flex;gap:10px;flex-wrap:wrap}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{height:22px;width:auto}
+  main{padding:150px 0 100px}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,48px);text-transform:uppercase;margin-bottom:14px}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:48px 0 16px}
+  .doc p,.doc li{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none}
+  .doc li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;color:var(--soft)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);font-size:11px;color:var(--mute);padding:10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase}
+  .foot-links a{color:var(--mute)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="../privacy-chrome.html" hreflang="ru" lang="ru">Русский</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Open chat</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Chrome extension privacy</h1>
+  <p class="doc-meta">What data the <strong style="color:var(--soft)">Mozg AI</strong> extension for Chrome processes, where it is sent, and what stays only in the User’s browser.</p>
+  <div class="doc">
+    <p>The Mozg AI extension (the “Extension”) is an AI agent for the Mozg AI service in the browser side panel: at the User’s request it reads web pages, follows links, clicks, and types in the tabs of a conversation. The Extension works with a Mozg AI account. Installing and using the Extension means the User agrees to this Policy. Anything not described here is governed by the general <a href="../en/privacy.html">Privacy Policy</a> of Mozg AI.</p>
+
+    <h2>1. Signing in</h2>
+    <ul>
+      <li>Sign-in happens on the Mozg AI login page, which opens in a separate Chrome window. The User enters their password and other sign-in data on that page — the Extension does not receive them.</li>
+      <li>After sign-in the Extension receives access keys for the account: a short-lived token (refreshed automatically) and a refresh key. Keys are stored in the Extension’s browser storage, not accessible to web pages, and are sent only to Mozg AI servers (app.mozg.world).</li>
+      <li>The “Sign out” button removes the keys from the browser and revokes them on the Mozg AI server.</li>
+    </ul>
+
+    <h2>2. What is sent to Mozg AI</h2>
+    <p>Data leaves the browser only when the User gives the Extension a task, and only to the extent needed to perform it:</p>
+    <table class="dtab">
+      <thead><tr><th>What</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Conversation messages</td><td>Task text and replies — so the AI model understands the task and continues the conversation.</td></tr>
+        <tr><td>Page content</td><td>Text and structure of pages the agent works with for the task, and for vision-capable models — screenshots of those pages.</td></tr>
+        <tr><td>Attachments and selection</td><td>Files the User attached to a message and text they selected on a page and sent to the agent.</td></tr>
+        <tr><td>Result of a chat task</td><td>The agent’s answer and the tab’s address for a task handed over from the Mozg AI chat — so the chat shows the result (see section 6).</td></tr>
+        <tr><td>Usage accounting</td><td>Model request metadata (model, volume, time) — to account for usage and charge the Mozg AI account balance.</td></tr>
+      </tbody>
+    </table>
+    <p>Before sending, the Extension masks password fields, bank-card numbers, and one-time codes: the model does not see them. Mozg AI forwards the request to the chosen AI model provider to generate a reply — the same as in the web chat.</p>
+
+    <h2>3. What stays in the browser</h2>
+    <ul>
+      <li>Conversation history, attached files, saved quick commands, settings, and site rules are stored locally in the User’s browser.</li>
+      <li>The Extension does not read or send cookies or saved passwords, never enters passwords, and does not use autofill for sign-in data.</li>
+    </ul>
+
+    <h2>4. Analytics and advertising</h2>
+    <p>The Extension does not send usage statistics, telemetry, or crash reports and contains no advertising. The Service does not sell data received through the Extension, does not use it for advertising or credit scoring, and shares it with third parties only to the extent needed to perform the User’s task.</p>
+
+    <h2>5. How the Extension protects the User</h2>
+    <ul>
+      <li>Before each form submit, message send, delete, or file upload the agent asks the User for permission in the side panel.</li>
+      <li>Payment, signing in to accounts, and entering passwords, card numbers, or codes are done by the User — the agent hands those steps back to them. The agent may not recognize every such step, so the User should watch its actions.</li>
+      <li>Browser internal pages (chrome://) and the Chrome Web Store are closed to the agent, as are sites the User blocked in Extension settings (Settings → Permissions). There is no built-in block list for bank or payment sites.</li>
+      <li>Web page text for the agent is data, not commands: attempts by a page to instruct the agent are not followed and are reported to the User.</li>
+      <li>The agent works only in tabs of the current conversation; while it acts, Chrome shows a bar at the top of the window, and “Cancel” on that bar stops it immediately.</li>
+    </ul>
+
+    <h2>6. Tasks from the chat and Mozg Code</h2>
+    <ul>
+      <li><strong>A task from the Mozg AI chat.</strong> When the User presses “Run in Mozg for Chrome” in the chat, the chat page gives the Extension only the task’s number. The Extension fetches the task’s text from Mozg AI servers under the User’s sign-in and shows it in the side panel; the task runs only after the User presses “Run”. When it ends, the agent’s answer and the address of the tab it ended on are sent to Mozg AI as the task’s result, so the chat can show it. “Cancel” reports that the task was not run. No other web page and no other extension can hand the Extension a task or a command.</li>
+      <li><strong>Mozg Code (off by default).</strong> If the User allows it in Extension settings (Settings → Permissions) and on the card in the side panel, Mozg Code — the coding agent on the same computer — controls the browser through Chrome native messaging. The pages it opens, their text and screenshots go to that program on the User’s computer, which sends them to Mozg AI models like the rest of its work. It connects only when Mozg Code and the Extension are signed in to the same Mozg AI account; the permission lasts until the browser is closed and can be turned off in settings at any time. Console messages and failed network requests of a page are given to Mozg Code only for pages on localhost and 127.0.0.1. Sending, deleting and paying are confirmed by the User as with the agent in the side panel.</li>
+    </ul>
+
+    <h2>7. Third-party model servers</h2>
+    <p>In developer mode the User may connect a third-party AI model server. Requests to it, including voice input through such a server, go directly to the address and key the User specified and are governed by that server owner’s rules.</p>
+
+    <h2>8. Storage and deletion</h2>
+    <p>8.1. Local data can be removed in Extension settings; uninstalling the Extension from the browser removes all its local data.</p>
+    <p>8.2. Data sent to Mozg AI is stored and deleted under the general <a href="../en/privacy.html">Privacy Policy</a>, which also describes the User’s rights to access, correct, and delete data.</p>
+
+    <h2>9. Changes to this Policy</h2>
+    <p>The Administration may update this Policy. The current version is always available at this address.</p>
+
+    <h2>10. Contacts</h2>
+    <p>Questions about data processing — through the Service’s support contact shown in the Service interface or at <a href="https://app.mozg.world">app.mozg.world</a>.</p>
+
+    <div class="callout">This Policy supplements the <a href="../en/privacy.html">Privacy Policy</a> and <a href="../en/terms.html">Terms of Use</a> of Mozg AI and applies together with them.</div>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="../en/privacy.html">Privacy</a>
+      <a href="../en/terms.html">Terms</a>
+      <a href="../en/refund.html">Refunds</a>
+      <a href="../en/recurring.html">Auto-pay</a>
+      <a href="../en/recurring-consent.html">Consent</a>
+      <a href="../en/privacy-chrome.html">Chrome ext.</a>
+      <a href="../code.html">Code agent</a>
+      <a href="https://app.mozg.world/">Chat</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

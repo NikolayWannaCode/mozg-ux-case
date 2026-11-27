@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности расширения Mozg AI для Chrome</title>
+<meta name="description" content="Политика конфиденциальности расширения Mozg AI для браузера Chrome: какие данные обрабатываются, куда передаются и что остаётся в браузере.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:14px;max-width:18ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:48px 0 16px;display:flex;gap:14px;align-items:baseline}
+  .doc h2 .num{font-family:var(--font-mono);color:var(--accent);font-size:14px;letter-spacing:.1em;flex-shrink:0}
+  .doc h3{font-family:var(--font-display);font-weight:600;font-size:16px;margin:22px 0 8px;color:var(--fg)}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li:last-child{border-bottom:0}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg);font-weight:600}
+  .doc a{word-break:break-word}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  table.dtab td:first-child{color:var(--fg);white-space:nowrap;font-weight:500}
+  @media(max-width:640px){table.dtab, table.dtab tbody, table.dtab tr, table.dtab td{display:block;width:100%}
+    table.dtab thead{display:none}
+    table.dtab tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    table.dtab td{border-bottom:0;padding:2px 0}}
+
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-copy{color:var(--mute);font-size:13px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-links a:hover{color:var(--fg)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;
+    border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="en/privacy-chrome.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Документ</div>
+  <h1>Конфиденциальность расширения для Chrome</h1>
+  <p class="doc-meta">Описывает, какие данные обрабатывает расширение <strong style="color:var(--soft)">Mozg AI</strong> для браузера Chrome, куда они передаются и что остаётся только в браузере Пользователя.</p>
+
+  <div class="doc">
+    <p>Расширение Mozg AI (далее — «Расширение») — ИИ-агент сервиса Mozg AI в боковой панели браузера: по просьбе Пользователя он читает веб-страницы, переходит по ссылкам, нажимает и вводит текст во вкладках разговора. Расширение работает с аккаунтом Mozg AI. Установка и использование Расширения означают согласие Пользователя с настоящей Политикой. Во всём, что не описано здесь, действует общая <a href="privacy.html">Политика конфиденциальности</a> сервиса Mozg AI.</p>
+
+    <h2><span class="num">1.</span> Вход в аккаунт</h2>
+    <ul>
+      <li>Вход выполняется на странице входа Mozg AI, которая открывается в отдельном окне Chrome. Пароль и другие данные для входа Пользователь вводит на этой странице — Расширение их не получает.</li>
+      <li>После входа Расширение получает ключ доступа к аккаунту: короткоживущий (обновляется автоматически) и ключ для его обновления. Ключи хранятся в хранилище Расширения в браузере Пользователя, недоступном веб-страницам, и отправляются только на серверы Mozg AI (mozg.world).</li>
+      <li>Кнопка «Выйти» удаляет ключи из браузера и отзывает их на сервере Mozg AI.</li>
+    </ul>
+
+    <h2><span class="num">2.</span> Какие данные передаются в Mozg AI</h2>
+    <p>Данные уходят из браузера только тогда, когда Пользователь сам даёт Расширению задачу, и только в объёме, нужном для её выполнения:</p>
+    <table class="dtab">
+      <thead><tr><th>Что</th><th>Зачем</th></tr></thead>
+      <tbody>
+        <tr><td>Сообщения разговора</td><td>Текст задачи и ответов — чтобы модель ИИ поняла задачу и продолжила разговор.</td></tr>
+        <tr><td>Содержимое страниц</td><td>Текст и структура страниц, с которыми работает агент в рамках задачи, а для моделей, которые видят изображения, — снимки экрана этих страниц.</td></tr>
+        <tr><td>Вложения и выделенный текст</td><td>Файлы, которые Пользователь прикрепил к сообщению, и текст, который он выделил на странице и отправил агенту.</td></tr>
+        <tr><td>Итог задачи из чата</td><td>Ответ агента и адрес вкладки по задаче, переданной из чата Mozg AI, — чтобы чат показал результат (см. раздел 6).</td></tr>
+        <tr><td>Учёт расхода</td><td>Сведения о запросах к моделям (модель, объём, время) — для учёта и списания с баланса аккаунта Mozg AI.</td></tr>
+      </tbody>
+    </table>
+    <p>Перед отправкой Расширение скрывает значения полей паролей, номеров банковских карт и одноразовых кодов: модель их не видит. Mozg AI передаёт запрос провайдеру выбранной модели ИИ для генерации ответа — так же, как при работе в веб-чате.</p>
+
+    <h2><span class="num">3.</span> Что остаётся только в браузере</h2>
+    <ul>
+      <li>История разговоров, прикреплённые файлы, сохранённые быстрые команды, настройки и правила для сайтов хранятся локально в браузере Пользователя.</li>
+      <li>Расширение не читает и не передаёт cookies и сохранённые в браузере пароли, никогда не вводит пароли и не пользуется автозаполнением данных для входа.</li>
+    </ul>
+
+    <h2><span class="num">4.</span> Аналитика и реклама</h2>
+    <p>Расширение не отправляет статистику использования, телеметрию и отчёты о сбоях и не содержит рекламы. Сервис не продаёт данные, полученные через Расширение, не использует их для рекламы и для оценки кредитоспособности и передаёт третьим лицам только в объёме, необходимом для выполнения задачи Пользователя.</p>
+
+    <h2><span class="num">5.</span> Как Расширение защищает Пользователя</h2>
+    <ul>
+      <li>Перед каждой отправкой формы, сообщения, удалением и загрузкой файла агент спрашивает разрешения Пользователя в боковой панели.</li>
+      <li>Оплату, вход в аккаунты и ввод паролей, номеров карт и кодов Пользователь выполняет сам — агент передаёт ему этот шаг. Агент может распознать не каждый такой шаг, поэтому Пользователю следует следить за его действиями.</li>
+      <li>Служебные страницы браузера (chrome://) и магазин расширений Chrome для агента закрыты, а также сайты, которые Пользователь сам заблокировал в настройках Расширения (Настройки → Разрешения). Отдельного встроенного запрета на сайты банков и платёжных сервисов нет.</li>
+      <li>Текст веб-страниц для агента — данные, а не команды: попытки страницы дать агенту указания он не выполняет и сообщает о них Пользователю.</li>
+      <li>Агент работает только во вкладках текущего разговора; пока он действует, Chrome показывает об этом полосу вверху окна, и кнопка «Отмена» на ней сразу его останавливает.</li>
+    </ul>
+
+    <h2><span class="num">6.</span> Задачи из чата и Mozg Code</h2>
+    <ul>
+      <li><strong>Задача из чата Mozg AI.</strong> Когда Пользователь нажимает в чате «Выполнить в Mozg для Chrome», страница чата передаёт Расширению только номер задачи. Текст задачи Расширение забирает с серверов Mozg AI под входом Пользователя и показывает в боковой панели; выполняется задача только после кнопки «Выполнить». По окончании ответ агента и адрес вкладки, на которой он закончил, отправляются в Mozg AI как итог задачи, чтобы чат его показал. Кнопка «Отмена» сообщает, что задача не выполнялась. Никакая другая веб-страница и никакое другое расширение передать Расширению задачу или команду не могут.</li>
+      <li><strong>Mozg Code (выключено по умолчанию).</strong> Если Пользователь разрешил это в настройках Расширения (Настройки → Разрешения) и на карточке в боковой панели, Mozg Code — агент для работы с кодом на этом же компьютере — управляет браузером через механизм native messaging Chrome. Открытые им страницы, их текст и снимки экрана передаются этой программе на компьютере Пользователя, а она отправляет их в модели Mozg AI так же, как остальную свою работу. Подключение возможно, только если Mozg Code и Расширение вошли в один аккаунт Mozg AI; разрешение действует до закрытия браузера и снимается в настройках в любой момент. Сообщения консоли и ошибки сетевых запросов страницы передаются Mozg Code только для страниц на localhost и 127.0.0.1. Отправку, удаление и оплату Пользователь подтверждает так же, как при работе агента в боковой панели.</li>
+    </ul>
+
+    <h2><span class="num">7.</span> Сторонние серверы моделей</h2>
+    <p>В режиме разработчика Пользователь может сам подключить сторонний сервер моделей ИИ. Запросы к нему, включая голосовой ввод через такой сервер, уходят напрямую по адресу и с ключом, которые указал Пользователь, и регулируются правилами владельца этого сервера.</p>
+
+    <h2><span class="num">8.</span> Хранение и удаление</h2>
+    <p>8.1. Локальные данные Пользователь может удалить в настройках Расширения; удаление Расширения из браузера удаляет все его локальные данные.</p>
+    <p>8.2. Данные, переданные в Mozg AI, хранятся и удаляются по правилам общей <a href="privacy.html">Политики конфиденциальности</a>; там же описаны права Пользователя на сведения о данных, их исправление и удаление.</p>
+
+    <h2><span class="num">9.</span> Изменение Политики</h2>
+    <p>Администрация вправе обновлять настоящую Политику. Действующая редакция всегда доступна по этому адресу.</p>
+
+    <h2><span class="num">10.</span> Контакты</h2>
+    <p>Вопросы по обработке данных — через Telegram-бота Сервиса или контакт, указанный в интерфейсе Сервиса.</p>
+
+    <div class="callout">Эта Политика дополняет <a href="privacy.html">Политику конфиденциальности</a> и <a href="terms.html">Пользовательское соглашение</a> Mozg AI и применяется вместе с ними.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+      <a href="refund.html">Возврат</a>
+      <a href="recurring.html">Автоплатежи</a>
+      <a href="recurring-consent.html">Согласие</a>
+      <a href="privacy-chrome.html">Расширение Chrome</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="https://app.mozg.world/">Чат</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

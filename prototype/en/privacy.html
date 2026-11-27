@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Mozg AI</title>
+<meta name="description" content="Mozg AI Privacy Policy: what data is collected, why, and how it is protected.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{display:block;height:22px;width:auto}
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;text-transform:uppercase;margin-bottom:14px;max-width:20ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:48px 0 16px}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg)}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+  .lang-short{display:none}
+  main.wrap{padding-top:112px}
+  .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:430px){
+    :root{--gutter:16px}
+    html,body{overflow-x:clip;max-width:100%}
+    header, .nav{height:56px}
+    .nav{flex-wrap:nowrap;gap:8px;min-width:0}
+    .nav-right{flex-wrap:nowrap;gap:6px;min-width:0}
+    .brand{flex:0 0 auto}
+    .brand img{height:18px}
+    .btn{height:34px;padding:0 10px;font-size:10px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+    .btn-solid:hover{transform:none}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    main.wrap{padding:80px var(--gutter) 0}
+    html{scroll-padding-top:72px}
+    h1,.doc h2{scroll-margin-top:72px}
+    h1{font-size:clamp(20px,6.15vw,25px);max-width:100%;line-height:1.05}
+    .doc,.doc p,.doc li,.doc h2,.doc h3,.doc-meta,.callout,.foot-entity,.foot-links,h1,a{
+      overflow-wrap:anywhere;
+    }
+    .doc h2{min-width:0}
+    table.dtab td,table.dtab th{overflow-wrap:anywhere}
+    table.dtab td:first-child{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="../privacy.html" hreflang="ru" lang="ru"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Open chat</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Legal</div>
+  <h1>Privacy Policy</h1>
+  <p class="doc-meta">Describes what data the <strong>Mozg AI</strong> service (<strong>app.mozg.world</strong>) collects, why it collects it, and how it protects it.</p>
+  <div class="doc">
+<p>Using the Mozg AI service at app.mozg.world (the “Service”) means the User agrees to this Policy. If the User does not agree to its terms, they should stop using the Service.</p>
+
+    <h2>1. What data is collected</h2>
+    <p>How much data is collected depends on how the User signs in and on whether they use paid features.</p>
+    <div class="table-scroll">
+    <table class="dtab">
+      <thead><tr><th>Source</th><th>What is collected</th></tr></thead>
+      <tbody>
+        <tr><td>Sign-in through Telegram</td><td>The Telegram account identifier, username, and the data Telegram passes when authorizing the mini app — used to link the subscription to the account.</td></tr>
+        <tr><td>Conversation with the Service</td><td>Message text and, when sent, files and images — used to generate a reply and to account for usage under the selected plan. Incomplete or damaged images are not kept longer than the time needed to process that particular message.</td></tr>
+        <tr><td>Technical data</td><td>IP address, device and browser type, and request timestamps — used to protect against abuse (for example, a shared daily limit for accounts that are not confirmed through Telegram) and to diagnose failures.</td></tr>
+        <tr><td>Taking out a subscription</td><td>The plan, the payment amount and currency, and the status and identifier of the invoice with the payment partner. Full bank-card details are not sent to the Service and are not stored by it — only the payment partner receives them.</td></tr>
+        <tr><td>Support requests</td><td>The content of the request and the contact the User provided for a reply.</td></tr>
+        <tr><td>Job applications</td><td>Name, Telegram username and/or email address, a GitHub or portfolio link, a cover letter and a CV file — whatever the candidate entered in the form on the <a href="../en/careers.html">careers</a> page.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The User can also enter the Service through the website without a Telegram account. In that case the payment is tied to a one-time access code, not to personal data.</p>
+
+    <h2>2. Why the data is processed</h2>
+    <ul>
+      <li>providing the Service — generating replies and accounting for the plan and daily limits;</li>
+      <li>processing a subscription payment and renewing access;</li>
+      <li>protecting against abuse and fraud (limits, payment checks);</li>
+      <li>replying to support requests;</li>
+      <li>reviewing job applications and contacting candidates about a vacancy;</li>
+      <li>complying with legal requirements where they apply.</li>
+    </ul>
+
+    <h2>3. Medical and other sensitive topics</h2>
+    <p>The Service deliberately does not produce personal medical, legal, or financial recommendations. A personal question of that kind receives a standard explanation instead of a substantive reply from the model. That is a decision of the Service itself, not a result of missing data.</p>
+
+    <h2>4. Who the data is shared with</h2>
+    <p>Data is shared with third parties only to the extent a particular feature needs in order to work:</p>
+    <ul>
+      <li><strong>AI model providers</strong> — the text of the request is sent so a reply can be generated, without the User’s payment data;</li>
+      <li><strong>Payment partners</strong> (cryptocurrency payment gateways and the partner that accepts Faster Payments System / SBP payments) — the data needed to complete a particular payment;</li>
+      <li><strong>Telegram</strong> — to the extent set by the Telegram platform itself when the bot or mini app is used.</li>
+    </ul>
+    <p>The Service does not sell personal data to third parties and does not use it to show advertising.</p>
+
+    <h2>5. Storage and protection</h2>
+    <p>5.1. Technical secrets and access keys are stored separately from the code and are not publicly available. Access to Users’ personal data is limited to the Administration.</p>
+    <p>5.2. Conversations and account data are kept while the User uses the Service, and for a reasonable period afterward, so that requests, payment disputes, and legal requirements can be handled.</p>
+    <p>5.3. Payment does not pass directly through the Service’s infrastructure. Payment partners process it, and they are responsible for protecting the data sent to them.</p>
+    <p>5.4. A job application is passed to the hiring team in a private work chat in Telegram; the CV file is not stored on the website’s servers and is not written to logs. The application is used for recruiting only: it is kept until the candidacy has been reviewed, and no longer than 12 months, and is deleted earlier at the candidate’s request. By sending an application, the candidate consents to this processing of their data.</p>
+
+    <h2>6. Cookies and analytics</h2>
+    <p>The app.mozg.world site does not use advertising cookies or analytics trackers. The web chat uses a technical session cookie only for authorization. Without it, signing in is not possible.</p>
+
+    <h2>7. The User’s rights</h2>
+    <p>The User may ask the Administration for information about the data collected about them, and for that data to be corrected or deleted, to the extent this does not conflict with the Service’s obligations (for example, payment history that must be kept in order to handle a dispute) or with applicable law.</p>
+
+    <h2>8. Changes to this Policy</h2>
+    <p>The Administration may update this Policy. The current version is always available at this address. Material changes may also be announced in the Service.</p>
+
+    <h2>9. Contacts</h2>
+    <p>Questions about the processing of personal data can be sent through <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a> or the contact shown in the Service interface.</p>
+
+    <div class="callout">This Policy is part of the <a href="../en/terms.html">Terms of Use</a> and applies together with them.</div>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="../en/privacy.html">Privacy</a>
+      <a href="../en/terms.html">Terms</a>
+      <a href="../en/refund.html">Refunds</a>
+      <a href="../en/recurring.html">Auto-pay</a>
+      <a href="../en/recurring-consent.html">Consent</a>
+      <a href="../en/privacy-chrome.html">Chrome ext.</a>
+      <a href="../code.html">Code agent</a>
+      <a href="https://app.mozg.world/">Chat</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

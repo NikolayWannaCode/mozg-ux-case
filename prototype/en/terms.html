@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — Mozg AI</title>
+<meta name="description" content="Mozg AI Terms of Use for the website, web chat, and Telegram bot.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{display:block;height:22px;width:auto}
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;text-transform:uppercase;margin-bottom:14px;max-width:20ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:48px 0 16px}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg)}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+  .lang-short{display:none}
+  main.wrap{padding-top:112px}
+  .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:430px){
+    :root{--gutter:16px}
+    html,body{overflow-x:clip;max-width:100%}
+    header, .nav{height:56px}
+    .nav{flex-wrap:nowrap;gap:8px;min-width:0}
+    .nav-right{flex-wrap:nowrap;gap:6px;min-width:0}
+    .brand{flex:0 0 auto}
+    .brand img{height:18px}
+    .btn{height:34px;padding:0 10px;font-size:10px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+    .btn-solid:hover{transform:none}
+    .lang-full{display:none}
+    .lang-short{display:inline}
+    main.wrap{padding:80px var(--gutter) 0}
+    html{scroll-padding-top:72px}
+    h1,.doc h2,#autorenew{scroll-margin-top:72px}
+    h1{font-size:clamp(20px,6.15vw,25px);max-width:100%;line-height:1.05}
+    .doc,.doc p,.doc li,.doc h2,.doc h3,.doc-meta,.callout,.foot-entity,.foot-links,h1,a{
+      overflow-wrap:anywhere;
+    }
+    .doc h2{min-width:0}
+    table.dtab td,table.dtab th{overflow-wrap:anywhere}
+    table.dtab td:first-child{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="../terms.html" hreflang="ru" lang="ru"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Open chat</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Legal</div>
+  <h1>Terms of Use</h1>
+  <p class="doc-meta">Version of 18 November 2026. Effective from the moment of publication. Governs use of the <strong>Mozg AI</strong> service at <strong>app.mozg.world</strong>.</p>
+  <div class="doc">
+<p>These Terms of Use (the “Agreement”) are a public offer and set the terms of use of the <strong>Mozg AI</strong> service (the “Service”), available on <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a> — between the Administration of the Service, QUARTETTO INTERNATIONAL LTD, whose details are shown at the bottom of the page (the “Administration”), and the User (the “User”).</p>
+    <p>By starting to use the Service in any of those forms, the User confirms full and unconditional agreement with these terms. If the User does not agree to the terms, or is not entitled to accept them (including because of the age set by the law of the User’s country), they should stop using the Service immediately.</p>
+
+    <h2>1. Subject of the Agreement</h2>
+    <p>1.1. The Administration gives the User access to the Service and its features on the terms of this Agreement, the current Privacy Policy, and the rules of the particular plan.</p>
+    <p>1.2. The Service provides a dialogue with an AI model: a model chosen for the power the User selects (the subscription tier), accounting for limits and tokens, and an optional add-on that answers from a knowledge base and cites sources, which the User can turn on and off.</p>
+    <p>1.3. The Administration may change the set of features, limits, and plans. The current version is always available on the <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">pricing</a> page and in the Service itself.</p>
+
+    <h2>2. Nature of the Service’s replies</h2>
+    <p>2.1. The Service’s replies are generated by an AI model and are the output of a model, not the position of a real person or organization. They may be incomplete, out of date, or wrong.</p>
+    <p>2.2. The Service <strong>is not</strong> a substitute for professional medical, legal, financial, or psychological advice, and must not be used as the only basis for decisions in those areas.</p>
+    <div class="callout"><strong>Medical topics in particular:</strong> the Service deliberately does not produce personal medical recommendations. On a personal question about diagnosis, treatment, or taking medication, the User receives a standard explanation and a recommendation to see a doctor, without the AI model being asked to address the substance of the question.</div>
+    <p>2.3. The User is responsible for decisions made on the basis of a dialogue with the Service.</p>
+
+    <h2>3. Rules of use</h2>
+    <p>3.1. The User agrees to use the Service in line with its purpose and with applicable law. The User must not:</p>
+    <ul>
+      <li>try to gain unauthorized access to the accounts, infrastructure, or data of other users;</li>
+      <li>use the Service to distribute malware, spam, or illegal content;</li>
+      <li>interfere with the operation of the Service, or bypass the limits or protections that are in place;</li>
+      <li>use the Service for automated bulk requests (bots, scripts) without the Administration’s separate consent;</li>
+      <li>infringe the rights of third parties, including intellectual-property rights, while using the Service.</li>
+    </ul>
+    <p>3.2. The Administration may restrict or end the User’s access to the Service if these terms are breached.</p>
+
+    <h2>4. Subscriptions and payment</h2>
+    <p>4.1. Some features of the Service are free (the Free plan), with limited daily limits. The extended plans (Start, Pro, VIP, and Ultra) are paid and last one month, and the Pro, VIP, and Ultra plans are also available for one year. A paid plan includes credits for each billing period, and credit packs can be bought on top of an active subscription. Current prices, limits, and payment-method fees are shown to the User before the payment is made.</p>
+    <p>4.2. Partner payment gateways accept payments (bank card, the Faster Payments System, cryptocurrency, and the other methods shown on the payment page). The Administration does not receive or store the User’s full bank-card details.</p>
+    <p>4.3. Money is refunded at the User’s request in the cases and in the manner set out in the <a href="../en/refund.html">Refund Policy</a>. Credits for generations that were not completed for a reason outside the User’s control are returned automatically in the cases set out in that same Policy. If a payment went through incorrectly, including an underpayment or a payment that did not create a subscription, the User should contact support and quote the order number. The request will be reviewed by hand.</p>
+    <p>4.4. An unfinished (unpaid) invoice is cancelled automatically when it expires. The User does not need to do anything else.</p>
+    <p id="autorenew">4.5. By accepting this Agreement and paying for a subscription with a recurring method, including a bank card or the Faster Payments System (SBP) with auto-renewal, the User agrees to automatic renewal of the subscription and to periodic debiting of the price of the chosen plan at the start of each billing period until auto-renewal is turned off. One-off credit packs and payment methods without auto-renewal do not renew automatically. The current plan price is shown to the User before the payment is made and in the notice of the upcoming charge.</p>
+    <p>4.6. The order of charges, notices, and turning auto-renewal off is set out in the <a href="../en/recurring.html">Recurring Payments Policy</a>. By paying for such a subscription, the User gives <a href="../en/recurring-consent.html">Consent to Recurring Payments</a>. Before a charge, the Service typically sends the User a notice of the upcoming debit — by email, or in Telegram if no email address is on file.</p>
+    <p>4.7. The User may turn off auto-renewal at any time in the Service account settings or by contacting support — the Telegram bot <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>. After it is turned off, no further charges are made. Access to the plan and the credits of the current billing period remain until the end of the paid term. Refunds of charges already made are issued in the cases and in the manner set out in the <a href="../en/refund.html">Refund Policy</a>.</p>
+    <p>4.8. The Refund Policy, the Recurring Payments Policy, and the Consent to Recurring Payments are integral parts of this Agreement.</p>
+
+    <h2>5. Processing of personal data</h2>
+    <p>5.1. The Administration processes the User’s personal data to the extent the Service needs in order to work. The details are in the <a href="../en/privacy.html">Privacy Policy</a>, which is an integral part of this Agreement.</p>
+
+    <h2>6. Liability</h2>
+    <p>6.1. The Service is provided “as is.” To the fullest extent permitted by law, the Administration is not liable for interruptions, errors in the AI model’s replies, loss of data, or other loss directly or indirectly connected with use of the Service.</p>
+    <p>6.2. The Administration is not liable for the content of messages the User sends to the Service.</p>
+    <p>6.3. The User is fully responsible for their actions while using the Service and for the consequences of those actions.</p>
+    <p>6.4. Answers, texts, images, videos, program code, and other materials created by the AI model (the “Results”) are for information only. Any action based on the Results or suggested by the Service — including running code, financial and other transactions, publishing materials, or applying medical, legal, or other advice — is taken by the User independently, at the User’s own discretion and risk. The Administration is not responsible for such actions or their consequences.</p>
+    <p>6.5. The User is solely responsible for the content of their requests and uploaded materials, and for the use and distribution of the Results, including compliance with the rights of third parties and applicable law.</p>
+    <p>6.6. The Results do not express the position of the Administration. The Administration is not their author and does not review or approve them.</p>
+    <p>6.7. The Administration does not manually pre-review (moderate) the User’s requests or the Results and does not track the User’s actions outside the Service; data in the Service is processed to the extent described in the Privacy Policy. The Service runs automatic filters that restrict the creation of prohibited content; whether or not they are triggered does not mean that the Administration has reviewed or approved a particular request or Result.</p>
+
+    <h2>7. Term and changes to the terms</h2>
+    <p>7.1. The Agreement applies for an indefinite term from the moment the User starts using the Service.</p>
+    <p>7.2. The Administration may change the Agreement on its own. The current version is always available at this address. Continuing to use the Service after changes are published means the User accepts those changes.</p>
+
+    <h2>8. Disputes</h2>
+    <p>8.1. The Administration’s activity and this Agreement are governed by the law of the Russian Federation. Disputes that are not settled by negotiation are resolved in the manner provided by the law of the Russian Federation.</p>
+
+    <h2>9. Other terms</h2>
+    <p>9.1. If one provision of the Agreement is invalid, the remaining provisions stay in force.</p>
+    <p>9.2. Where this Agreement is silent, the parties follow applicable law.</p>
+
+    <h2>10. Contacts</h2>
+    <p>Questions about this Agreement can be sent to support — <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a> — or through the contact shown in the Service interface.</p>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="../en/privacy.html">Privacy</a>
+      <a href="../en/terms.html">Terms</a>
+      <a href="../en/refund.html">Refunds</a>
+      <a href="../en/recurring.html">Auto-pay</a>
+      <a href="../en/recurring-consent.html">Consent</a>
+      <a href="../en/privacy-chrome.html">Chrome ext.</a>
+      <a href="../code.html">Code agent</a>
+      <a href="https://app.mozg.world/">Chat</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

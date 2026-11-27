@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mozg AI — нейросети онлайн: ИИ-чат, генерация картинок и видео</title>
+<meta name="description" content="Чат с нейросетями Claude, GPT, Gemini и DeepSeek, генерация картинок, видео, озвучки и музыки в одном сервисе. Цены в рублях, начать можно бесплатно.">
+<link rel="canonical" href="https://mozg.world/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mozg AI">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://mozg.world/">
+<meta property="og:title" content="Mozg AI — нейросети онлайн: ИИ-чат, генерация картинок и видео">
+<meta property="og:description" content="Чат с нейросетями Claude, GPT, Gemini и DeepSeek, генерация картинок, видео, озвучки и музыки в одном сервисе. Цены в рублях, начать можно бесплатно.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://app.mozg.world">
+<link rel="preload" href="./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/fonts/moripath/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* ===== Шрифты (как на moripath.info): TT Firs Neue — дисплей, Manrope — текст, JetBrains Mono — лейблы ===== */
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-800.woff2') format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  /* ===== Токены moripath.info (:root 1-в-1) ===== */
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313; --bg-3:#181818; --bg-4:#1F1F1F;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  /* ===== Кнопки ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+  .btn-accent{background:var(--accent);color:#1a0f02;border-color:var(--accent)}
+  .btn-accent:hover{transform:scale(1.03);filter:brightness(1.08)}
+
+  /* ===== Шапка ===== */
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.55);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;height:70px;gap:28px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg);flex-shrink:0}
+  .brand img{display:block;height:22px;width:auto}
+  /* НАБРОСОК: якорная навигация по разделам — как у leingpt, стиль Mozg */
+  .nav-links{display:flex;align-items:center;gap:26px;flex-wrap:nowrap;margin-left:auto}
+  .nav-links a{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:500;color:var(--soft);transition:color .25s var(--ease-out);white-space:nowrap}
+  .nav-links a:hover{color:var(--fg-pure)}
+  .nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  @media(max-width:1120px){.nav-links{display:none}}
+
+  /* якоря не прячутся под фиксированной шапкой */
+  section{scroll-margin-top:90px}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:100vh;width:100%;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+  .hero-mask{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(60% 70% at 85% 10%,var(--accent-soft),transparent 70%)}
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:var(--container);padding:0 var(--gutter);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:26px}
+  .hero-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);animation:pulse 2s ease-in-out infinite}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,8.2vw,124px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:26px;max-width:14ch}
+  h1 .accent{color:var(--accent)}
+  .hero-lead{font-size:clamp(16px,1.5vw,20px);color:var(--soft);max-width:560px;font-weight:400;margin-bottom:38px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-foot{position:absolute;left:0;right:0;bottom:26px;z-index:2}
+  .hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:11px}
+
+  /* ===== Секции ===== */
+  section{position:relative;padding:120px 0;border-top:1px solid var(--line)}
+  section.hero{border-top:0}
+  .sec-head{margin-bottom:64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+  @media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:18px}}
+  .sec-num{font-family:var(--font-mono);color:var(--accent);font-size:12px;letter-spacing:.2em;margin-bottom:16px}
+  .sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+  .sec-note{color:var(--mute);max-width:340px;font-size:15px;text-align:right}
+  @media(max-width:760px){.sec-note{text-align:left}}
+
+  /* editorial-строки */
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:64px 1fr;gap:28px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .25s var(--ease-out)}
+  .row:hover{background:linear-gradient(90deg,var(--accent-soft),transparent 60%)}
+  .row .idx{font-family:var(--font-mono);color:var(--mute-2);font-size:13px;padding-top:4px}
+  .row h3{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em;margin-bottom:10px}
+  .row p{color:var(--mute-2);font-size:15px;max-width:640px}
+  .row a{color:var(--accent)}
+  .row a:hover{text-decoration:underline}
+
+  /* минимал карточки */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.cards{grid-template-columns:1fr}}
+  .cell{background:var(--bg-1);padding:36px 30px;transition:background .25s var(--ease-out)}
+  .cell:hover{background:var(--bg-2)}
+  a.cell{display:block;color:inherit;cursor:pointer}
+  .cell .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .cell h3{font-family:var(--font-display);font-weight:700;font-size:24px;text-transform:uppercase;margin-bottom:10px}
+  .cell p{color:var(--mute-2);font-size:14px}
+  .cell .more{display:inline-block;margin-top:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .cell .more:hover{color:var(--accent)}
+  .code-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+
+  /* ===== НАБРОСОК: каталог моделей — раскрывающиеся группы (как у leingpt) ===== */
+  .cat{display:flex;flex-direction:column;gap:14px}
+  .cat-note{color:var(--mute-2);font-size:13px;max-width:720px;margin-bottom:4px}
+  .cat-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-1);overflow:hidden}
+  .cat-group summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr auto 20px;align-items:center;gap:18px;padding:22px 26px;transition:background .25s var(--ease-out)}
+  .cat-group summary::-webkit-details-marker{display:none}
+  .cat-group summary:hover{background:var(--bg-2)}
+  .cat-group summary .g-idx{font-family:var(--font-mono);color:var(--accent);font-size:12px;letter-spacing:.18em}
+  .cat-group summary .g-name{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:-.01em}
+  .cat-group summary .g-count{font-family:var(--font-mono);color:var(--mute-2);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .cat-group summary .g-chev{color:var(--mute);transition:transform .3s var(--ease-out);justify-self:end}
+  .cat-group[open] > summary{border-bottom:1px solid var(--line)}
+  .cat-group[open] > summary .g-chev{transform:rotate(180deg)}
+  .cat-body{padding:24px 26px 26px}
+  .model-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.model-list{grid-template-columns:1fr}}
+  .model-list > div{background:var(--bg-1);padding:13px 18px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;transition:background .25s var(--ease-out)}
+  .model-list > div:hover{background:var(--bg-2)}
+  .model-list dt{font-family:var(--font-mono);font-size:13px;color:var(--fg)}
+  .model-list dd{font-size:12px;color:var(--mute-2);white-space:nowrap}
+  /* второй уровень — подгруппы по вендору (текстовых много) */
+  .cat-sub{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-1);margin-bottom:12px;overflow:hidden}
+  .cat-sub:last-child{margin-bottom:0}
+  .cat-sub summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;transition:background .25s var(--ease-out)}
+  .cat-sub summary::-webkit-details-marker{display:none}
+  .cat-sub summary:hover{background:var(--bg-2)}
+  .cat-sub summary .s-name{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--soft)}
+  .cat-sub summary .s-count{font-family:var(--font-mono);font-size:11px;color:var(--mute)}
+  .cat-sub[open] > summary{border-bottom:1px solid var(--line)}
+  .cat-sub .cat-body{padding:16px 18px 18px}
+
+  /* ===== НАБРОСОК: секция API ===== */
+  .api-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:840px){.api-grid{grid-template-columns:1fr}}
+  .api-facts{background:var(--bg-1);padding:36px 30px}
+  .api-facts ul{list-style:none}
+  .api-facts li{padding:12px 0;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line);display:flex;gap:11px}
+  .api-facts li:last-child{border-bottom:0}
+  .api-facts li::before{content:"→";color:var(--accent);flex-shrink:0}
+  .api-facts li a{color:var(--accent)}
+  .api-facts li a:hover{text-decoration:underline}
+  .api-code{background:#070707;padding:30px 26px;font-family:var(--font-mono);font-size:12.5px;line-height:1.75;color:var(--soft);overflow-x:auto}
+  .api-code .c{color:var(--mute)}
+  .api-code .k{color:var(--accent)}
+
+  /* ===== НАБРОСОК: способы оплаты ===== */
+  .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:840px){.pay-grid{grid-template-columns:repeat(2,1fr)}}
+  .pay-cell{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px 24px;transition:border-color .25s var(--ease-out)}
+  .pay-cell:hover{border-color:var(--line-2)}
+  .pay-cell .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .pay-cell h3{font-family:var(--font-display);font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:10px}
+  .pay-cell p{color:var(--mute-2);font-size:13px}
+  .pay-note{margin-top:22px;color:var(--mute);font-size:13px;max-width:760px;line-height:1.6}
+  .pay-note a{color:var(--soft)}
+  .pay-note a:hover{color:var(--accent)}
+
+  /* подписки */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:840px){.plans{grid-template-columns:1fr}}
+  .plan{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-lg);padding:34px 30px;display:flex;flex-direction:column}
+  .plan.pro{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),transparent 40%),var(--bg-1)}
+  .plan .pname{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--soft)}
+  .plan .price{font-family:var(--font-display);font-weight:800;font-size:44px;letter-spacing:-.02em;margin:14px 0 4px}
+  .plan .price small{font-size:15px;color:var(--mute);font-weight:400;font-family:var(--font-body)}
+  .plan .paynote{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.4}
+  .plan ul{list-style:none;margin:22px 0 28px;flex:1}
+  .plan li{padding:10px 0;color:var(--soft);font-size:14px;display:flex;gap:11px;border-bottom:1px solid var(--line)}
+  .plan li:last-child{border-bottom:0}
+  .plan li::before{content:"→";color:var(--accent);flex-shrink:0}
+
+  /* CTA */
+  .cta{text-align:center;border-top:1px solid var(--line)}
+  .cta h2{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,72px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:20px}
+  .cta h2 .accent{color:var(--accent)}
+  .cta p{color:var(--mute-2);margin-bottom:34px;font-size:17px}
+
+  /* Footer */
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);box-shadow:inset 0 1px 0 hsla(0,0%,100%,.03)}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot-socials{display:flex;align-items:center;gap:16px}
+  .foot-socials .lbl{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--mute)}
+  .socials-row{display:flex;gap:10px}
+  .social-icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--soft);transition:all .25s var(--ease-out);font-size:14px}
+  .social-icon:hover{border-color:var(--accent);color:var(--accent)}
+  .foot-copy{color:var(--mute);font-size:12px}
+  .foot-bottom{max-width:var(--container);margin:32px auto 0;padding-top:24px;
+    border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-legal{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-legal a{color:var(--soft);font-size:13px}
+  .foot-legal a:hover{color:var(--fg-pure)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;
+    border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index-draft.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <!-- НАБРОСОК: панель сверху ведёт к разделам вниз (якоря), Docs — на страницу документации -->
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#chat">Чат</a>
+      <a href="#models">Модели</a>
+      <a href="#studio">Студия</a>
+      <a href="#pricing">Подписки</a>
+      <a href="#api">API</a>
+      <a href="#payment">Оплата</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="https://app.mozg.world/login">Войти</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-mask"></div>
+  <div class="hero-inner">
+    <span class="hero-kicker"><span class="pdot"></span> MOZG AI</span>
+    <h1>Чат, студия<br>и <span class="accent">код</span></h1>
+    <p class="hero-lead">Тексты, код, документы, картинки и видео в одном сервисе. Без лишних отказов и нравоучений.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="https://app.mozg.world/chat">Открыть чат →</a>
+      <a class="btn" href="#chat">Что это</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <span class="mono">Чат · студия · API · код</span>
+      <span class="mono">Дальше ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 01 ЧАТ ==================== -->
+<section id="chat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 — ЧАТ</div>
+        <div class="sec-title">Чат с лучшими<br>ИИ-моделями</div>
+      </div>
+      <p class="sec-note">Mozg сам выбирает модель под задачу. С тарифа Pro модель можно выбрать вручную.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">01</div><div><h3>Ответы, тексты, код, документы</h3><p>Разбор документов и таблиц, ответы на вопросы, тексты и код — в одном окне, без переключения между сервисами.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Telegram-бот</h3><p>Mozg прямо в мессенджере: вопросы и ответы без браузера, подписку можно оплатить в самом боте.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Расширение для Chrome</h3><p>Mozg в боковой панели Chrome. По вашей просьбе читает открытую страницу, переходит по ссылкам, нажимает кнопки и вводит текст. Перед отправкой формы, удалением и загрузкой файла спрашивает разрешение. <a href="privacy-chrome.html">Политика расширения</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 МОДЕЛИ ==================== -->
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 — МОДЕЛИ</div>
+        <div class="sec-title">Все модели —<br>в одном каталоге</div>
+      </div>
+      <p class="sec-note">Раскрыл группу — увидел модели и расход кредитов. Никаких «зайдите в чат, там увидите».</p>
+    </div>
+    <p class="cat-note">Каждый запрос оплачивается кредитами из пакета вашего тарифа. «N кр.» — заполнить реальным расходом из приложения.</p>
+    <div class="cat">
+
+      <details class="cat-group">
+        <summary><span class="g-idx">01</span><strong class="g-name">Текст и код</strong><em class="g-count">18 моделей</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <!-- второй уровень: текстовых много — подгруппы по вендору -->
+          <details class="cat-sub" open>
+            <summary><span class="s-name">Anthropic · Claude</span><span class="s-count">4</span></summary>
+            <div class="cat-body">
+              <dl class="model-list">
+                <div><dt>Claude Opus 5.5</dt><dd>N кр.</dd></div>
+                <div><dt>Claude Sonnet 5.5</dt><dd>N кр.</dd></div>
+                <div><dt>Claude Fable 5.1</dt><dd>N кр.</dd></div>
+                <div><dt>Claude Haiku 4.5</dt><dd>N кр.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cat-sub">
+            <summary><span class="s-name">OpenAI · GPT</span><span class="s-count">2</span></summary>
+            <div class="cat-body">
+              <dl class="model-list">
+                <div><dt>GPT-6</dt><dd>N кр.</dd></div>
+                <div><dt>GPT-5.6</dt><dd>N кр.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cat-sub">
+            <summary><span class="s-name">Google · Gemini</span><span class="s-count">2</span></summary>
+            <div class="cat-body">
+              <dl class="model-list">
+                <div><dt>Gemini 2.5 Pro</dt><dd>N кр.</dd></div>
+                <div><dt>Gemini 2.5 Flash</dt><dd>N кр.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cat-sub">
+            <summary><span class="s-name">xAI · Grok</span><span class="s-count">1</span></summary>
+            <div class="cat-body">
+              <dl class="model-list">
+                <div><dt>Grok 4.6</dt><dd>N кр.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="cat-sub">
+            <summary><span class="s-name">Открытые и другие</span><span class="s-count">9</span></summary>
+            <div class="cat-body">
+              <dl class="model-list">
+                <div><dt>DeepSeek V4</dt><dd>N кр.</dd></div>
+                <div><dt>Kimi K3</dt><dd>N кр.</dd></div>
+                <div><dt>GLM-5.3</dt><dd>N кр.</dd></div>
+                <div><dt>Qwen 3.8 Max</dt><dd>N кр.</dd></div>
+                <div><dt>MiniMax M3</dt><dd>N кр.</dd></div>
+                <div><dt>Nemotron 3 Ultra</dt><dd>N кр.</dd></div>
+                <div><dt>Gemma 4</dt><dd>N кр.</dd></div>
+                <div><dt>Command A</dt><dd>N кр.</dd></div>
+                <div><dt>Llama 3.3</dt><dd>N кр.</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="cat-group">
+        <summary><span class="g-idx">02</span><strong class="g-name">Картинки</strong><em class="g-count">15 моделей</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <dl class="model-list">
+            <div><dt>Nano Banana Pro</dt><dd>N кр.</dd></div>
+            <div><dt>Nano Banana 2.1</dt><dd>N кр.</dd></div>
+            <div><dt>GPT Image 2.5</dt><dd>N кр.</dd></div>
+            <div><dt>Seedream 5.0</dt><dd>N кр.</dd></div>
+            <div><dt>FLUX 3</dt><dd>N кр.</dd></div>
+            <div><dt>FLUX.2</dt><dd>N кр.</dd></div>
+            <div><dt>Ideogram 4.5</dt><dd>N кр.</dd></div>
+            <div><dt>Recraft V4.1</dt><dd>N кр.</dd></div>
+            <div><dt>Grok Imagine Image 2.0</dt><dd>N кр.</dd></div>
+            <div><dt>Qwen Image 3</dt><dd>N кр.</dd></div>
+            <div><dt>Kling Image O3</dt><dd>N кр.</dd></div>
+            <div><dt>Soul 2</dt><dd>N кр.</dd></div>
+            <div><dt>MAI Image 2.5</dt><dd>N кр.</dd></div>
+            <div><dt>Meta Muse</dt><dd>N кр.</dd></div>
+            <div><dt>Z-Image Turbo</dt><dd>N кр.</dd></div>
+          </dl>
+        </div>
+      </details>
+
+      <details class="cat-group">
+        <summary><span class="g-idx">03</span><strong class="g-name">Видео</strong><em class="g-count">17 моделей</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <dl class="model-list">
+            <div><dt>Seedance 2.5</dt><dd>N кр.</dd></div>
+            <div><dt>Seedance 2.0</dt><dd>N кр.</dd></div>
+            <div><dt>Kling 3</dt><dd>N кр.</dd></div>
+            <div><dt>Kling O3</dt><dd>N кр.</dd></div>
+            <div><dt>Veo 3.1</dt><dd>N кр.</dd></div>
+            <div><dt>Wan 3.0</dt><dd>N кр.</dd></div>
+            <div><dt>MiniMax H3</dt><dd>N кр.</dd></div>
+            <div><dt>Hailuo 2.3</dt><dd>N кр.</dd></div>
+            <div><dt>LTX 2.5</dt><dd>N кр.</dd></div>
+            <div><dt>Vidu Q3</dt><dd>N кр.</dd></div>
+            <div><dt>PixVerse V6</dt><dd>N кр.</dd></div>
+            <div><dt>Grok Imagine Video 1.5</dt><dd>N кр.</dd></div>
+            <div><dt>Gemini Omni Flash</dt><dd>N кр.</dd></div>
+            <div><dt>Luma Ray 3.2</dt><dd>N кр.</dd></div>
+            <div><dt>FLUX 3 Video</dt><dd>N кр.</dd></div>
+            <div><dt>Happy Horse</dt><dd>N кр.</dd></div>
+            <div><dt>Cinema Studio 4.0</dt><dd>N кр.</dd></div>
+          </dl>
+        </div>
+      </details>
+
+      <details class="cat-group">
+        <summary><span class="g-idx">04</span><strong class="g-name">Звук и голос</strong><em class="g-count">6 моделей</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <dl class="model-list">
+            <div><dt>MiniMax Speech</dt><dd>N кр.</dd></div>
+            <div><dt>Qwen3-TTS</dt><dd>N кр.</dd></div>
+            <div><dt>ElevenLabs</dt><dd>N кр.</dd></div>
+            <div><dt>MiniMax Music 2</dt><dd>N кр.</dd></div>
+            <div><dt>Stable Audio 2.5</dt><dd>N кр.</dd></div>
+            <div><dt>ACE-Step</dt><dd>N кр.</dd></div>
+          </dl>
+          <p class="cat-note" style="margin-top:14px">Диалоги, смена голоса, дубляж, звуковые эффекты, клонирование голоса.</p>
+        </div>
+      </details>
+
+      <details class="cat-group">
+        <summary><span class="g-idx">05</span><strong class="g-name">Персонажи и движение</strong><em class="g-count">7 моделей</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <dl class="model-list">
+            <div><dt>OmniHuman</dt><dd>N кр.</dd></div>
+            <div><dt>Kling Avatar 2.0</dt><dd>N кр.</dd></div>
+            <div><dt>Wan Speech-to-Video</dt><dd>N кр.</dd></div>
+            <div><dt>Sync 3</dt><dd>N кр.</dd></div>
+            <div><dt>Kling LipSync</dt><dd>N кр.</dd></div>
+            <div><dt>Kling Motion Control</dt><dd>N кр.</dd></div>
+            <div><dt>Genjutsu</dt><dd>N кр.</dd></div>
+          </dl>
+        </div>
+      </details>
+
+      <details class="cat-group">
+        <summary><span class="g-idx">06</span><strong class="g-name">Инструменты</strong><em class="g-count">8</em><i class="g-chev">▾</i></summary>
+        <div class="cat-body">
+          <dl class="model-list">
+            <div><dt>Tripo H3.1 · 3D-модели</dt><dd>N кр.</dd></div>
+            <div><dt>Topaz · апскейл</dt><dd>N кр.</dd></div>
+            <div><dt>SeedVR2 · апскейл</dt><dd>N кр.</dd></div>
+            <div><dt>HDR-конвертация</dt><dd>N кр.</dd></div>
+            <div><dt>Удаление фона (фото и видео)</dt><dd>N кр.</dd></div>
+            <div><dt>Переосвещение</dt><dd>N кр.</dd></div>
+            <div><dt>Luma · рефрейм</dt><dd>N кр.</dd></div>
+            <div><dt>Плавность кадров</dt><dd>N кр.</dd></div>
+          </dl>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 СТУДИЯ ==================== -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 — СТУДИЯ</div>
+        <div class="sec-title">Креативная<br>студия</div>
+      </div>
+      <p class="sec-note">Картинки, видео, озвучка, музыка и 3D-модели. Разделы: кино, реклама, AI Influencer, Genjutsu, эффекты, движение и липсинк.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">01</div><div><h3>Суперкомпьютер</h3><p>Агент в студии. Описываете задачу целиком: сценарий, раскадровка, кадры, озвучка, музыка и монтаж — он собирает ролик.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Навыки</h3><p>Нужный навык включается сам. В чате их 15, в Суперкомпьютере студии — больше 30: исследования, право и финансы, задачи и медиа, ролики, реклама, сценарии.</p></div></div>
+    </div>
+    <div class="cards">
+      <div class="cell"><div class="k">Чат · аналитика</div><h3>Исследования</h3><p>Глубокое исследование, разбор новостей, политический разбор, крипторынок и крипторасследование.</p></div>
+      <div class="cell"><div class="k">Суперкомпьютер · видео</div><h3>Ролики</h3><p>Студия роликов без лица, режиссёр кино, мультипликатор, озвучка, монтаж клипов, рестайл видео, новый ракурс, генерация звука.</p></div>
+      <div class="cell"><div class="k">Суперкомпьютер · маркетинг</div><h3>Реклама</h3><p>UGC-студия, размножитель рекламы, карточки и листинги маркетплейсов, рекламные тексты, предметный фотограф, создание бренда.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 ПОДПИСКИ ==================== -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 — ПОДПИСКИ</div>
+        <div class="sec-title">Тарифы</div>
+      </div>
+      <p class="sec-note">Каждый платный тариф — пакет кредитов на месяц, без лимита сообщений. Не хватило — докупите от 500 до 50&nbsp;000 кредитов за раз.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="pname">Free</div>
+        <div class="price">0₽</div>
+        <div class="paynote">Без карты, без срока и без регистрации.</div>
+        <ul><li>Чат Mozg на мощности «Быстрый»</li><li>2 сообщения в день</li><li>История диалогов</li><li>Без генерации картинок и видео</li><li>Без документов — они с тарифа Start</li></ul>
+        <a class="btn" style="width:100%" href="https://app.mozg.world/">Начать бесплатно</a>
+      </div>
+      <div class="plan">
+        <div class="pname">Start</div>
+        <div class="price">800₽<small> /мес</small></div>
+        <div class="paynote">Оплата помесячно.</div>
+        <ul><li>750 кредитов в месяц</li><li>Без лимита сообщений — в рамках пакета</li><li>Мощность «Быстрый»</li><li>Все модели студии: картинки, видео, звук, 3D</li><li>Документы и файлы · API-ключи</li></ul>
+        <a class="btn" style="width:100%" href="https://app.mozg.world/">Оформить Start</a>
+      </div>
+      <div class="plan pro">
+        <div class="pname">Pro</div>
+        <div class="price">2100₽<small> /мес</small></div>
+        <div class="paynote"><b>или 21&nbsp;000₽ за год</b> — это 1750₽ в месяц, два месяца в подарок</div>
+        <ul><li>2&nbsp;000 кредитов в месяц</li><li>Без лимита сообщений — в рамках пакета</li><li>Мощности «Быстрый» и «Стандарт», режим High Effort</li><li>Выбор модели вручную</li><li>Всё, что есть в Start</li></ul>
+        <a class="btn btn-accent" style="width:100%" href="https://app.mozg.world/">Оформить Pro</a>
+      </div>
+      <div class="plan">
+        <div class="pname">VIP</div>
+        <div class="price">5000₽<small> /мес</small></div>
+        <div class="paynote"><b>или 50&nbsp;000₽ за год</b> — это 4167₽ в месяц, два месяца в подарок</div>
+        <ul><li>6&nbsp;100 кредитов в месяц</li><li>Без лимита сообщений — в рамках пакета</li><li>Все мощности, включая «Максимум» и High Effort</li><li>Выбор модели вручную</li><li>Всё, что есть в Pro</li></ul>
+        <a class="btn" style="width:100%" href="https://app.mozg.world/">Оформить VIP</a>
+      </div>
+      <div class="plan">
+        <div class="pname">Ultra</div>
+        <div class="price">16&nbsp;900₽<small> /мес</small></div>
+        <div class="paynote"><b>или 167&nbsp;900₽ за год</b> — это 13&nbsp;992₽ в месяц</div>
+        <ul><li>21&nbsp;200 кредитов в месяц — для активной генерации видео и картинок</li><li>Без лимита сообщений — в рамках пакета</li><li>Все мощности, включая «Максимум» и High Effort</li><li>Выбор модели вручную</li><li>Всё, что есть в VIP</li></ul>
+        <a class="btn" style="width:100%" href="https://app.mozg.world/">Оформить Ultra</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 API ==================== -->
+<section id="api">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 — API</div>
+        <div class="sec-title">API для<br>разработчиков</div>
+      </div>
+      <p class="sec-note">Модели Mozg — в вашем коде. Работает на подписке: запросы оплачиваются кредитами пакета, как сообщения в чате.</p>
+    </div>
+    <div class="api-grid">
+      <div class="api-facts">
+        <ul>
+          <li>OpenAI- и Anthropic-совместимый API — официальный SDK, меняется только base_url</li>
+          <li>Ключ — в приложении: профиль → «API-ключи», с тарифа Start</li>
+          <li>Оплата кредитами пакета тарифа — без предоплаты и счетов</li>
+          <li>Каждый ответ несёт X-Request-Id — для поддержки и разбора</li>
+          <li>Руководство, примеры и список моделей — <a href="docs.html">в документации</a></li>
+        </ul>
+      </div>
+      <div class="api-code"><span class="c"># Python · официальный SDK OpenAI</span><br>
+from openai import OpenAI<br><br>
+client = OpenAI(<br>
+&nbsp;&nbsp;base_url=<span class="k">"https://api.mozg.world/v1"</span>,<br>
+&nbsp;&nbsp;api_key=<span class="k">"ваш-ключ-из-профиля"</span>,<br>
+)<br><br>
+resp = client.chat.completions.create(<br>
+&nbsp;&nbsp;model=<span class="k">"claude-opus-5.5"</span>,<br>
+&nbsp;&nbsp;messages=[{"role": "user",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"content": "Привет!"}]<br>
+)<br><br>
+print(resp.choices[0].message.content)</div>
+    </div>
+    <div class="code-cta">
+      <a class="btn btn-accent" href="docs-api.html">Документация API →</a>
+      <a class="btn" href="docs.html">Все документы →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06 ОПЛАТА ==================== -->
+<section id="payment">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">06 — ОПЛАТА</div>
+        <div class="sec-title">Способы<br>оплаты</div>
+      </div>
+      <p class="sec-note">Платите как удобно. Возврат — тем же способом, которым платили.</p>
+    </div>
+    <div class="pay-grid">
+      <div class="pay-cell"><div class="k">Основной</div><h3>Банковская карта</h3><p>Visa, Mastercard, МИР. Единственный способ с автопродлением подписки.</p></div>
+      <div class="pay-cell"><div class="k">Быстро</div><h3>СБП</h3><p>Система быстрых платежей по QR или телефону. Подписка продлевается вручную.</p></div>
+      <div class="pay-cell"><div class="k">Без границ</div><h3>Криптовалюта</h3><p>Оплата криптой. Порядок возврата согласуется индивидуально.</p></div>
+      <div class="pay-cell"><div class="k">В мессенджере</div><h3>Telegram Stars</h3><p>Оплата прямо в Telegram-боте. Возврат — через Telegram.</p></div>
+    </div>
+    <p class="pay-note">Автопродление подключается только при оплате банковской картой; при оплате через СБП, криптовалютой или Telegram Stars подписка продлевается вручную, новой оплатой. Подробности — в <a href="recurring.html">политике рекуррентных платежей</a> и <a href="refund.html">политике возврата</a>.</p>
+  </div>
+</section>
+
+<!-- ==================== 07 КОД ==================== -->
+<section id="code">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">07 — MOZG ДЛЯ КОДА · БЕТА</div>
+        <div class="sec-title">ИИ-агент<br>для кода</div>
+      </div>
+      <p class="sec-note">Читает проект, пишет и правит код, запускает команды и тесты — и спрашивает разрешения перед рискованными действиями.</p>
+    </div>
+    <div class="cards">
+      <div class="cell"><div class="k">Терминал</div><h3>Mozg CLI</h3><p>Агент в командной строке для macOS, Linux и Windows. Ставится одной командой.</p><a class="more" href="code.html#cli">Установка →</a></div>
+      <div class="cell"><div class="k">VS Code · Cursor · Windsurf</div><h3>Расширение</h3><p>Тот же агент в боковой панели редактора. Вход — кнопкой «Войти в Mozg AI».</p><a class="more" href="code.html#editor">Установка →</a></div>
+      <div class="cell"><div class="k">Оплата</div><h3>Из подписки</h3><p>Модели вашего тарифа, расход из пакета подписки — как в чате. API-ключи не нужны. Только платные тарифы.</p><a class="more" href="code.html#faq">Вопросы →</a></div>
+    </div>
+    <div class="code-cta"><a class="btn btn-accent" href="code.html">Подробнее об агенте →</a></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Откройте <span class="accent">чат</span></h2>
+    <p>Первый диалог — бесплатно, без регистрации.</p>
+    <a class="btn btn-solid" href="https://app.mozg.world/chat">Открыть чат →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index-draft.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-socials">
+      <span class="lbl">Сервисы</span>
+      <div class="socials-row">
+        <a class="social-icon" href="index-draft.html" title="Платформа">◆</a>
+        <a class="social-icon" href="https://app.mozg.world" title="Чат">◇</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 Mozg AI</div>
+    <div class="foot-legal">
+      <a href="code.html">Агент для кода</a>
+      <a href="docs.html">Документация и API</a>
+      <a href="careers.html">Вакансии</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Пользовательское соглашение</a>
+      <a href="refund.html">Политика возврата</a>
+      <a href="recurring.html">Политика рекуррентных платежей</a>
+      <a href="recurring-consent.html">Согласие на рекуррентные платежи</a>
+      <a href="privacy-chrome.html">Конфиденциальность расширения для Chrome</a>
+      <a href="en/terms.html" hreflang="en" lang="en">Legal documents (English)</a>
+    </div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+<script>
+/* Промокод с рекламы (?promo=КОД) — в ссылки на приложение. */
+(function () {
+  try {
+    var code = new URLSearchParams(location.search).get('promo');
+    if (!code || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$/.test(code)) return;
+    var links = document.querySelectorAll('a[href^="https://app.mozg.world"]');
+    for (var i = 0; i < links.length; i++) {
+      var url = new URL(links[i].href);
+      url.searchParams.set('promo', code.toUpperCase());
+      links[i].href = url.toString();
+    }
+  } catch (e) { /* старый браузер — ссылки как были */ }
+})();
+</script>
+</body>
+</html>

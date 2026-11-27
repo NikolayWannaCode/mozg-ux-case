@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика рекуррентных платежей — Mozg AI</title>
+<meta name="description" content="Политика рекуррентных платежей сервиса Mozg AI: как работает автопродление подписки, уведомления и отключение.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('./assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('./assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('./assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:14px;max-width:18ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:48px 0 16px;display:flex;gap:14px;align-items:baseline}
+  .doc h2 .num{font-family:var(--font-mono);color:var(--accent);font-size:14px;letter-spacing:.1em;flex-shrink:0}
+  .doc h3{font-family:var(--font-display);font-weight:600;font-size:16px;margin:22px 0 8px;color:var(--fg)}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li:last-child{border-bottom:0}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg);font-weight:600}
+  .doc a{word-break:break-word}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  table.dtab td:first-child{color:var(--fg);white-space:nowrap;font-weight:500}
+  @media(max-width:640px){table.dtab, table.dtab tbody, table.dtab tr, table.dtab td{display:block;width:100%}
+    table.dtab thead{display:none}
+    table.dtab tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    table.dtab td{border-bottom:0;padding:2px 0}}
+
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-copy{color:var(--mute);font-size:13px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-links a:hover{color:var(--fg)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;
+    border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="en/recurring.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Документ</div>
+  <h1>Политика рекуррентных платежей</h1>
+  <p class="doc-meta">Редакция от 23 октября 2026 г. Как работает автопродление подписки <strong style="color:var(--soft)">Mozg AI</strong>: что и когда списывается, как об этом сообщается и как автопродление отключить.</p>
+
+  <div class="doc">
+    <p>Настоящая Политика рекуррентных платежей (далее — «Политика») является неотъемлемой частью <a href="terms.html">Пользовательского соглашения</a> и описывает порядок автоматического продления платной подписки на сервис Mozg AI (далее — «Сервис») путём регулярных списаний с банковской карты Пользователя. Сервис предоставляет QUARTETTO INTERNATIONAL LTD (далее — «Администрация»); реквизиты указаны в нижней части страницы.</p>
+
+    <h2><span class="num">1.</span> Термины</h2>
+    <ul>
+      <li><strong>Рекуррентный платёж</strong> — списание с банковской карты Пользователя без повторного ввода её реквизитов, на основании ранее данного Пользователем согласия.</li>
+      <li><strong>Автопродление</strong> — продление Подписки на следующий срок за счёт рекуррентного платежа.</li>
+      <li><strong>Подписка</strong> — платный тариф Сервиса (Start, Pro, VIP, Ultra), оформленный на месяц (30 дней) или — для тарифов Pro, VIP и Ultra — на год (365 дней), а также платная дополнительная опция, оформляемая на срок.</li>
+      <li><strong>Платёжный партнёр</strong> — организация, которая принимает платежи по банковским картам и проводит рекуррентные платежи.</li>
+    </ul>
+
+    <h2><span class="num">2.</span> Что входит в Подписку</h2>
+    <p>2.1. На каждый расчётный период (месяц) Подписки начисляются кредиты, которыми оплачиваются генерации. Количество кредитов на расчётный период по состоянию на дату настоящей редакции:</p>
+    <table class="dtab">
+      <thead><tr><th>Тариф</th><th>Кредитов на расчётный период</th></tr></thead>
+      <tbody>
+        <tr><td>Start</td><td>750 кредитов</td></tr>
+        <tr><td>Pro</td><td>2000 кредитов</td></tr>
+        <tr><td>VIP</td><td>6100 кредитов</td></tr>
+        <tr><td>Ultra</td><td>21200 кредитов</td></tr>
+      </tbody>
+    </table>
+    <p>Для Подписки VIP и Ultra, оплаченной по цене, действовавшей до 23 октября 2026 г. (в том числе при автопродлении годовой Подписки на сумму первоначальной оплаты), количество кредитов на расчётный период остаётся прежним: VIP — 5333, Ultra — 18333.</p>
+    <p>2.2. Кредиты, не израсходованные до конца расчётного периода, сгорают и на следующий период не переносятся. Расчётный период заканчивается по истечении месяца либо раньше — при новой оплате, в том числе при успешном автопродлении (пункт 5.1). Годовая Подписка состоит из двенадцати расчётных периодов, в каждом из которых начисляется полный объём кредитов тарифа.</p>
+    <p>2.3. Пакеты кредитов (750, 1900 и 5500 кредитов) покупаются разово к действующей Подписке и автоматически не продлеваются. Их кредиты не сгорают и не имеют срока действия; они используются при действующей Подписке и расходуются после кредитов Подписки.</p>
+    <p>2.4. Состав тарифов и цены могут изменяться; актуальные условия указаны на сайте и в Сервисе. Бесплатный тариф Free оплаты не требует и не продлевается.</p>
+
+    <h2><span class="num">3.</span> Когда действует автопродление</h2>
+    <p>3.1. Автопродление доступно только при оплате Подписки банковской картой. При оплате через систему быстрых платежей (СБП), криптовалютой или Telegram Stars автоматические списания невозможны: Подписка продлевается вручную, новой оплатой.</p>
+    <p>3.2. Автопродление подключается при оплате Подписки банковской картой, когда на странице оплаты указано, что Подписка будет продлеваться автоматически. Совершая такой платёж, Пользователь принимает <a href="recurring-consent.html">Согласие на рекуррентные платежи</a> и настоящую Политику.</p>
+    <p>3.3. Реквизиты карты Пользователь вводит на стороне платёжного партнёра. Сервис их не получает и не хранит; для последующих списаний используется идентификатор, выданный платёжным партнёром.</p>
+
+    <h2><span class="num">4.</span> Сумма и периодичность списаний</h2>
+    <p>4.1. <strong>Месячная Подписка</strong> продлевается раз в 30 дней. Сумма списания равна цене месячного тарифа, действующей на день списания и указанной на сайте и в Сервисе. Скидки и специальные условия первой покупки на продление не распространяются.</p>
+    <p>4.2. <strong>Годовая Подписка</strong> (тарифы Pro, VIP, Ultra) продлевается раз в 365 дней. Сумма списания равна сумме, уплаченной при оформлении годовой Подписки.</p>
+    <p>4.3. Дополнительные платные опции с автопродлением продлеваются отдельными списаниями на условиях, показанных при их оформлении.</p>
+    <p>4.4. Сумма и дата ближайшего списания за тариф указываются в уведомлении о предстоящем списании (раздел 5).</p>
+
+    <h2><span class="num">5.</span> Сроки списаний и уведомления</h2>
+    <p>5.1. Первая попытка списания выполняется за сутки до окончания оплаченного срока. Оставшиеся дни текущего срока при этом не теряются: новый срок прибавляется к ним. Успешное списание сразу открывает новый расчётный период с полным объёмом кредитов тарифа; неизрасходованные кредиты завершившегося периода сгорают в этот момент.</p>
+    <p>5.2. Перед списанием Сервис, как правило, направляет Пользователю уведомление о предстоящем списании — по электронной почте, а если адрес электронной почты не указан — в Telegram. Уведомление о продлении тарифа содержит дату и сумму списания.</p>
+    <p>5.3. После успешного списания Пользователь получает подтверждение с суммой, номером заказа, новым сроком Подписки и датой следующего списания.</p>
+
+    <h2><span class="num">6.</span> Если списание не прошло</h2>
+    <p>6.1. Если банк отклонил списание, Сервис может выполнить несколько повторных попыток в течение нескольких дней. О неудачной попытке и дате следующей Пользователь получает уведомление.</p>
+    <p>6.2. Оплаченный срок при этом не сокращается. Если к моменту его окончания списание не прошло, доступ к платному тарифу прекращается; если одна из последующих попыток проходит, Подписка продлевается.</p>
+    <p>6.3. Если повторные попытки не прошли — или сразу, если банк сообщил, что карта не может быть использована (например, срок её действия истёк или она заблокирована), — автопродление отключается, о чём Пользователь получает уведомление. Чтобы продолжить пользоваться тарифом, Подписку нужно оплатить вручную; новая оплата банковской картой подключает автопродление заново.</p>
+    <p>6.4. Отказ в списании по причине, возникшей на стороне Сервиса или платёжного партнёра, не приводит к отключению автопродления.</p>
+
+    <h2><span class="num">7.</span> Как отключить автопродление</h2>
+    <p>7.1. Пользователь может отключить автопродление в любой момент, обратившись в службу поддержки Сервиса — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>. В обращении укажите учётную запись, с которой выполнен вход в Сервис, и тариф.</p>
+    <p>7.2. Отключение выполняется службой поддержки вручную, поэтому рекомендуем обращаться не позднее чем за двое суток до окончания оплаченного срока. Если списание прошло после обращения Пользователя об отключении, списанная сумма возвращается в полном объёме; в остальных случаях возврат производится в порядке <a href="refund.html">Политики возврата</a>.</p>
+    <p>7.3. После отключения дальнейшие списания не производятся. Доступ к тарифу и кредиты текущего расчётного периода сохраняются до конца оплаченного срока.</p>
+    <p>7.4. Автопродление также отключается автоматически:</p>
+    <ul>
+      <li>при привязке Telegram-аккаунта к учётной записи веб-чата — Пользователь получает уведомление и при желании оформляет Подписку заново;</li>
+      <li>при возврате платежа или открытии спора по платежу через банк — в порядке <a href="refund.html">Политики возврата</a>;</li>
+      <li>после неудачных попыток списания — в порядке раздела 6;</li>
+      <li>по истечении срока действия разрешения на списания, оформленного у платёжного партнёра (не более трёх лет с даты оплаты);</li>
+      <li>а также в иных случаях, когда продление тарифа или опции становится невозможным, — с уведомлением Пользователя.</li>
+    </ul>
+
+    <h2><span class="num">8.</span> Смена тарифа и повторная покупка</h2>
+    <p>8.1. Каждая новая оплата — в том числе повторная покупка того же тарифа — сразу открывает новый расчётный период с полным объёмом кредитов тарифа. Кредиты, не израсходованные в предыдущем расчётном периоде, при этом не переносятся.</p>
+    <p>8.2. Оставшиеся оплаченные дни не теряются: они прибавляются к новому сроку. При переходе на более высокий тариф оставшиеся дни пересчитываются пропорционально стоимости дня прежнего и нового тарифа.</p>
+    <p>8.3. Переход на более низкий тариф во время действия более высокого недоступен.</p>
+
+    <h2><span class="num">9.</span> Возвраты</h2>
+    <p>Возврат денежных средств за списания по автопродлению производится в порядке и в случаях, указанных в <a href="refund.html">Политике возврата</a>.</p>
+
+    <h2><span class="num">10.</span> Изменение Политики и контакты</h2>
+    <p>10.1. Администрация вправе изменять настоящую Политику. Действующая редакция всегда доступна по этому адресу.</p>
+    <p>10.2. По вопросам автопродления обращайтесь в службу поддержки: <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>.</p>
+
+    <div class="callout">Эта Политика — часть <a href="terms.html">Пользовательского соглашения</a> и применяется вместе с <a href="recurring-consent.html">Согласием на рекуррентные платежи</a> и <a href="refund.html">Политикой возврата</a>.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+      <a href="refund.html">Возврат</a>
+      <a href="recurring.html">Автоплатежи</a>
+      <a href="recurring-consent.html">Согласие</a>
+      <a href="privacy-chrome.html">Расширение Chrome</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="https://app.mozg.world/">Чат</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>

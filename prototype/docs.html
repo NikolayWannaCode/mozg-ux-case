@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документация — API, модели, Mozg Code и студия — Mozg AI</title>
+<meta name="description" content="Документация Mozg AI: OpenAI- и Anthropic-совместимый API на вашей подписке, API-ключи, модели, кредиты и лимиты, коды ошибок, Mozg Code и студия.">
+<link rel="canonical" href="https://mozg.world/docs">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mozg AI">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://mozg.world/docs">
+<meta property="og:title" content="Документация — API, модели, Mozg Code и студия — Mozg AI">
+<meta property="og:description" content="Документация Mozg AI: OpenAI- и Anthropic-совместимый API на вашей подписке, API-ключи, модели, кредиты и лимиты, коды ошибок, Mozg Code и студия.">
+<meta name="twitter:card" content="summary">
+<style>
+  /* Шрифты и токены — 1-в-1 с index.html и /code. Пути к ассетам абсолютные: страница отдаётся по /docs. */
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('assets/fonts/moripath/manrope-800.woff2') format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313; --bg-3:#181818; --bg-4:#1F1F1F;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px; --radius-lg:22px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  @media(max-width:640px){:root{--gutter:16px}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  ::selection{background:var(--accent-soft);color:var(--fg-pure)}
+  [id]{scroll-margin-top:90px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;transition:all .25s var(--ease-out);background:none}
+  .btn:hover{border-color:var(--soft)}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-solid:hover{transform:scale(1.03);background:#fff}
+  .btn-accent{background:var(--accent);color:#1a0f02;border-color:var(--accent)}
+  .btn-accent:hover{transform:scale(1.03);filter:brightness(1.08)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:inline-flex;align-items:center;color:var(--fg)}
+  .brand img{display:block;height:22px;width:auto}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  @media(max-width:560px){.nav-right .btn:not(.btn-solid){display:none}}
+
+  /* Hero — как на /code: компактнее, это справочник */
+  .hero{padding:160px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 85% 10%,var(--accent-soft),transparent 70%)}
+  .hero .wrap{position:relative}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:26px}
+  .hero-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);animation:pulse 2s ease-in-out infinite}
+  .beta{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;padding:3px 10px;vertical-align:middle}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,7.6vw,96px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:26px;max-width:16ch}
+  h1 .accent{color:var(--accent)}
+  .hero-lead{font-size:clamp(16px,1.5vw,20px);color:var(--soft);max-width:700px;margin-bottom:38px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .cell{background:var(--bg-1);padding:30px 26px;transition:background .25s var(--ease-out);display:flex;flex-direction:column;min-width:0}
+  .cell:hover{background:var(--bg-2)}
+  .cell .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+  .cell h3{font-family:var(--font-display);font-weight:700;font-size:22px;text-transform:uppercase;margin-bottom:10px}
+  .cell p{color:var(--mute-2);font-size:14px;margin-bottom:10px}
+  .cell .more{margin-top:auto;padding-top:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .cell .more:hover{color:var(--accent)}
+
+  /* Раскладка справочника: оглавление слева, текст справа */
+  .docs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:72px 0 110px;border-top:1px solid var(--line)}
+  @media(max-width:1000px){.docs{grid-template-columns:1fr;gap:28px;padding-top:40px}}
+  .toc{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 120px);overflow:auto}
+  .toc .lbl{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--mute);margin-bottom:14px}
+  .toc ol{list-style:none;border-left:1px solid var(--line)}
+  .toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:1px solid transparent;color:var(--mute-2);font-size:14px;transition:color .2s,border-color .2s}
+  .toc a .n{font-family:var(--font-mono);font-size:11px;color:var(--mute);margin-right:8px}
+  .toc a:hover{color:var(--fg)}
+  .toc a.on{color:var(--fg-pure);border-left-color:var(--accent)}
+  .toc a.on .n{color:var(--accent)}
+  @media(max-width:1000px){
+    .toc{position:static;max-height:none}
+    .toc ol{display:flex;flex-wrap:wrap;gap:8px;border-left:0}
+    .toc a{border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;margin:0;font-size:13px}
+    .toc a.on{border-color:var(--accent)}
+  }
+
+  .doc{min-width:0;max-width:880px}
+  .doc>section{padding:0 0 72px;margin:0 0 72px;border-bottom:1px solid var(--line)}
+  .doc>section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .sec-num{font-family:var(--font-mono);color:var(--accent);font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+  .doc h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:22px}
+  .doc h3{font-family:var(--font-display);font-weight:600;font-size:clamp(19px,2vw,23px);letter-spacing:-.01em;margin:40px 0 12px;color:var(--fg-pure)}
+  .doc h3 .m{font-family:var(--font-mono);font-size:.62em;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent-line);border-radius:6px;padding:2px 7px;margin-right:10px;vertical-align:middle}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc p.small,.small{color:var(--mute-2);font-size:14px}
+  .doc ul.list,.doc ol.list{margin:0 0 16px 0;padding-left:0;list-style:none}
+  .doc ul.list>li,.doc ol.list>li{position:relative;padding:6px 0 6px 26px;color:var(--soft);font-size:15px}
+  .doc ul.list>li::before{content:"→";color:var(--accent);position:absolute;left:0;top:6px}
+  .doc ol.list{counter-reset:s}
+  .doc ol.list>li{counter-increment:s;padding-left:40px}
+  .doc ol.list>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:8px;font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+  .doc strong{color:var(--fg)}
+  .doc a:not(.btn):not(.more){color:var(--accent)}
+  .doc a:not(.btn):not(.more):hover{text-decoration:underline}
+  code{font-family:var(--font-mono);font-size:.86em;color:var(--fg);background:var(--bg-3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-word}
+
+  /* Блок кода с вкладками и «Копировать» */
+  .code{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);margin:14px 0 18px;overflow:hidden}
+  .code-bar{display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--line-2);background:var(--bg-1)}
+  .code-tabs{display:flex;flex-wrap:wrap}
+  .code-tabs button,.code-tabs span{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute-2);background:none;border:0;border-right:1px solid var(--line-2);padding:11px 16px;cursor:pointer;transition:color .2s,background .2s}
+  .code-tabs span{cursor:default}
+  .code-tabs button:hover{color:var(--fg)}
+  .code-tabs button[aria-selected="true"]{color:var(--fg-pure);background:var(--bg-2);box-shadow:inset 0 -2px 0 var(--accent)}
+  .code-copy{flex-shrink:0;border:0;border-left:1px solid var(--line-2);background:var(--bg-2);color:var(--soft);font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;cursor:pointer;transition:color .2s,background .2s}
+  .code-copy:hover{color:var(--fg-pure);background:var(--bg-3)}
+  .code-copy.ok{color:var(--accent)}
+  .code pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--fg);tab-size:2}
+  .code pre[hidden]{display:none}
+  .code pre .c{color:var(--mute-2)}
+  .code pre .s{color:#E9C38A}
+  .code pre .k{color:var(--accent)}
+
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:18px 22px;margin:18px 0;font-size:15px;color:var(--soft)}
+  .callout strong{color:var(--fg)}
+  .callout.quiet{border-color:var(--line-2)}
+
+  /* Таблицы — editorial, как .req на /code */
+  .tbl{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:14px 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  th{font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;color:var(--mute-2);text-align:left;padding:12px 14px;background:var(--bg-1);border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:var(--bg-1)}
+  tr.grp td{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;color:var(--accent);background:var(--bg);padding-top:16px}
+  td code{white-space:nowrap}
+  .yes{color:var(--fg)}
+  .no{color:var(--mute)}
+
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0 18px}
+  @media(max-width:760px){.kv{grid-template-columns:1fr}}
+  .kv>div{background:var(--bg-1);padding:22px 22px}
+  .kv .k{font-family:var(--font-mono);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+  .kv p{font-size:14px;color:var(--mute-2);margin:0}
+  .kv .v{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--fg-pure);margin-bottom:6px}
+
+  /* FAQ — как на /code */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 24px;gap:20px;padding:22px 0;align-items:baseline}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .idx{font-family:var(--font-mono);color:var(--mute-2);font-size:13px}
+  .faq summary h4{font-family:var(--font-display);font-weight:600;font-size:clamp(17px,1.8vw,21px);letter-spacing:-.01em}
+  .faq summary::after{content:"+";font-family:var(--font-mono);color:var(--accent);font-size:20px;justify-self:end}
+  .faq details[open] summary::after{content:"−"}
+  .faq .ans{padding:0 0 24px 68px;color:var(--soft);font-size:15px}
+  .faq .ans p{margin-bottom:10px;font-size:15px}
+  @media(max-width:560px){.faq summary{grid-template-columns:1fr 24px}.faq summary .idx{display:none}.faq .ans{padding-left:0}}
+
+  /* Футер — как на главной */
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);box-shadow:inset 0 1px 0 hsla(0,0%,100%,.03)}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot-socials{display:flex;align-items:center;gap:16px}
+  .foot-socials .lbl{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--mute)}
+  .socials-row{display:flex;gap:10px}
+  .social-icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--soft);transition:all .25s var(--ease-out);font-size:14px}
+  .social-icon:hover{border-color:var(--accent);color:var(--accent)}
+  .foot-copy{color:var(--mute);font-size:12px}
+  .foot-bottom{max-width:var(--container);margin:32px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-legal{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-legal a{color:var(--soft);font-size:13px}
+  .foot-legal a:hover{color:var(--fg-pure)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+  @media(prefers-reduced-motion:reduce){.hero-kicker .pdot{animation:none}html{scroll-behavior:auto}}
+</style>
+<!-- Частые вопросы для поиска — слово в слово с блоком #faq ниже. Поменяли вопрос или ответ — пересоберите: python3 tools/check-seo.py --faq docs/index.html -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Подойдёт ли мой код для OpenAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, если он использует Chat Completions: поменяйте base_url на https://api.mozg.world/v1, ключ — на ключ Mozg AI, а имя модели — на id из GET /v1/models. Responses API, эмбеддинги, генерация картинок и звука через этот адрес не поддерживаются."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Есть ли API на бесплатном тарифе?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Ключи выпускаются с тарифа Start: API работает на кредитах пакета подписки. Запрос по ключу аккаунта без подписки вернёт 402 subscription_required, и ничего не спишется."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему 402, если кредиты в пакете есть?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Перед запросом резервируется максимально возможная цена — по входу и max_tokens. Если max_tokens не задан, резерв считается по потолку ответа модели и может оказаться больше остатка пакета или лимита ключа. Задайте разумный max_tokens: списано всё равно будет только фактическое."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где посмотреть расход?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В профиле приложения: у каждого ключа в разделе «API-ключи» видно, сколько кредитов он потратил. Остаток пакета — там же, где и для чата."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли вызывать API прямо из браузера?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет: API не отвечает на запросы со страниц сайтов (CORS не включён), и это защищает ваш ключ — в коде страницы его увидит любой посетитель. Вызывайте API со своего сервера."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Добавляет ли API что-то к ответу модели?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Сообщения уходят модели как есть, ответ возвращается как есть — меняется только имя модели в поле model. Персоны, базы знаний, навыков и автоподбора модели в API нет — это возможности чата."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Куда уходят мои данные?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Текст запроса уходит провайдеру выбранной модели через серверы Mozg AI. Подробнее об обработке данных — в Политике конфиденциальности; условия использования — в Пользовательском соглашении."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Куда писать, если что-то не работает?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В поддержку — Telegram-бот @aimorisupportbot. Приложите значение заголовка X-Request-Id из ответа: по нему мы найдём запрос. Сам ключ никому не присылайте."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="docs-api.html">Справочник API</a>
+      <a class="btn" href="code.html">Агент для кода</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Открыть чат</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="hero-kicker"><span class="pdot"></span> ДОКУМЕНТАЦИЯ</span>
+    <h1>Mozg AI <span class="accent">для разработчиков</span></h1>
+    <p class="hero-lead">Модели Mozg AI в ваших программах — через API, совместимый с OpenAI и Anthropic. Ключ работает на вашей подписке: запросы оплачиваются кредитами пакета, как сообщения в чате, без отдельного кошелька и счетов от провайдеров.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="#quickstart">Быстрый старт →</a>
+      <a class="btn" href="docs-api.html">Справочник API</a>
+    </div>
+
+    <div class="cards">
+      <div class="cell">
+        <div class="k">API · /v1</div>
+        <h3>Модели по API</h3>
+        <p>Chat Completions в формате OpenAI и Messages в формате Anthropic: стриминг, инструменты, картинки на входе.</p>
+        <a class="more" href="#endpoints">Эндпоинты →</a>
+      </div>
+      <div class="cell">
+        <div class="k">Каталог</div>
+        <h3>Модели</h3>
+        <p>Claude, GPT, Gemini, Grok, Kimi, DeepSeek, GLM, Qwen и модели Mozg — те, что открыты вашему тарифу в чате.</p>
+        <a class="more" href="#models">Список моделей →</a>
+      </div>
+      <div class="cell">
+        <div class="k">Терминал · редактор</div>
+        <h3>Mozg Code</h3>
+        <p>Агент для кода в терминале и VS Code. Входит через аккаунт Mozg AI — ключ не нужен.</p>
+        <a class="more" href="#mozg-code">Подробнее →</a>
+      </div>
+      <div class="cell">
+        <div class="k">Картинки · видео · звук</div>
+        <h3>Студия и MCP</h3>
+        <p>Генерация в студии на сайте. Доступ к студии по API и через MCP готовится к открытию.</p>
+        <a class="more" href="#studio">Студия →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="docs">
+  <aside class="toc" aria-label="Содержание">
+    <div class="lbl">Содержание</div>
+    <ol>
+      <li><a href="#overview"><span class="n">01</span>Обзор</a></li>
+      <li><a href="#quickstart"><span class="n">02</span>Быстрый старт</a></li>
+      <li><a href="#auth"><span class="n">03</span>Ключи и вход</a></li>
+      <li><a href="#endpoints"><span class="n">04</span>Эндпоинты</a></li>
+      <li><a href="#models"><span class="n">05</span>Модели</a></li>
+      <li><a href="#credits"><span class="n">06</span>Кредиты и лимиты</a></li>
+      <li><a href="#errors"><span class="n">07</span>Ошибки</a></li>
+      <li><a href="#mozg-code"><span class="n">08</span>Mozg Code</a></li>
+      <li><a href="#studio"><span class="n">09</span>Студия и MCP</a></li>
+      <li><a href="#faq"><span class="n">10</span>Вопросы</a></li>
+    </ol>
+  </aside>
+
+  <article class="doc">
+
+    <section id="overview">
+      <div class="sec-num">01 — ОБЗОР</div>
+      <h2>Что такое Mozg AI API</h2>
+      <p>Mozg AI API — это прямой доступ к моделям платформы из вашего кода, скриптов и инструментов. Запрос уходит модели как есть и возвращается как есть: без надстроек чата — без персоны, поиска по базе знаний, навыков и автоподбора модели. Модель вы указываете сами.</p>
+      <div class="kv">
+        <div><div class="k">Адрес</div><div class="v"><code>https://api.mozg.world/v1</code></div><p>Базовый адрес для OpenAI SDK и curl.</p></div>
+        <div><div class="k">Оплата</div><div class="v">Кредиты подписки</div><p>Списываются из пакета вашего тарифа, как сообщения в чате.</p></div>
+        <div><div class="k">Доступ</div><div class="v">С тарифа Start</div><p>На бесплатном тарифе API-ключей нет.</p></div>
+      </div>
+      <p>Что есть сейчас:</p>
+      <ul class="list">
+        <li><strong>OpenAI-совместимый</strong> <code>POST /v1/chat/completions</code> — с потоковой передачей, вызовом инструментов (function calling), структурированным ответом и картинками на входе.</li>
+        <li><strong>Anthropic-совместимый</strong> <code>POST /v1/messages</code> — для моделей Claude и Mozg Coder.</li>
+        <li><code>GET /v1/models</code> — модели, открытые вашему тарифу.</li>
+        <li><strong>Mozg Code</strong> — агент для кода в терминале и в VS Code, Cursor, Windsurf на той же подписке.</li>
+      </ul>
+      <p class="small">Полное описание полей запроса и ответа — в <a href="docs-api.html">справочнике API</a>.</p>
+    </section>
+
+    <section id="quickstart">
+      <div class="sec-num">02 — БЫСТРЫЙ СТАРТ</div>
+      <h2>Первый запрос за минуту</h2>
+      <ol class="list">
+        <li><p><strong>Оформите подписку</strong> — от тарифа Start. Тарифы и пакеты кредитов — на <a href="index.html">главной</a>; условия могут меняться, актуальные — на сайте.</p></li>
+        <li><p><strong>Создайте ключ.</strong> В <a href="https://app.mozg.world/">приложении Mozg AI</a> откройте профиль → <strong>«API-ключи»</strong> → «Создать ключ». Ключ показывается один раз — сразу сохраните его. Ключ начинается с <code>mori_sk_</code>.</p></li>
+        <li><p><strong>Сохраните ключ в переменную окружения</strong>, а не в код:</p>
+          <div class="code"><div class="code-bar"><div class="code-tabs"><span>bash</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>export MOZG_API_KEY="mori_sk_…"</pre></div></li>
+        <li><p><strong>Узнайте, какие модели вам открыты</strong>, и возьмите <code>id</code> нужной:</p>
+          <div class="code"><div class="code-bar"><div class="code-tabs"><span>curl</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>curl https://api.mozg.world/v1/models \
+  -H "Authorization: Bearer $MOZG_API_KEY"</pre></div></li>
+        <li><p><strong>Отправьте запрос:</strong></p></li>
+      </ol>
+
+      <div class="code" data-tabs="lang">
+        <div class="code-bar">
+          <div class="code-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="curl" aria-selected="true">curl</button>
+            <button type="button" role="tab" data-tab="python" aria-selected="false">Python</button>
+            <button type="button" role="tab" data-tab="js" aria-selected="false">JavaScript</button>
+          </div>
+          <button class="code-copy" type="button">Копировать</button>
+        </div>
+<pre data-pane="curl">curl https://api.mozg.world/v1/chat/completions \
+  -H "Authorization: Bearer $MOZG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "deepseek/deepseek-v4-pro",
+    "max_tokens": 512,
+    "messages": [
+      {"role": "user", "content": "Объясни, что такое рекурсия, в двух предложениях."}
+    ]
+  }'</pre>
+<pre data-pane="python" hidden><span class="c"># pip install openai</span>
+<span class="k">import</span> os
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="s">"https://api.mozg.world/v1"</span>,
+    api_key=os.environ[<span class="s">"MOZG_API_KEY"</span>],
+)
+
+resp = client.chat.completions.create(
+    model=<span class="s">"deepseek/deepseek-v4-pro"</span>,  <span class="c"># любой id из GET /v1/models</span>
+    max_tokens=512,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Объясни, что такое рекурсия, в двух предложениях."</span>}],
+)
+print(resp.choices[0].message.content)</pre>
+<pre data-pane="js" hidden><span class="c">// npm install openai</span>
+<span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">"openai"</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> OpenAI({
+  baseURL: <span class="s">"https://api.mozg.world/v1"</span>,
+  apiKey: process.env.MOZG_API_KEY,
+});
+
+<span class="k">const</span> resp = <span class="k">await</span> client.chat.completions.create({
+  model: <span class="s">"deepseek/deepseek-v4-pro"</span>, <span class="c">// любой id из GET /v1/models</span>
+  max_tokens: 512,
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Объясни, что такое рекурсия, в двух предложениях."</span> }],
+});
+console.log(resp.choices[0].message.content);</pre>
+      </div>
+      <div class="callout"><strong>Ставьте <code>max_tokens</code>.</strong> Перед запросом платформа резервирует кредиты на максимально возможный ответ, а после списывает только фактический расход. Без <code>max_tokens</code> резерв считается по потолку модели — и запрос может не пройти, даже если кредитов на обычный ответ хватает. Подробнее — в разделе <a href="#credits">«Кредиты и лимиты»</a>.</div>
+    </section>
+
+    <section id="auth">
+      <div class="sec-num">03 — КЛЮЧИ И ВХОД</div>
+      <h2>Аутентификация</h2>
+      <p>Каждый запрос к API несёт ключ в заголовке:</p>
+      <div class="code"><div class="code-bar"><div class="code-tabs"><span>http</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>Authorization: Bearer mori_sk_…</pre></div>
+      <p>Для <code>/v1/messages</code> подходит и заголовок Anthropic <code>x-api-key: mori_sk_…</code>. Если переданы оба заголовка с разными ключами — запрос отклоняется с кодом 401.</p>
+
+      <h3>Ключи в профиле</h3>
+      <p>Ключи выпускаются и управляются в приложении: профиль → «API-ключи». Ключ привязан к вашему аккаунту и тратит пакет вашей подписки. При создании можно задать:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Параметр</th><th>Что делает</th></tr></thead>
+        <tbody>
+          <tr><td>Название</td><td>Чтобы отличать ключи друг от друга.</td></tr>
+          <tr><td>Лимит трат, кредитов</td><td>Сколько кредитов ключ может потратить за период: в сутки, в месяц или всего. Без лимита ключ может израсходовать весь пакет — для скриптов и автоматизации лимит лучше ставить.</td></tr>
+          <tr><td>Запросов в минуту</td><td>Свой предел частоты; не выше предела платформы.</td></tr>
+          <tr><td>Одновременных запросов</td><td>Свой предел параллельности; не выше предела платформы.</td></tr>
+          <tr><td>Срок действия</td><td>Через сколько дней ключ перестанет работать. По умолчанию — бессрочный.</td></tr>
+        </tbody>
+      </table></div>
+      <p>В списке ключей видно, сколько кредитов потратил каждый ключ, когда им пользовались в последний раз, и его статус. Ключ можно <strong>перевыпустить</strong> — новый секрет получит те же настройки, а старый ещё поработает заданное время, чтобы вы успели заменить его в программах, — или <strong>отозвать</strong> сразу.</p>
+      <p>Ключ, выпущенный на сайте, даёт доступ к чату моделей: <code>/v1/chat/completions</code>, <code>/v1/messages</code> и <code>/v1/models</code>.</p>
+
+      <div class="callout"><strong>Храните ключ как пароль.</strong> Кто знает ключ, тратит ваш пакет. Не публикуйте его в репозиториях и не вставляйте в код веб-страниц и мобильных приложений: API не отвечает на запросы из браузера (CORS не включён) — вызывайте его со своего сервера. Если ключ утёк, сразу отзовите его в профиле.</div>
+
+      <h3>Вход через аккаунт (OAuth)</h3>
+      <p>Приложения Mozg AI — <a href="#mozg-code">Mozg Code</a> и расширение для Chrome — не просят ключ: они входят через ваш аккаунт Mozg AI по OAuth 2.0 (PKCE, а в терминале без браузера — вход по коду устройства). Вы подтверждаете вход на app.mozg.world, и приложение работает на вашей подписке. Подключённые приложения видны в профиле, доступ любого из них можно отозвать. Для своих программ и скриптов используйте API-ключ.</p>
+    </section>
+
+    <section id="endpoints">
+      <div class="sec-num">04 — ЭНДПОИНТЫ</div>
+      <h2>Что можно вызвать</h2>
+      <p>Базовый адрес — <code>https://api.mozg.world/v1</code>. Ответ каждого запроса несёт заголовок <code>X-Request-Id</code> — назовите его в поддержке, если что-то пошло не так. Других путей нет: <code>/v1/completions</code>, <code>/v1/responses</code>, эмбеддинги, генерация картинок и звука через <code>/v1</code> не поддерживаются и отвечают 404.</p>
+
+      <h3><span class="m">POST</span>/v1/chat/completions</h3>
+      <p>Формат OpenAI Chat Completions. Работают официальные SDK OpenAI и совместимые библиотеки — достаточно поменять <code>base_url</code>.</p>
+      <ul class="list">
+        <li><strong>Сообщения:</strong> роли <code>system</code>, <code>developer</code>, <code>user</code>, <code>assistant</code>, <code>tool</code>; содержимое — строка или блоки <code>text</code> и <code>image_url</code>.</li>
+        <li><strong>Параметры:</strong> <code>max_tokens</code> или <code>max_completion_tokens</code>, <code>temperature</code>, <code>top_p</code>, <code>stop</code> (до 4), <code>seed</code>, <code>presence_penalty</code>, <code>frequency_penalty</code>, <code>response_format</code>, <code>stream</code>, <code>stream_options.include_usage</code>.</li>
+        <li><strong>Инструменты:</strong> <code>tools</code>, <code>tool_choice</code>, <code>parallel_tool_calls</code> — у моделей с поддержкой инструментов (см. <a href="#models">таблицу моделей</a>).</li>
+        <li><strong>Глубина рассуждения:</strong> <code>reasoning_effort</code> — <code>none</code>, <code>low</code>, <code>medium</code>, <code>high</code> или <code>max</code>; действует у моделей, у которых в <code>GET /v1/models</code> указан непустой список <code>efforts</code>.</li>
+        <li><strong>Картинки</strong> — только встроенными данными: <code>data:image/png|jpeg|gif|webp;base64,…</code>. Ссылки на картинки в интернете не скачиваются и отклоняются.</li>
+        <li><strong>Не поддерживаются</strong> (ответ 400, а не молчаливое игнорирование): <code>n</code> больше 1, <code>functions</code>/<code>function_call</code>, <code>logprobs</code>, <code>top_logprobs</code>, <code>logit_bias</code>, <code>audio</code>, <code>modalities</code>, <code>prediction</code>, <code>web_search_options</code>, <code>best_of</code>.</li>
+      </ul>
+
+      <p><strong>Поток.</strong> При <code>"stream": true</code> ответ приходит событиями SSE в формате OpenAI и заканчивается <code>data: [DONE]</code>. Если модель долго думает, сервер присылает комментарии <code>: ping</code> — это не текст ответа, SDK их пропускают. Кадр с расходом токенов (<code>usage</code>) приходит, если вы попросили его через <code>stream_options.include_usage</code>.</p>
+      <div class="code" data-tabs="lang">
+        <div class="code-bar">
+          <div class="code-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="curl" aria-selected="true">curl</button>
+            <button type="button" role="tab" data-tab="python" aria-selected="false">Python</button>
+            <button type="button" role="tab" data-tab="js" aria-selected="false">JavaScript</button>
+          </div>
+          <button class="code-copy" type="button">Копировать</button>
+        </div>
+<pre data-pane="curl">curl -N https://api.mozg.world/v1/chat/completions \
+  -H "Authorization: Bearer $MOZG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "z-ai/glm-5.3", "stream": true, "max_tokens": 512,
+       "messages": [{"role": "user", "content": "Три строки о море"}]}'</pre>
+<pre data-pane="python" hidden>stream = client.chat.completions.create(
+    model=<span class="s">"z-ai/glm-5.3"</span>,
+    max_tokens=512,
+    stream=True,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Три строки о море"</span>}],
+)
+<span class="k">for</span> chunk <span class="k">in</span> stream:
+    <span class="k">if</span> chunk.choices <span class="k">and</span> chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end=<span class="s">""</span>, flush=True)</pre>
+<pre data-pane="js" hidden><span class="k">const</span> stream = <span class="k">await</span> client.chat.completions.create({
+  model: <span class="s">"z-ai/glm-5.3"</span>,
+  max_tokens: 512,
+  stream: <span class="k">true</span>,
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Три строки о море"</span> }],
+});
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? <span class="s">""</span>);
+}</pre>
+      </div>
+
+      <p><strong>Инструменты.</strong> Модель возвращает <code>finish_reason: "tool_calls"</code> и аргументы вызова; вы выполняете функцию и присылаете результат вторым ходом сообщением с ролью <code>tool</code>:</p>
+      <div class="code"><div class="code-bar"><div class="code-tabs"><span>curl</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>curl https://api.mozg.world/v1/chat/completions \
+  -H "Authorization: Bearer $MOZG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "deepseek/deepseek-v4-pro", "max_tokens": 1024,
+       "messages": [{"role": "user", "content": "Какая погода в Берлине?"}],
+       "tools": [{"type": "function", "function": {
+         "name": "get_weather",
+         "parameters": {"type": "object",
+                        "properties": {"city": {"type": "string"}},
+                        "required": ["city"]}}}],
+       "tool_choice": "auto"}'
+<span class="c"># → choices[0].finish_reason = "tool_calls"</span>
+<span class="c"># → choices[0].message.tool_calls[0].function = {"name": "get_weather", "arguments": "{\"city\": \"Berlin\"}"}</span>
+<span class="c"># Второй ход: добавьте в messages ответ ассистента с tool_calls</span>
+<span class="c"># и {"role": "tool", "tool_call_id": "&lt;id&gt;", "content": "{\"t\": 12}"}</span></pre></div>
+
+      <h3><span class="m">POST</span>/v1/messages</h3>
+      <p>Формат Anthropic Messages — для моделей, у которых в <code>GET /v1/models</code> в <code>supported_endpoints</code> есть <code>messages</code>: сейчас это модели Claude и Mozg Coder. Остальные модели вызывайте через <code>/v1/chat/completions</code>. Работает официальный SDK Anthropic: <code>base_url</code> указывается без <code>/v1</code>.</p>
+      <div class="code" data-tabs="lang2">
+        <div class="code-bar">
+          <div class="code-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="python" aria-selected="true">Python</button>
+            <button type="button" role="tab" data-tab="curl" aria-selected="false">curl</button>
+          </div>
+          <button class="code-copy" type="button">Копировать</button>
+        </div>
+<pre data-pane="python"><span class="c"># pip install anthropic</span>
+<span class="k">import</span> os
+<span class="k">import</span> anthropic
+
+client = anthropic.Anthropic(
+    base_url=<span class="s">"https://api.mozg.world"</span>,
+    api_key=os.environ[<span class="s">"MOZG_API_KEY"</span>],
+)
+msg = client.messages.create(
+    model=<span class="s">"anthropic/claude-sonnet-5.5"</span>,
+    max_tokens=1024,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Привет! Что ты умеешь?"</span>}],
+)
+print(msg.content[0].text)</pre>
+<pre data-pane="curl" hidden>curl https://api.mozg.world/v1/messages \
+  -H "x-api-key: $MOZG_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "anthropic/claude-sonnet-5.5", "max_tokens": 1024,
+       "messages": [{"role": "user", "content": "Привет! Что ты умеешь?"}]}'</pre>
+      </div>
+      <ul class="list">
+        <li><strong>Поддерживаются:</strong> <code>system</code>, <code>messages</code> с блоками <code>text</code>, <code>image</code> (только <code>source.type: base64</code>), <code>tool_use</code>, <code>tool_result</code>; <code>tools</code> и <code>tool_choice</code> (<code>auto</code>, <code>any</code>, <code>tool</code>, <code>none</code>); <code>temperature</code> (0…1), <code>top_p</code>, <code>top_k</code>, <code>stop_sequences</code> (до 16), <code>stream</code>; кэширование <code>cache_control: {"type": "ephemeral"}</code> на 5 минут.</li>
+        <li><strong>Не поддерживаются</strong> (ответ 400): картинки по ссылке и файлы, блоки <code>document</code>, серверные инструменты Anthropic (<code>web_search</code>, <code>web_fetch</code>, <code>code_execution</code>, <code>bash</code> и другие), <code>mcp_servers</code>, <code>container</code>, кэш на час (<code>ttl: "1h"</code>).</li>
+        <li>Заголовки <code>anthropic-version</code> и <code>anthropic-beta</code> принимаются и ни на что не влияют.</li>
+      </ul>
+
+      <h3><span class="m">GET</span>/v1/models</h3>
+      <p>Модели, которые открыты <strong>вашему тарифу</strong> — те же, что в выборе модели в чате. Ответ подходит и SDK OpenAI, и SDK Anthropic. Полезные поля каждой модели:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Поле</th><th>Что значит</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>Имя модели для поля <code>model</code> запроса, например <code>anthropic/claude-sonnet-5.5</code>.</td></tr>
+          <tr><td><code>name</code></td><td>Название для людей.</td></tr>
+          <tr><td><code>context_length</code>, <code>max_output_tokens</code></td><td>Окно контекста и потолок ответа в токенах.</td></tr>
+          <tr><td><code>capabilities</code></td><td><code>tools</code> — вызов инструментов, <code>vision</code> — картинки на входе.</td></tr>
+          <tr><td><code>supported_endpoints</code></td><td><code>chat.completions</code> и, если есть, <code>messages</code>.</td></tr>
+          <tr><td><code>efforts</code>, <code>default_effort</code></td><td>Доступные уровни <code>reasoning_effort</code> и уровень по умолчанию; пустой список — уровней нет.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="models">
+      <div class="sec-num">05 — МОДЕЛИ</div>
+      <h2>Каталог моделей</h2>
+      <p>Модели API — те же, что в выборе модели в чате Mozg AI. Какие из них открыты именно вам, решает тариф: точный список всегда отдаёт <code>GET /v1/models</code> с вашим ключом. Каталог пополняется и меняется — ниже его состояние на момент публикации.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Модель</th><th>id</th><th>Инструменты</th><th>Картинки на входе</th><th>/v1/messages</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Mozg</td></tr>
+          <tr><td>Mozg Black Fast</td><td><code>mori/black-fast</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Mozg Black Standard</td><td><code>mori/black-standard</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Mozg Black Maximum</td><td><code>mori/black-maximum</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Mozg Coder</td><td><code>mori/mozg-coder</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr class="grp"><td colspan="5">Anthropic</td></tr>
+          <tr><td>Claude Fable 5.2</td><td><code>anthropic/claude-fable-5.2</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr><td>Claude Fable 5.1</td><td><code>anthropic/claude-fable-5.1</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr><td>Claude Opus 5.5</td><td><code>anthropic/claude-opus-5.5</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr><td>Claude Sonnet 5.5</td><td><code>anthropic/claude-sonnet-5.5</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr><td>Claude Sonnet 5</td><td><code>anthropic/claude-sonnet-5</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr><td>Claude Haiku 4.5</td><td><code>anthropic/claude-haiku-4.5</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td></tr>
+          <tr class="grp"><td colspan="5">OpenAI</td></tr>
+          <tr><td>GPT-6 Astra</td><td><code>openai/gpt-6-astra</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>GPT-6 Sol</td><td><code>openai/gpt-6-sol</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>GPT-5.6 Terra</td><td><code>openai/gpt-5.6-terra</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>GPT-6 Luna</td><td><code>openai/gpt-6-luna</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>GPT-OSS 120B</td><td><code>openai/gpt-oss-120b</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Google</td></tr>
+          <tr><td>Gemini 2.5 Pro</td><td><code>google/gemini-2.5-pro</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Gemini 2.5 Flash</td><td><code>google/gemini-2.5-flash</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Gemini 2.5 Flash-Lite</td><td><code>google/gemini-2.5-flash-lite</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Gemma 4 31B</td><td><code>google/gemma-4-31b</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Gemma 4 26B</td><td><code>google/gemma-4-26b</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">xAI</td></tr>
+          <tr><td>Grok 4.6</td><td><code>x-ai/grok-4.6</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Moonshot AI</td></tr>
+          <tr><td>Kimi K3.1 Pro</td><td><code>moonshotai/kimi-k3.1-pro</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Kimi K3</td><td><code>moonshotai/kimi-k3</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Kimi K3 Fast</td><td><code>moonshotai/kimi-k3-fast</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Kimi K2.7</td><td><code>moonshotai/kimi-k2.7</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">DeepSeek</td></tr>
+          <tr><td>DeepSeek V4 Pro</td><td><code>deepseek/deepseek-v4-pro</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>DeepSeek V4.1 Flash</td><td><code>deepseek/deepseek-v4.1-flash</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Z.ai</td></tr>
+          <tr><td>GLM-5.3</td><td><code>z-ai/glm-5.3</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>GLM-5.3 Flash</td><td><code>z-ai/glm-5.3-flash</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Alibaba</td></tr>
+          <tr><td>Qwen 3.8 Max</td><td><code>qwen/qwen-3.8-max</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Qwen 3.5 397B</td><td><code>qwen/qwen-3.5-397b</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Qwen 3.6 35B</td><td><code>qwen/qwen-3.6-35b</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Qwen 3.5 27B</td><td><code>qwen/qwen-3.5-27b</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">MiniMax</td></tr>
+          <tr><td>MiniMax M3</td><td><code>minimax/minimax-m3</code></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">NVIDIA</td></tr>
+          <tr><td>Nemotron 3 Ultra</td><td><code>nvidia/nemotron-3-ultra</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Meta</td></tr>
+          <tr><td>Muse Spark Open</td><td><code>meta-llama/muse-spark-open</code></td><td><span class="yes">да</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr><td>Llama 3.3 70B<sup>*</sup></td><td><code>meta-llama/llama-3.3-70b</code></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+          <tr class="grp"><td colspan="5">Cohere</td></tr>
+          <tr><td>Command A<sup>*</sup></td><td><code>cohere/command-a</code></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="small"><sup>*</sup> Эти модели отвечают только без потоковой передачи: запрос с <code>"stream": true</code> вернёт 400 с подсказкой отправить <code>"stream": false</code>.</p>
+      <p>В API нет автоподбора модели и режимов чата «Быстрый», «Стандарт», «Максимум»: каждый запрос идёт ровно той модели, которую вы назвали. Неизвестное имя модели — ответ 400 <code>model_not_found</code>, модель не вашего тарифа — 403 <code>model_not_in_plan</code>.</p>
+    </section>
+
+    <section id="credits">
+      <div class="sec-num">06 — КРЕДИТЫ И ЛИМИТЫ</div>
+      <h2>Как списываются кредиты</h2>
+      <p>API работает на подписке: каждый запрос оплачивается кредитами из пакета вашего тарифа — так же, как сообщения в чате. Отдельного баланса API, пополнения и счетов нет. Стоимость запроса в кредитах зависит от модели и числа токенов на входе и выходе. Тарифы и размер пакетов — на <a href="index.html">сайте</a>; они могут меняться.</p>
+      <ol class="list">
+        <li><p><strong>Резерв.</strong> До вызова модели платформа резервирует кредиты на максимально возможную цену запроса — по размеру входа и <code>max_tokens</code>.</p></li>
+        <li><p><strong>Списание по факту.</strong> После ответа списывается фактический расход токенов, остаток резерва возвращается в пакет.</p></li>
+        <li><p><strong>Не хватает — ничего не списано.</strong> Если в пакете или в лимите ключа нет кредитов на максимальную цену запроса, API отвечает 402 до вызова модели. Уменьшите <code>max_tokens</code> или пополните пакет в приложении.</p></li>
+      </ol>
+      <div class="callout quiet">Если клиент оборвал потоковый ответ, модель всё равно дописывает его, и расход списывается по факту генерации: провайдер берёт плату за сгенерированные токены, а не за дошедшие до вас.</div>
+
+      <h3>Пределы</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Предел</th><th>Значение</th></tr></thead>
+        <tbody>
+          <tr><td>Запросов в минуту на ключ</td><td>60 по умолчанию; в настройках ключа можно задать меньше.</td></tr>
+          <tr><td>Одновременных запросов на ключ</td><td>4 по умолчанию; в настройках ключа можно задать меньше.</td></tr>
+          <tr><td>Лимит трат ключа</td><td>Ваш, в кредитах: за сутки, месяц или всё время.</td></tr>
+          <tr><td>Размер тела запроса</td><td>До 20 МБ.</td></tr>
+          <tr><td>Стоп-последовательности</td><td>До 4 в <code>/v1/chat/completions</code>, до 16 в <code>/v1/messages</code>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Суточных норм сообщений у API нет — расход ограничивают пакет подписки и лимит трат ключа.</p>
+    </section>
+
+    <section id="errors">
+      <div class="sec-num">07 — ОШИБКИ</div>
+      <h2>Коды ошибок</h2>
+      <p>Ошибки приходят в формате OpenAI (на <code>/v1/messages</code> — в формате Anthropic):</p>
+      <div class="code"><div class="code-bar"><div class="code-tabs"><span>json</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>{"error": {"message": "Invalid API key.", "type": "authentication_error", "code": "invalid_api_key", "param": null}}</pre></div>
+      <div class="tbl"><table>
+        <thead><tr><th>HTTP</th><th>code</th><th>Что случилось и что делать</th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td><code>invalid_request</code>, <code>unsupported_parameter</code></td><td>Тело запроса не по формату или поле не поддерживается. В <code>param</code> — имя поля.</td></tr>
+          <tr><td>400</td><td><code>model_not_found</code></td><td>Такой модели нет в API. Список — <code>GET /v1/models</code>.</td></tr>
+          <tr><td>400</td><td><code>tools_unsupported</code></td><td>Модель не поддерживает инструменты — уберите <code>tools</code> или выберите другую модель.</td></tr>
+          <tr><td>400</td><td><code>context_length_exceeded</code></td><td>Запрос длиннее окна контекста модели.</td></tr>
+          <tr><td>400</td><td><code>invalid_effort</code></td><td>Недопустимое значение <code>reasoning_effort</code>.</td></tr>
+          <tr><td>401</td><td><code>invalid_api_key</code></td><td>Ключа нет, он неверный, отозван или истёк.</td></tr>
+          <tr><td>402</td><td><code>subscription_required</code></td><td>У аккаунта нет подписки — ключ работает только на платном тарифе. Ничего не списано.</td></tr>
+          <tr><td>402</td><td><code>insufficient_package</code></td><td>В пакете не хватает кредитов на максимальную цену запроса. Ничего не списано — уменьшите <code>max_tokens</code> или пополните пакет.</td></tr>
+          <tr><td>402</td><td><code>key_spend_limit</code></td><td>Запрос не помещается в остаток лимита трат ключа. Уменьшите <code>max_tokens</code> или поднимите лимит в профиле.</td></tr>
+          <tr><td>403</td><td><code>model_not_in_plan</code></td><td>Модель не входит в ваш тариф.</td></tr>
+          <tr><td>403</td><td><code>insufficient_scope</code></td><td>У ключа нет доступа к этому разделу.</td></tr>
+          <tr><td>403</td><td><code>service_blocked</code></td><td>Доступ к сервису для аккаунта закрыт — напишите в поддержку.</td></tr>
+          <tr><td>404</td><td><code>not_found</code></td><td>Такого пути в API нет.</td></tr>
+          <tr><td>413</td><td><code>request_too_large</code></td><td>Тело запроса больше допустимого.</td></tr>
+          <tr><td>429</td><td><code>rate_limited</code>, <code>concurrency_limited</code></td><td>Превышен предел запросов в минуту или одновременных запросов ключа. Повторите позже, лучше с экспоненциальной паузой.</td></tr>
+          <tr><td>429</td><td><code>daily_cap</code>, <code>upstream_rate_limited</code></td><td>Временная перегрузка платформы или провайдера модели. Повторите позже.</td></tr>
+          <tr><td>502</td><td><code>upstream_error</code>, <code>upstream_overloaded</code></td><td>Провайдер модели не ответил или перегружен.</td></tr>
+          <tr><td>503</td><td><code>unavailable</code></td><td>API временно недоступен. Повторите позже.</td></tr>
+          <tr><td>504</td><td><code>upstream_timeout</code></td><td>Провайдер не уложился во время ответа.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Ошибка, случившаяся уже во время потокового ответа, приходит отдельным событием <code>data: {"error": …}</code>.</p>
+    </section>
+
+    <section id="mozg-code">
+      <div class="sec-num">08 — MOZG CODE</div>
+      <h2>Агент для кода</h2>
+      <p>Mozg Code читает проект, пишет и правит код, запускает команды и тесты — и спрашивает разрешения перед рискованными действиями. Два вида: <strong>Mozg CLI</strong> в терминале (macOS, Linux, Windows) и расширение для <strong>VS Code, Cursor и Windsurf</strong>.</p>
+      <ul class="list">
+        <li><strong>Без ключа.</strong> Вход — через аккаунт Mozg AI: <code>mozg login</code> откроет браузер на app.mozg.world, а на сервере без браузера <code>mozg login --device</code> покажет код для подтверждения с любого устройства.</li>
+        <li><strong>На подписке.</strong> Модели — те, что входят в ваш тариф; расход списывается из пакета так же, как в чате. Доступен с тарифа Start.</li>
+        <li><strong>Бета-версия:</strong> возможны ошибки, что-то будет меняться.</li>
+      </ul>
+      <div class="code"><div class="code-bar"><div class="code-tabs"><span>macOS · Linux</span></div><button class="code-copy" type="button">Копировать</button></div>
+<pre>curl -fsSL https://mozg.world/code/install.sh | bash</pre></div>
+      <p><a class="btn btn-accent" href="code.html">Установка и инструкция →</a></p>
+    </section>
+
+    <section id="studio">
+      <div class="sec-num">09 — СТУДИЯ И MCP</div>
+      <h2>Картинки, видео и звук</h2>
+      <p><a href="https://app.mozg.world/studio">Студия Mozg AI</a> генерирует и правит медиа в браузере: картинки, видео, музыку и звуковые эффекты, озвучку, говорящие портреты и синхронизацию губ, 3D-модели, увеличение разрешения. Перед запуском студия показывает смету в кредитах, оплата — из пакета подписки.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Раздел</th><th>Модели в каталоге студии (примеры)</th></tr></thead>
+        <tbody>
+          <tr><td>Картинки</td><td>Nano Banana, GPT Image, FLUX, Seedream, Recraft, Ideogram, Qwen Image, Kling Image, Grok Imagine</td></tr>
+          <tr><td>Видео</td><td>Kling, Seedance, Wan, MiniMax Hailuo, PixVerse, LTX, Luma Ray, Grok Imagine Video, Vidu</td></tr>
+          <tr><td>Звук</td><td>MiniMax Music, Stable Audio, ACE-Step, ElevenLabs Sound Effects, MiniMax Speech</td></tr>
+          <tr><td>Портреты и губы</td><td>OmniHuman, Kling Avatar, Sync Lipsync, Kling LipSync</td></tr>
+          <tr><td>3D и улучшение</td><td>Tripo, Topaz Upscale</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Набор моделей меняется, а доступность зависит от тарифа — актуальный список и сметы видны в самой студии.</p>
+
+      <h3>Студия по API и MCP <span class="beta">скоро</span></h3>
+      <p>Доступ к студии из программ и ИИ-ассистентов готовится к открытию, <strong>сейчас он выключен</strong>: ключи, выпущенные на сайте, дают доступ только к моделям чата. Что будет, когда откроем:</p>
+      <ul class="list">
+        <li><strong>REST:</strong> заказ генерации с номером задания, смета до заказа, опрос и отмена задания, загрузка своих файлов-референсов. Оплата — из пакета подписки, как в интерфейсе студии, с тем же лимитом трат ключа.</li>
+        <li><strong>MCP-сервер</strong> (Streamable HTTP) для Claude, Cursor и других клиентов MCP — с инструментами генерации картинок, видео, звука и 3D, правки картинки, увеличения разрешения, сметы и работы с заданиями. Подключение — по ключу или входом через аккаунт.</li>
+      </ul>
+      <p>Когда доступ откроется, здесь появятся адреса, примеры и готовые настройки для клиентов.</p>
+    </section>
+
+    <section id="faq">
+      <div class="sec-num">10 — ВОПРОСЫ</div>
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+        <details>
+          <summary><span class="idx">01</span><h4>Подойдёт ли мой код для OpenAI?</h4></summary>
+          <div class="ans"><p>Да, если он использует Chat Completions: поменяйте <code>base_url</code> на <code>https://api.mozg.world/v1</code>, ключ — на ключ Mozg AI, а имя модели — на <code>id</code> из <code>GET /v1/models</code>. Responses API, эмбеддинги, генерация картинок и звука через этот адрес не поддерживаются.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">02</span><h4>Есть ли API на бесплатном тарифе?</h4></summary>
+          <div class="ans"><p>Нет. Ключи выпускаются с тарифа Start: API работает на кредитах пакета подписки. Запрос по ключу аккаунта без подписки вернёт 402 <code>subscription_required</code>, и ничего не спишется.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">03</span><h4>Почему 402, если кредиты в пакете есть?</h4></summary>
+          <div class="ans"><p>Перед запросом резервируется максимально возможная цена — по входу и <code>max_tokens</code>. Если <code>max_tokens</code> не задан, резерв считается по потолку ответа модели и может оказаться больше остатка пакета или лимита ключа. Задайте разумный <code>max_tokens</code>: списано всё равно будет только фактическое.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">04</span><h4>Где посмотреть расход?</h4></summary>
+          <div class="ans"><p>В профиле приложения: у каждого ключа в разделе «API-ключи» видно, сколько кредитов он потратил. Остаток пакета — там же, где и для чата.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">05</span><h4>Можно ли вызывать API прямо из браузера?</h4></summary>
+          <div class="ans"><p>Нет: API не отвечает на запросы со страниц сайтов (CORS не включён), и это защищает ваш ключ — в коде страницы его увидит любой посетитель. Вызывайте API со своего сервера.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">06</span><h4>Добавляет ли API что-то к ответу модели?</h4></summary>
+          <div class="ans"><p>Нет. Сообщения уходят модели как есть, ответ возвращается как есть — меняется только имя модели в поле <code>model</code>. Персоны, базы знаний, навыков и автоподбора модели в API нет — это возможности чата.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">07</span><h4>Куда уходят мои данные?</h4></summary>
+          <div class="ans"><p>Текст запроса уходит провайдеру выбранной модели через серверы Mozg AI. Подробнее об обработке данных — в <a href="privacy.html">Политике конфиденциальности</a>; условия использования — в <a href="terms.html">Пользовательском соглашении</a>.</p></div>
+        </details>
+        <details>
+          <summary><span class="idx">08</span><h4>Куда писать, если что-то не работает?</h4></summary>
+          <div class="ans"><p>В поддержку — Telegram-бот <a href="https://t.me/aimorisupportbot">@aimorisupportbot</a>. Приложите значение заголовка <code>X-Request-Id</code> из ответа: по нему мы найдём запрос. Сам ключ никому не присылайте.</p></div>
+        </details>
+      </div>
+    </section>
+
+  </article>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="index.html"><img src="assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-socials">
+      <span class="lbl">Сервисы</span>
+      <div class="socials-row">
+        <a class="social-icon" href="https://mozg.world" title="Платформа">◆</a>
+        <a class="social-icon" href="https://app.mozg.world" title="Чат">◇</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 Mozg AI · документация</div>
+    <div class="foot-legal">
+      <a href="docs.html">Документация</a>
+      <a href="docs-api.html">Справочник API</a>
+      <a href="code.html">Агент для кода</a>
+      <a href="careers.html">Вакансии</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Пользовательское соглашение</a>
+      <a href="refund.html">Политика возврата</a>
+    </div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Вкладки кода: выбор языка запоминается и применяется ко всем блокам той же группы.
+  var KEY = 'mozg-docs-tab';
+  function select(group, tab) {
+    document.querySelectorAll('.code[data-tabs="' + group + '"]').forEach(function (box) {
+      if (!box.querySelector('[data-pane="' + tab + '"]')) return;
+      box.querySelectorAll('[role="tab"]').forEach(function (b) {
+        b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false');
+      });
+      box.querySelectorAll('pre[data-pane]').forEach(function (p) {
+        p.hidden = p.getAttribute('data-pane') !== tab;
+      });
+    });
+  }
+  document.querySelectorAll('.code[data-tabs] [role="tab"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var group = btn.closest('.code').getAttribute('data-tabs');
+      var tab = btn.getAttribute('data-tab');
+      select(group, tab);
+      try { localStorage.setItem(KEY + ':' + group, tab); } catch (e) {}
+    });
+  });
+  ['lang', 'lang2'].forEach(function (group) {
+    try { var saved = localStorage.getItem(KEY + ':' + group); if (saved) select(group, saved); } catch (e) {}
+  });
+
+  // «Копировать»: текст видимой вкладки; без clipboard API (http, старые браузеры) — через выделение.
+  document.querySelectorAll('.code-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.code');
+      var pre = box.querySelector('pre:not([hidden])');
+      var text = pre ? pre.innerText : '';
+      var done = function () {
+        btn.textContent = 'Скопировано';
+        btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = 'Копировать'; btn.classList.remove('ok'); }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
+  // Оглавление подсвечивает раздел, который сейчас на экране.
+  var links = {};
+  document.querySelectorAll('.toc a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (id) { links[id].classList.toggle('on', id === e.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+<script>
+/* Промокод с рекламы (?promo=КОД) — в ссылки на приложение, как на главной и /code
+   (решение владельца 12.11.2026). Формат — как у бэкенда (promo_link.CODE_RE). */
+(function () {
+  try {
+    var code = new URLSearchParams(location.search).get('promo');
+    if (!code || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$/.test(code)) return;
+    var links = document.querySelectorAll('a[href^="https://app.mozg.world"]');
+    for (var i = 0; i < links.length; i++) {
+      var url = new URL(links[i].href);
+      url.searchParams.set('promo', code.toUpperCase());
+      links[i].href = url.toString();
+    }
+  } catch (e) { /* старый браузер — ссылки как были */ }
+})();
+</script>
+</body>
+</html>

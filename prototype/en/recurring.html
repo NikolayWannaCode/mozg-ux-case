@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring Payments Policy — Mozg AI</title>
+<meta name="description" content="Mozg AI Recurring Payments Policy for subscription auto-renewal.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'TT Firs Neue';src:url('../assets/fonts/ttfirs/TTFirsNeue-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-200.woff2') format('woff2');font-weight:200;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-600.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Manrope';src:url('../assets/fonts/moripath/manrope-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/moripath/jetbrains-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+  :root{
+    --bg:#0A0A0A; --bg-1:#0E0E0E; --bg-2:#131313;
+    --line:#232323; --line-2:#2E2E2E;
+    --mute:#6A6A6A; --mute-2:#8A8A8A; --soft:#B5B5B5; --fg:#ECECEC; --fg-pure:#FFFFFF;
+    --accent:oklch(0.72 0.18 55); --accent-soft:oklch(0.72 0.18 55/0.14); --accent-line:oklch(0.72 0.18 55/0.45);
+    --font-display:'TT Firs Neue','Manrope',system-ui,sans-serif;
+    --font-body:'Manrope','TT Firs Neue',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --container:1440px; --gutter:32px; --radius:14px;
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);transition:all .25s var(--ease-out)}
+  .btn:hover{border-color:var(--soft);text-decoration:none}
+  .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,10,10,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{display:block;height:22px;width:auto}
+  main{padding:150px 0 100px}
+  .doc-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--soft);margin-bottom:22px}
+  .doc-kicker .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  h1{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.02;text-transform:uppercase;margin-bottom:14px;max-width:20ch}
+  .doc-meta{color:var(--mute);font-size:14px;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .doc{max-width:760px}
+  .doc h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:48px 0 16px}
+  .doc p{color:var(--soft);font-size:16px;margin-bottom:14px}
+  .doc ul{list-style:none;margin:0 0 14px}
+  .doc li{color:var(--soft);font-size:16px;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line)}
+  .doc li::before{content:"→";color:var(--accent);position:absolute;left:0}
+  .doc strong{color:var(--fg)}
+  .callout{background:var(--bg-1);border:1px solid var(--accent-line);border-radius:var(--radius);padding:20px 24px;margin:20px 0;font-size:15px;color:var(--soft)}
+  table.dtab{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+  table.dtab th{text-align:left;font-family:var(--font-mono);text-transform:uppercase;font-size:11px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1px solid var(--line-2)}
+  table.dtab td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+  footer{background:#050505;border-top:1px solid #000;padding:56px var(--gutter);margin-top:80px}
+  .foot-inner{max-width:var(--container);margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .foot-links a{color:var(--mute-2)}
+  .foot-entity{max-width:var(--container);margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="nav-right">
+      <a class="btn" href="../recurring.html" hreflang="ru" lang="ru">Русский</a>
+      <a class="btn btn-solid" href="https://app.mozg.world/">Open chat</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="doc-kicker"><span class="pdot"></span>Legal</div>
+  <h1>Recurring Payments Policy</h1>
+  <p class="doc-meta">Version of 23 October 2026. How auto-renewal of a <strong>Mozg AI</strong> subscription works: what is charged and when, how the User is told, and how to turn auto-renewal off.</p>
+  <div class="doc">
+<p>This Recurring Payments Policy (the “Policy”) is an integral part of the <a href="../en/terms.html">Terms of Use</a> and describes how a paid subscription to the Mozg AI service (the “Service”) is renewed automatically by regular charges to the User’s bank card. The Service is provided by QUARTETTO INTERNATIONAL LTD (the “Administration”). The company details are shown at the bottom of the page.</p>
+
+    <h2>1. Definitions</h2>
+    <ul>
+      <li><strong>Recurring payment</strong> — a charge to the User’s bank card without the card details being entered again, based on consent the User gave earlier.</li>
+      <li><strong>Auto-renewal</strong> — renewal of the Subscription for the next term by a recurring payment.</li>
+      <li><strong>Subscription</strong> — a paid plan of the Service (Start, Pro, VIP, or Ultra), taken for a month (30 days) or, for the Pro, VIP, and Ultra plans, for a year (365 days), and also a paid add-on taken for a term.</li>
+      <li><strong>Payment partner</strong> — the organization that accepts bank-card payments and carries out recurring payments.</li>
+    </ul>
+
+    <h2>2. What a Subscription includes</h2>
+    <p>2.1. Credits used to pay for generations are granted for each billing period (a month) of the Subscription. As of the date of this version, the credits per billing period are:</p>
+    <table class="dtab">
+      <thead><tr><th>Plan</th><th>Credits per billing period</th></tr></thead>
+      <tbody>
+        <tr><td>Start</td><td>750 credits</td></tr>
+        <tr><td>Pro</td><td>2,000 credits</td></tr>
+        <tr><td>VIP</td><td>6,100 credits</td></tr>
+        <tr><td>Ultra</td><td>21,200 credits</td></tr>
+      </tbody>
+    </table>
+    <p>For a VIP or Ultra Subscription paid at the price in effect before 23 October 2026 (including auto-renewal of an annual Subscription for the amount of the original payment), the number of credits per billing period stays the same: VIP — 5,333, Ultra — 18,333.</p>
+    <p>2.2. Credits that are not used by the end of the billing period expire and are not carried into the next period. A billing period ends when the month ends, or earlier if a new payment is made, including a successful auto-renewal (section 5.1). An annual Subscription consists of twelve billing periods, and the full credit amount of the plan is granted in each of them.</p>
+    <p>2.3. Credit packs (750, 1,900, and 5,500 credits) are bought once for an active Subscription and do not renew automatically. Those credits do not expire and have no expiry date. They can be used while a Subscription is active, and they are spent after the Subscription credits.</p>
+    <p>2.4. The plans and the prices may change. The current terms are shown on the website and in the Service. The free Free plan needs no payment and does not renew.</p>
+
+    <h2>3. When auto-renewal applies</h2>
+    <p>3.1. Auto-renewal is available only when the Subscription is paid by bank card. When paying through the Faster Payments System (SBP), with cryptocurrency, or with Telegram Stars, automatic charges are not possible. The Subscription is then renewed by hand, with a new payment.</p>
+    <p>3.2. Auto-renewal is turned on when the Subscription is paid by bank card and the payment page states that the Subscription will renew automatically. By making that payment, the User accepts the <a href="../en/recurring-consent.html">Consent to Recurring Payments</a> and this Policy.</p>
+    <p>3.3. The User enters the card details on the payment partner’s side. The Service does not receive them and does not store them. Later charges use an identifier issued by the payment partner.</p>
+
+    <h2>4. Amount and frequency of charges</h2>
+    <p>4.1. A <strong>monthly Subscription</strong> renews once every 30 days. The charge equals the price of the monthly plan in force on the day of the charge and shown on the website and in the Service. Discounts and special terms of the first purchase do not apply to a renewal.</p>
+    <p>4.2. An <strong>annual Subscription</strong> (the Pro, VIP, and Ultra plans) renews once every 365 days. The charge equals the amount paid when the annual Subscription was taken out.</p>
+    <p>4.3. Extra paid options with auto-renewal are renewed by separate charges, on the terms shown when they were taken out.</p>
+    <p>4.4. The amount and the date of the next charge for the plan are stated in the notice of the upcoming charge (section 5).</p>
+
+    <h2>5. When charges are made, and notices</h2>
+    <p>5.1. The first charge attempt is made one day before the paid term ends. The remaining days of the current term are not lost: the new term is added to them. A successful charge immediately opens a new billing period with the full credit amount of the plan. Unused credits of the period that has just ended expire at that moment.</p>
+    <p>5.2. Before the charge, the Service ordinarily sends the User a notice of the upcoming charge, by email, or in Telegram if no email address is on file. A notice about renewal of the plan states the date and the amount of the charge.</p>
+    <p>5.3. After a successful charge, the User receives a confirmation with the amount, the order number, the new Subscription term, and the date of the next charge.</p>
+
+    <h2>6. If a charge does not go through</h2>
+    <p>6.1. If the bank declines the charge, the Service may try again several times over the following days. The User is told about a failed attempt and about the date of the next one.</p>
+    <p>6.2. The paid term is not shortened because of this. If no charge has gone through by the time the term ends, access to the paid plan stops. If a later attempt succeeds, the Subscription is renewed.</p>
+    <p>6.3. If the later attempts do not succeed — or at once, if the bank reports that the card cannot be used, for example because it has expired or has been blocked — auto-renewal is turned off, and the User is notified. To keep using the plan, the Subscription has to be paid for by hand. A new bank-card payment turns auto-renewal on again.</p>
+    <p>6.4. A declined charge caused on the side of the Service or the payment partner does not turn auto-renewal off.</p>
+
+    <h2>7. How to turn auto-renewal off</h2>
+    <p>7.1. The User can turn auto-renewal off at any time by contacting the Service’s support, <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a>. In the message, state the account used to sign in to the Service and the plan.</p>
+    <p>7.2. Support turns it off by hand, so it is best to write no later than two days before the paid term ends. If a charge goes through after the User asked for auto-renewal to be turned off, the amount charged is refunded in full. In other cases a refund is made under the <a href="../en/refund.html">Refund Policy</a>.</p>
+    <p>7.3. After auto-renewal is turned off, no further charges are made. Access to the plan, and the credits of the current billing period, remain until the end of the paid term.</p>
+    <p>7.4. Auto-renewal is also turned off automatically:</p>
+    <ul>
+      <li>when a Telegram account is linked to a web-chat account — the User is notified and can take out a Subscription again if they wish;</li>
+      <li>when a payment is refunded, or a payment dispute is opened through a bank, under the <a href="../en/refund.html">Refund Policy</a>;</li>
+      <li>after failed charge attempts, under section 6;</li>
+      <li>when the authorization to charge, issued by the payment partner, expires (no more than three years from the payment date);</li>
+      <li>and in other cases where renewal of the plan or the option becomes impossible, with notice to the User.</li>
+    </ul>
+
+    <h2>8. Changing the plan and buying again</h2>
+    <p>8.1. Each new payment, including buying the same plan again, immediately opens a new billing period with the full credit amount of the plan. Credits that were not used in the previous billing period are not carried over.</p>
+    <p>8.2. Remaining paid days are not lost: they are added to the new term. When moving to a higher plan, the remaining days are recalculated in proportion to the price of a day on the previous plan and on the new plan.</p>
+    <p>8.3. Moving to a lower plan while a higher plan is still in force is not available.</p>
+
+    <h2>9. Refunds</h2>
+    <p>Money charged for auto-renewal is refunded in the manner and in the cases set out in the <a href="../en/refund.html">Refund Policy</a>.</p>
+
+    <h2>10. Changes to this Policy and contacts</h2>
+    <p>10.1. The Administration may change this Policy. The current version is always available at this address.</p>
+    <p>10.2. Questions about auto-renewal can be sent to support: <a href="https://app.mozg.world" target="_blank" rel="noopener noreferrer">app.mozg.world</a>.</p>
+
+    <div class="callout">This Policy is part of the <a href="../en/terms.html">Terms of Use</a> and applies together with the <a href="../en/recurring-consent.html">Consent to Recurring Payments</a> and the <a href="../en/refund.html">Refund Policy</a>.</div>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <a class="brand" href="../index.html"><img src="../assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
+    <div class="foot-links">
+      <a href="../en/privacy.html">Privacy</a>
+      <a href="../en/terms.html">Terms</a>
+      <a href="../en/refund.html">Refunds</a>
+      <a href="../en/recurring.html">Auto-pay</a>
+      <a href="../en/recurring-consent.html">Consent</a>
+      <a href="../en/privacy-chrome.html">Chrome ext.</a>
+      <a href="../code.html">Code agent</a>
+      <a href="https://app.mozg.world/">Chat</a>
+    </div>
+    <div class="foot-copy">© 2026 Mozg AI</div>
+  </div>
+  <div class="foot-entity">
+    Name: QUARTETTO INTERNATIONAL LTD · Address: Suite Am 77, Balfour Business Centre, 390-392 High Road, Ilford, United Kingdom, IG1 1BF
+  </div>
+</footer>
+</body>
+</html>
