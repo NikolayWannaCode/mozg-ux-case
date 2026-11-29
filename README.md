@@ -15,3 +15,4 @@
 ## Ссылки
 
 - Прототип: https://nikolaywannacode.github.io/mozg-ux-case/prototype/index-draft.html
+- Репозиторий: https://github.com/NikolayWannaCode/mozg-ux-case
