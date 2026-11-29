@@ -223,13 +223,13 @@
     <a class="brand" href="index-draft.html"><img src="./assets/mozg-wordmark.svg" alt="Mozg AI" width="90" height="22"></a>
     <!-- НАБРОСОК: панель сверху ведёт к разделам вниз (якоря), Docs — на страницу документации -->
     <nav class="nav-links" aria-label="Разделы">
-      <a href="#chat">Чат</a>
       <a href="#models">Модели</a>
-      <a href="#studio">Студия</a>
       <a href="#pricing">Подписки</a>
+      <a href="#chat">Чат</a>
+      <a href="#studio">Студия</a>
+      <a href="#code">ИИ агент</a>
       <a href="#api">API</a>
       <a href="#payment">Оплата</a>
-      <a href="docs.html">Docs</a>
     </nav>
     <div class="nav-right">
       <a class="btn" href="https://app.mozg.world/login">Войти</a>
@@ -257,35 +257,16 @@
   </div>
 </section>
 
-<!-- ==================== 01 ЧАТ ==================== -->
-<section id="chat">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">01 — ЧАТ</div>
-        <div class="sec-title">Чат с лучшими<br>ИИ-моделями</div>
-      </div>
-      <p class="sec-note">Mozg сам выбирает модель под задачу. С тарифа Pro модель можно выбрать вручную.</p>
-    </div>
-    <div class="rows">
-      <div class="row"><div class="idx">01</div><div><h3>Ответы, тексты, код, документы</h3><p>Разбор документов и таблиц, ответы на вопросы, тексты и код — в одном окне, без переключения между сервисами.</p></div></div>
-      <div class="row"><div class="idx">02</div><div><h3>Telegram-бот</h3><p>Mozg прямо в мессенджере: вопросы и ответы без браузера, подписку можно оплатить в самом боте.</p></div></div>
-      <div class="row"><div class="idx">03</div><div><h3>Расширение для Chrome</h3><p>Mozg в боковой панели Chrome. По вашей просьбе читает открытую страницу, переходит по ссылкам, нажимает кнопки и вводит текст. Перед отправкой формы, удалением и загрузкой файла спрашивает разрешение. <a href="privacy-chrome.html">Политика расширения</a>.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 02 МОДЕЛИ ==================== -->
 <section id="models">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">02 — МОДЕЛИ</div>
+        <div class="sec-num">01 — МОДЕЛИ</div>
         <div class="sec-title">Все модели —<br>в одном каталоге</div>
       </div>
       <p class="sec-note">Раскрыл группу — увидел модели и расход кредитов. Никаких «зайдите в чат, там увидите».</p>
     </div>
-    <p class="cat-note">Каждый запрос оплачивается кредитами из пакета вашего тарифа. «N кр.» — заполнить реальным расходом из приложения.</p>
+    <p class="cat-note">Каждый запрос оплачивается кредитами из пакета вашего тарифа.</p>
     <div class="cat">
 
       <details class="cat-group">
@@ -296,10 +277,10 @@
             <summary><span class="s-name">Anthropic · Claude</span><span class="s-count">4</span></summary>
             <div class="cat-body">
               <dl class="model-list">
-                <div><dt>Claude Opus 5.5</dt><dd>N кр.</dd></div>
-                <div><dt>Claude Sonnet 5.5</dt><dd>N кр.</dd></div>
-                <div><dt>Claude Fable 5.1</dt><dd>N кр.</dd></div>
-                <div><dt>Claude Haiku 4.5</dt><dd>N кр.</dd></div>
+                <div><dt>Claude Opus 5.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Claude Sonnet 5.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Claude Fable 5.1</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Claude Haiku 4.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
               </dl>
             </div>
           </details>
@@ -307,8 +288,8 @@
             <summary><span class="s-name">OpenAI · GPT</span><span class="s-count">2</span></summary>
             <div class="cat-body">
               <dl class="model-list">
-                <div><dt>GPT-6</dt><dd>N кр.</dd></div>
-                <div><dt>GPT-5.6</dt><dd>N кр.</dd></div>
+                <div><dt>GPT-6</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>GPT-5.6</dt><dd>N кр. — плейсхолдер цены</dd></div>
               </dl>
             </div>
           </details>
@@ -316,8 +297,8 @@
             <summary><span class="s-name">Google · Gemini</span><span class="s-count">2</span></summary>
             <div class="cat-body">
               <dl class="model-list">
-                <div><dt>Gemini 2.5 Pro</dt><dd>N кр.</dd></div>
-                <div><dt>Gemini 2.5 Flash</dt><dd>N кр.</dd></div>
+                <div><dt>Gemini 2.5 Pro</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Gemini 2.5 Flash</dt><dd>N кр. — плейсхолдер цены</dd></div>
               </dl>
             </div>
           </details>
@@ -325,7 +306,7 @@
             <summary><span class="s-name">xAI · Grok</span><span class="s-count">1</span></summary>
             <div class="cat-body">
               <dl class="model-list">
-                <div><dt>Grok 4.6</dt><dd>N кр.</dd></div>
+                <div><dt>Grok 4.6</dt><dd>N кр. — плейсхолдер цены</dd></div>
               </dl>
             </div>
           </details>
@@ -333,15 +314,15 @@
             <summary><span class="s-name">Открытые и другие</span><span class="s-count">9</span></summary>
             <div class="cat-body">
               <dl class="model-list">
-                <div><dt>DeepSeek V4</dt><dd>N кр.</dd></div>
-                <div><dt>Kimi K3</dt><dd>N кр.</dd></div>
-                <div><dt>GLM-5.3</dt><dd>N кр.</dd></div>
-                <div><dt>Qwen 3.8 Max</dt><dd>N кр.</dd></div>
-                <div><dt>MiniMax M3</dt><dd>N кр.</dd></div>
-                <div><dt>Nemotron 3 Ultra</dt><dd>N кр.</dd></div>
-                <div><dt>Gemma 4</dt><dd>N кр.</dd></div>
-                <div><dt>Command A</dt><dd>N кр.</dd></div>
-                <div><dt>Llama 3.3</dt><dd>N кр.</dd></div>
+                <div><dt>DeepSeek V4</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Kimi K3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>GLM-5.3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Qwen 3.8 Max</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>MiniMax M3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Nemotron 3 Ultra</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Gemma 4</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Command A</dt><dd>N кр. — плейсхолдер цены</dd></div>
+                <div><dt>Llama 3.3</dt><dd>N кр. — плейсхолдер цены</dd></div>
               </dl>
             </div>
           </details>
@@ -352,21 +333,21 @@
         <summary><span class="g-idx">02</span><strong class="g-name">Картинки</strong><em class="g-count">15 моделей</em><i class="g-chev">▾</i></summary>
         <div class="cat-body">
           <dl class="model-list">
-            <div><dt>Nano Banana Pro</dt><dd>N кр.</dd></div>
-            <div><dt>Nano Banana 2.1</dt><dd>N кр.</dd></div>
-            <div><dt>GPT Image 2.5</dt><dd>N кр.</dd></div>
-            <div><dt>Seedream 5.0</dt><dd>N кр.</dd></div>
-            <div><dt>FLUX 3</dt><dd>N кр.</dd></div>
-            <div><dt>FLUX.2</dt><dd>N кр.</dd></div>
-            <div><dt>Ideogram 4.5</dt><dd>N кр.</dd></div>
-            <div><dt>Recraft V4.1</dt><dd>N кр.</dd></div>
-            <div><dt>Grok Imagine Image 2.0</dt><dd>N кр.</dd></div>
-            <div><dt>Qwen Image 3</dt><dd>N кр.</dd></div>
-            <div><dt>Kling Image O3</dt><dd>N кр.</dd></div>
-            <div><dt>Soul 2</dt><dd>N кр.</dd></div>
-            <div><dt>MAI Image 2.5</dt><dd>N кр.</dd></div>
-            <div><dt>Meta Muse</dt><dd>N кр.</dd></div>
-            <div><dt>Z-Image Turbo</dt><dd>N кр.</dd></div>
+            <div><dt>Nano Banana Pro</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Nano Banana 2.1</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>GPT Image 2.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Seedream 5.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>FLUX 3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>FLUX.2</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Ideogram 4.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Recraft V4.1</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Grok Imagine Image 2.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Qwen Image 3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling Image O3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Soul 2</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>MAI Image 2.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Meta Muse</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Z-Image Turbo</dt><dd>N кр. — плейсхолдер цены</dd></div>
           </dl>
         </div>
       </details>
@@ -375,23 +356,23 @@
         <summary><span class="g-idx">03</span><strong class="g-name">Видео</strong><em class="g-count">17 моделей</em><i class="g-chev">▾</i></summary>
         <div class="cat-body">
           <dl class="model-list">
-            <div><dt>Seedance 2.5</dt><dd>N кр.</dd></div>
-            <div><dt>Seedance 2.0</dt><dd>N кр.</dd></div>
-            <div><dt>Kling 3</dt><dd>N кр.</dd></div>
-            <div><dt>Kling O3</dt><dd>N кр.</dd></div>
-            <div><dt>Veo 3.1</dt><dd>N кр.</dd></div>
-            <div><dt>Wan 3.0</dt><dd>N кр.</dd></div>
-            <div><dt>MiniMax H3</dt><dd>N кр.</dd></div>
-            <div><dt>Hailuo 2.3</dt><dd>N кр.</dd></div>
-            <div><dt>LTX 2.5</dt><dd>N кр.</dd></div>
-            <div><dt>Vidu Q3</dt><dd>N кр.</dd></div>
-            <div><dt>PixVerse V6</dt><dd>N кр.</dd></div>
-            <div><dt>Grok Imagine Video 1.5</dt><dd>N кр.</dd></div>
-            <div><dt>Gemini Omni Flash</dt><dd>N кр.</dd></div>
-            <div><dt>Luma Ray 3.2</dt><dd>N кр.</dd></div>
-            <div><dt>FLUX 3 Video</dt><dd>N кр.</dd></div>
-            <div><dt>Happy Horse</dt><dd>N кр.</dd></div>
-            <div><dt>Cinema Studio 4.0</dt><dd>N кр.</dd></div>
+            <div><dt>Seedance 2.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Seedance 2.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling 3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling O3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Veo 3.1</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Wan 3.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>MiniMax H3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Hailuo 2.3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>LTX 2.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Vidu Q3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>PixVerse V6</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Grok Imagine Video 1.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Gemini Omni Flash</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Luma Ray 3.2</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>FLUX 3 Video</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Happy Horse</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Cinema Studio 4.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
           </dl>
         </div>
       </details>
@@ -400,12 +381,12 @@
         <summary><span class="g-idx">04</span><strong class="g-name">Звук и голос</strong><em class="g-count">6 моделей</em><i class="g-chev">▾</i></summary>
         <div class="cat-body">
           <dl class="model-list">
-            <div><dt>MiniMax Speech</dt><dd>N кр.</dd></div>
-            <div><dt>Qwen3-TTS</dt><dd>N кр.</dd></div>
-            <div><dt>ElevenLabs</dt><dd>N кр.</dd></div>
-            <div><dt>MiniMax Music 2</dt><dd>N кр.</dd></div>
-            <div><dt>Stable Audio 2.5</dt><dd>N кр.</dd></div>
-            <div><dt>ACE-Step</dt><dd>N кр.</dd></div>
+            <div><dt>MiniMax Speech</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Qwen3-TTS</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>ElevenLabs</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>MiniMax Music 2</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Stable Audio 2.5</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>ACE-Step</dt><dd>N кр. — плейсхолдер цены</dd></div>
           </dl>
           <p class="cat-note" style="margin-top:14px">Диалоги, смена голоса, дубляж, звуковые эффекты, клонирование голоса.</p>
         </div>
@@ -415,13 +396,13 @@
         <summary><span class="g-idx">05</span><strong class="g-name">Персонажи и движение</strong><em class="g-count">7 моделей</em><i class="g-chev">▾</i></summary>
         <div class="cat-body">
           <dl class="model-list">
-            <div><dt>OmniHuman</dt><dd>N кр.</dd></div>
-            <div><dt>Kling Avatar 2.0</dt><dd>N кр.</dd></div>
-            <div><dt>Wan Speech-to-Video</dt><dd>N кр.</dd></div>
-            <div><dt>Sync 3</dt><dd>N кр.</dd></div>
-            <div><dt>Kling LipSync</dt><dd>N кр.</dd></div>
-            <div><dt>Kling Motion Control</dt><dd>N кр.</dd></div>
-            <div><dt>Genjutsu</dt><dd>N кр.</dd></div>
+            <div><dt>OmniHuman</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling Avatar 2.0</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Wan Speech-to-Video</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Sync 3</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling LipSync</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Kling Motion Control</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Genjutsu</dt><dd>N кр. — плейсхолдер цены</dd></div>
           </dl>
         </div>
       </details>
@@ -430,14 +411,14 @@
         <summary><span class="g-idx">06</span><strong class="g-name">Инструменты</strong><em class="g-count">8</em><i class="g-chev">▾</i></summary>
         <div class="cat-body">
           <dl class="model-list">
-            <div><dt>Tripo H3.1 · 3D-модели</dt><dd>N кр.</dd></div>
-            <div><dt>Topaz · апскейл</dt><dd>N кр.</dd></div>
-            <div><dt>SeedVR2 · апскейл</dt><dd>N кр.</dd></div>
-            <div><dt>HDR-конвертация</dt><dd>N кр.</dd></div>
-            <div><dt>Удаление фона (фото и видео)</dt><dd>N кр.</dd></div>
-            <div><dt>Переосвещение</dt><dd>N кр.</dd></div>
-            <div><dt>Luma · рефрейм</dt><dd>N кр.</dd></div>
-            <div><dt>Плавность кадров</dt><dd>N кр.</dd></div>
+            <div><dt>Tripo H3.1 · 3D-модели</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Topaz · апскейл</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>SeedVR2 · апскейл</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>HDR-конвертация</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Удаление фона (фото и видео)</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Переосвещение</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Luma · рефрейм</dt><dd>N кр. — плейсхолдер цены</dd></div>
+            <div><dt>Плавность кадров</dt><dd>N кр. — плейсхолдер цены</dd></div>
           </dl>
         </div>
       </details>
@@ -446,34 +427,11 @@
   </div>
 </section>
 
-<!-- ==================== 03 СТУДИЯ ==================== -->
-<section id="studio">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">03 — СТУДИЯ</div>
-        <div class="sec-title">Креативная<br>студия</div>
-      </div>
-      <p class="sec-note">Картинки, видео, озвучка, музыка и 3D-модели. Разделы: кино, реклама, AI Influencer, Genjutsu, эффекты, движение и липсинк.</p>
-    </div>
-    <div class="rows">
-      <div class="row"><div class="idx">01</div><div><h3>Суперкомпьютер</h3><p>Агент в студии. Описываете задачу целиком: сценарий, раскадровка, кадры, озвучка, музыка и монтаж — он собирает ролик.</p></div></div>
-      <div class="row"><div class="idx">02</div><div><h3>Навыки</h3><p>Нужный навык включается сам. В чате их 15, в Суперкомпьютере студии — больше 30: исследования, право и финансы, задачи и медиа, ролики, реклама, сценарии.</p></div></div>
-    </div>
-    <div class="cards">
-      <div class="cell"><div class="k">Чат · аналитика</div><h3>Исследования</h3><p>Глубокое исследование, разбор новостей, политический разбор, крипторынок и крипторасследование.</p></div>
-      <div class="cell"><div class="k">Суперкомпьютер · видео</div><h3>Ролики</h3><p>Студия роликов без лица, режиссёр кино, мультипликатор, озвучка, монтаж клипов, рестайл видео, новый ракурс, генерация звука.</p></div>
-      <div class="cell"><div class="k">Суперкомпьютер · маркетинг</div><h3>Реклама</h3><p>UGC-студия, размножитель рекламы, карточки и листинги маркетплейсов, рекламные тексты, предметный фотограф, создание бренда.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 04 ПОДПИСКИ ==================== -->
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">04 — ПОДПИСКИ</div>
+        <div class="sec-num">02 — ПОДПИСКИ</div>
         <div class="sec-title">Тарифы</div>
       </div>
       <p class="sec-note">Каждый платный тариф — пакет кредитов на месяц, без лимита сообщений. Не хватило — докупите от 500 до 50&nbsp;000 кредитов за раз.</p>
@@ -518,12 +476,67 @@
   </div>
 </section>
 
-<!-- ==================== 05 API ==================== -->
+<section id="chat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 — ЧАТ</div>
+        <div class="sec-title">Чат с лучшими<br>ИИ-моделями</div>
+      </div>
+      <p class="sec-note">Mozg сам выбирает модель под задачу. С тарифа Pro модель можно выбрать вручную.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">01</div><div><h3>Ответы, тексты, код, документы</h3><p>Разбор документов и таблиц, ответы на вопросы, тексты и код — в одном окне, без переключения между сервисами.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Telegram-бот</h3><p>Mozg прямо в мессенджере: вопросы и ответы без браузера, подписку можно оплатить в самом боте.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Расширение для Chrome</h3><p>Mozg в боковой панели Chrome. По вашей просьбе читает открытую страницу, переходит по ссылкам, нажимает кнопки и вводит текст. Перед отправкой формы, удалением и загрузкой файла спрашивает разрешение. <a href="privacy-chrome.html">Политика расширения</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 — СТУДИЯ</div>
+        <div class="sec-title">Креативная<br>студия</div>
+      </div>
+      <p class="sec-note">Картинки, видео, озвучка, музыка и 3D-модели. Разделы: кино, реклама, AI Influencer, Genjutsu, эффекты, движение и липсинк.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">01</div><div><h3>Суперкомпьютер</h3><p>Агент в студии. Описываете задачу целиком: сценарий, раскадровка, кадры, озвучка, музыка и монтаж — он собирает ролик.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Навыки</h3><p>Нужный навык включается сам. В чате их 15, в Суперкомпьютере студии — больше 30: исследования, право и финансы, задачи и медиа, ролики, реклама, сценарии.</p></div></div>
+    </div>
+    <div class="cards">
+      <div class="cell"><div class="k">Чат · аналитика</div><h3>Исследования</h3><p>Глубокое исследование, разбор новостей, политический разбор, крипторынок и крипторасследование.</p></div>
+      <div class="cell"><div class="k">Суперкомпьютер · видео</div><h3>Ролики</h3><p>Студия роликов без лица, режиссёр кино, мультипликатор, озвучка, монтаж клипов, рестайл видео, новый ракурс, генерация звука.</p></div>
+      <div class="cell"><div class="k">Суперкомпьютер · маркетинг</div><h3>Реклама</h3><p>UGC-студия, размножитель рекламы, карточки и листинги маркетплейсов, рекламные тексты, предметный фотограф, создание бренда.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 — MOZG ДЛЯ КОДА · БЕТА</div>
+        <div class="sec-title">ИИ-агент<br>для кода</div>
+      </div>
+      <p class="sec-note">Читает проект, пишет и правит код, запускает команды и тесты — и спрашивает разрешения перед рискованными действиями.</p>
+    </div>
+    <div class="cards">
+      <div class="cell"><div class="k">Терминал</div><h3>Mozg CLI</h3><p>Агент в командной строке для macOS, Linux и Windows. Ставится одной командой.</p><a class="more" href="code.html#cli">Установка →</a></div>
+      <div class="cell"><div class="k">VS Code · Cursor · Windsurf</div><h3>Расширение</h3><p>Тот же агент в боковой панели редактора. Вход — кнопкой «Войти в Mozg AI».</p><a class="more" href="code.html#editor">Установка →</a></div>
+      <div class="cell"><div class="k">Оплата</div><h3>Из подписки</h3><p>Модели вашего тарифа, расход из пакета подписки — как в чате. API-ключи не нужны. Только платные тарифы.</p><a class="more" href="code.html#faq">Вопросы →</a></div>
+    </div>
+    <div class="code-cta"><a class="btn btn-accent" href="code.html">Подробнее об агенте →</a></div>
+  </div>
+</section>
+
 <section id="api">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">05 — API</div>
+        <div class="sec-num">06 — API</div>
         <div class="sec-title">API для<br>разработчиков</div>
       </div>
       <p class="sec-note">Модели Mozg — в вашем коде. Работает на подписке: запросы оплачиваются кредитами пакета, как сообщения в чате.</p>
@@ -558,12 +571,11 @@ print(resp.choices[0].message.content)</div>
   </div>
 </section>
 
-<!-- ==================== 06 ОПЛАТА ==================== -->
 <section id="payment">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-num">06 — ОПЛАТА</div>
+        <div class="sec-num">07 — ОПЛАТА</div>
         <div class="sec-title">Способы<br>оплаты</div>
       </div>
       <p class="sec-note">Платите как удобно. Возврат — тем же способом, которым платили.</p>
@@ -578,24 +590,26 @@ print(resp.choices[0].message.content)</div>
   </div>
 </section>
 
+
+
+
+
+
+
+
+<!-- ==================== 01 ЧАТ ==================== -->
+
+<!-- ==================== 02 МОДЕЛИ ==================== -->
+
+<!-- ==================== 03 СТУДИЯ ==================== -->
+
+<!-- ==================== 04 ПОДПИСКИ ==================== -->
+
+<!-- ==================== 05 API ==================== -->
+
+<!-- ==================== 06 ОПЛАТА ==================== -->
+
 <!-- ==================== 07 КОД ==================== -->
-<section id="code">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-num">07 — MOZG ДЛЯ КОДА · БЕТА</div>
-        <div class="sec-title">ИИ-агент<br>для кода</div>
-      </div>
-      <p class="sec-note">Читает проект, пишет и правит код, запускает команды и тесты — и спрашивает разрешения перед рискованными действиями.</p>
-    </div>
-    <div class="cards">
-      <div class="cell"><div class="k">Терминал</div><h3>Mozg CLI</h3><p>Агент в командной строке для macOS, Linux и Windows. Ставится одной командой.</p><a class="more" href="code.html#cli">Установка →</a></div>
-      <div class="cell"><div class="k">VS Code · Cursor · Windsurf</div><h3>Расширение</h3><p>Тот же агент в боковой панели редактора. Вход — кнопкой «Войти в Mozg AI».</p><a class="more" href="code.html#editor">Установка →</a></div>
-      <div class="cell"><div class="k">Оплата</div><h3>Из подписки</h3><p>Модели вашего тарифа, расход из пакета подписки — как в чате. API-ключи не нужны. Только платные тарифы.</p><a class="more" href="code.html#faq">Вопросы →</a></div>
-    </div>
-    <div class="code-cta"><a class="btn btn-accent" href="code.html">Подробнее об агенте →</a></div>
-  </div>
-</section>
 
 <section class="cta">
   <div class="wrap">
